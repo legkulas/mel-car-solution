@@ -10,7 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # Mel Gives Car Solution — Team Roster & Engineering Standards
 
-> For full architectural patterns, code examples, handoff gates, and the Definition of Done, see [.agents/WORKFLOW_AND_STANDARDS.md](.agents/WORKFLOW_AND_STANDARDS.md).
+> For full architectural patterns, code examples, handoff gates, and the Definition of Done, see [.agents/AI_NORMS.md](.agents/AI_NORMS.md).
 > Domain-specific runbooks are loaded on-demand via Antigravity progressive skills in `.agents/skills/`.
 
 This repository maintains 4 dedicated personas to design, build, secure, and verify features:

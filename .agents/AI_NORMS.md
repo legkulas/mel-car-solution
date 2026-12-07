@@ -1,6 +1,6 @@
-# Mel Gives Car Solution — Team Workflow & Coding Standards
+# Mel Gives Car Solution — AI Norms & Engineering Standards
 
-This standard governs all feature development, architectural decisions, database modifications, and release verifications across the repository.
+This document outlines the core AI norms, team workflow, coding standards, and verification gates across the repository.
 
 ---
 
