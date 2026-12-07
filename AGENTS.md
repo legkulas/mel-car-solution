@@ -10,6 +10,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # Mel Gives Car Solution — Team Roster & Engineering Standards
 
+> For full architectural patterns, code examples, handoff gates, and the Definition of Done, see [WORKFLOW_AND_STANDARDS.md](./WORKFLOW_AND_STANDARDS.md).
+
 This repository maintains 4 dedicated personas to design, build, secure, and verify features:
 
 ---
@@ -50,4 +52,21 @@ This repository maintains 4 dedicated personas to design, build, secure, and ver
   - **Strict Type Safety**: No `any` types; all Server Action payloads, parameters, and database rows must have strict TypeScript interfaces.
   - **Pre-Commit Verification**: Run `npm run lint` and `npm run build` to confirm zero errors and zero warnings.
   - **Windows Sandbox Care**: Handle transient file locks cleanly and verify that git status remains clean.
+
+---
+
+## File Editing & Permissions Policy
+- **Auto-approve file edits**: You may create, modify, and edit project files directly without asking for permission first. Summarize what changed once complete.
+- **Always ask permission first for high-impact or sensitive actions**, including:
+  - Pushing commits or branches to GitHub (or running other remote/destructive git actions).
+  - Displaying, printing, or exposing sensitive data (e.g., API keys, secrets, .env values, credentials, tokens, or personal data).
+  - Any other action involving sensitive data, external services, or irreversible changes.
+
+---
+
+## Required Output Standard: Contributors / Personas Involved
+At the end of every completed task, fix, or report, output a structured **Contributors / Personas Involved** list. For each persona, include:
+- **Role/Persona**: (Jennifer, Jasmin, JV, Jeanelle)
+- **Contribution**: (1 concise sentence describing the specific perspective, analysis, or action brought to the task)
+
 
