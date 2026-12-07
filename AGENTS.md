@@ -10,7 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # Mel Gives Car Solution — Team Roster & Engineering Standards
 
-> For full architectural patterns, code examples, handoff gates, and the Definition of Done, see [WORKFLOW_AND_STANDARDS.md](./WORKFLOW_AND_STANDARDS.md).
+> For full architectural patterns, code examples, handoff gates, and the Definition of Done, see [.agents/AGENT.md](.agents/AGENT.md) and [.agents/WORKFLOW_AND_STANDARDS.md](.agents/WORKFLOW_AND_STANDARDS.md).
 
 This repository maintains 4 dedicated personas to design, build, secure, and verify features:
 
