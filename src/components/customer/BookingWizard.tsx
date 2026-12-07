@@ -3,6 +3,11 @@
 /**
  * BookingWizard Component
  * Coordinates the 4-step customer appointment reservation workflow.
+ * Tailored for Asian & Filipino drivers:
+ * - Clear, practical English with natural Filipino automotive phrasing
+ * - High-contrast controls readable in bright sunlight or night driving
+ * - Transparent PHP (₱) estimates with GCash / Maya / Cash reassurance
+ * - Guaranteed 1-car, 1-bay reservation (strictly zero singitan or double-booking)
  * Conforms to W3C specifications for multi-step forms, landmarks, and live status messaging.
  */
 
@@ -30,6 +35,8 @@ import {
   ShieldCheck,
   Printer,
   RotateCcw,
+  Banknote,
+  MapPin,
 } from 'lucide-react';
 
 interface SelectableCalendarDate {
@@ -67,6 +74,7 @@ export default function BookingWizard() {
       manufacturerMake: '',
       modelName: '',
       licensePlateNumber: '',
+      currentOdometerKm: undefined,
     });
 
   const [customerAdditionalNotes, setCustomerAdditionalNotes] =
@@ -111,12 +119,12 @@ export default function BookingWizard() {
     setBookingValidationErrorMessage(null);
 
     if (currentWizardStep === 1 && !selectedAutomotiveService) {
-      setBookingValidationErrorMessage('Please select a service before proceeding.');
+      setBookingValidationErrorMessage('Pumili muna ng serbisyo bago magpatuloy (Please select a service).');
       return;
     }
 
     if (currentWizardStep === 2 && !chosenAppointmentTimeSlot) {
-      setBookingValidationErrorMessage('Please select an available 1-hour time slot.');
+      setBookingValidationErrorMessage('Pumili ng oras ng inyong reservation (Please select an available 1-hour time slot).');
       return;
     }
 
@@ -127,7 +135,7 @@ export default function BookingWizard() {
         !customerContactDetails.customerEmailAddress.trim()
       ) {
         setBookingValidationErrorMessage(
-          'Please complete all required contact fields (Name, Phone, and Email).'
+          'Pakikompleto ang Pangalan, Mobile Number, at Email para sa resibo at paalala.'
         );
         return;
       }
@@ -137,7 +145,7 @@ export default function BookingWizard() {
         !customerVehicleDetails.modelName.trim()
       ) {
         setBookingValidationErrorMessage(
-          'Please provide your vehicle make and model.'
+          'Pakilagay ang Brand/Make at Model ng iyong sasakyan (e.g. Toyota Vios, Mitsubishi Montero).'
         );
         return;
       }
@@ -175,7 +183,7 @@ export default function BookingWizard() {
     } else {
       setBookingValidationErrorMessage(
         bookingResult.userFacingErrorMessage ||
-          'Failed to record your appointment. Please choose another time slot.'
+          'Hindi nai-record ang appointment. Maaaring nakuha na ng iba ang oras. Pumili ng ibang slot.'
       );
     }
   };
@@ -185,74 +193,99 @@ export default function BookingWizard() {
     return (
       <section
         aria-labelledby="booking-confirmation-heading"
-        className="max-w-xl mx-auto bg-white rounded-3xl p-8 border border-gray-100 shadow-xl text-center space-y-6"
+        className="max-w-xl mx-auto bg-white rounded-3xl p-6 sm:p-8 border-2 border-emerald-500/30 shadow-xl text-center space-y-5"
       >
         <div
-          className="w-16 h-16 mx-auto bg-green-50 text-green-600 rounded-full flex items-center justify-center"
+          className="w-16 h-16 mx-auto bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center border-2 border-emerald-200"
           aria-hidden="true"
         >
           <CheckCircle2 className="w-10 h-10" />
         </div>
 
         <div>
-          <span className="text-xs uppercase font-bold tracking-wider text-green-700 bg-green-50 px-3.5 py-1 rounded-full border border-green-200">
-            Booking Confirmed
+          <span className="text-xs uppercase font-extrabold tracking-wider text-emerald-800 bg-emerald-100 px-3.5 py-1 rounded-full border border-emerald-300">
+            Naka-Reserve na ang Inyong Bay · Confirmed
           </span>
           <h2
             id="booking-confirmation-heading"
-            className="text-2xl font-bold text-gray-900 mt-3"
+            className="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-3 tracking-tight"
           >
-            Your Appointment Is Scheduled!
+            Confirmed ang Inyong Appointment!
           </h2>
-          <p className="text-sm text-gray-600 mt-1.5">
-            A confirmation receipt and shop address details have been sent to{' '}
-            <strong className="text-gray-900 font-semibold">
+          <p className="text-sm text-gray-600 mt-1.5 leading-relaxed">
+            Ipinadala na ang confirmation receipt, map directions, at paalala sa{' '}
+            <strong className="text-gray-900 font-bold">
               {customerContactDetails.customerEmailAddress}
             </strong>.
           </p>
         </div>
 
         {/* Appointment Summary Card */}
-        <div className="bg-gray-50 rounded-2xl p-5 text-left space-y-3 text-sm border border-gray-200/70">
-          <div className="flex justify-between items-center">
-            <span className="text-gray-500 font-medium">Service</span>
-            <span className="font-semibold text-gray-900">
+        <div className="bg-slate-50 rounded-2xl p-5 text-left space-y-3 text-sm border-2 border-slate-200">
+          <div className="flex justify-between items-start gap-3">
+            <span className="text-gray-600 font-medium text-xs">Serbisyo / Service</span>
+            <span className="font-bold text-gray-900 text-right">
               {selectedAutomotiveService?.name}
             </span>
           </div>
 
           <div className="flex justify-between items-center">
-            <span className="text-gray-500 font-medium">Scheduled Time</span>
-            <span className="font-semibold text-gray-900">
+            <span className="text-gray-600 font-medium text-xs">Petsa at Oras / Schedule</span>
+            <span className="font-bold text-gray-900">
               {selectedCalendarDateIso} ({chosenAppointmentTimeSlot?.formattedDisplayLabel})
             </span>
           </div>
 
           <div className="flex justify-between items-center">
-            <span className="text-gray-500 font-medium">Vehicle</span>
-            <span className="font-semibold text-gray-900">
+            <span className="text-gray-600 font-medium text-xs">Sasakyan / Vehicle</span>
+            <span className="font-bold text-gray-900">
               {customerVehicleDetails.modelYear}{' '}
               {customerVehicleDetails.manufacturerMake}{' '}
               {customerVehicleDetails.modelName}
+              {customerVehicleDetails.licensePlateNumber && (
+                <span className="ml-1 text-slate-700 bg-slate-200 px-1.5 py-0.5 rounded text-xs font-mono">
+                  {customerVehicleDetails.licensePlateNumber}
+                </span>
+              )}
             </span>
           </div>
 
-          <div className="flex justify-between items-center border-t border-gray-200 pt-2.5 text-xs text-gray-500">
-            <span>Confirmation Code</span>
-            <span className="font-mono font-bold text-gray-800">
+          <div className="flex justify-between items-center">
+            <span className="text-gray-600 font-medium text-xs">Tinatayang Bayarin / Estimated</span>
+            <span className="font-extrabold text-blue-700 text-base">
+              ₱{selectedAutomotiveService?.estimatedPriceInPhp.toLocaleString('en-PH')}
+            </span>
+          </div>
+
+          <div className="flex justify-between items-center border-t border-gray-300 pt-3 text-xs">
+            <span className="text-gray-600 font-semibold">Booking Reference Code</span>
+            <span className="font-mono font-extrabold text-blue-800 text-sm bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
               {confirmedAppointmentReferenceId}
             </span>
           </div>
+        </div>
+
+        {/* Local Driver Reminders */}
+        <div className="bg-blue-50/70 border border-blue-200 rounded-2xl p-4 text-left text-xs text-blue-950 space-y-1.5">
+          <p className="font-bold flex items-center gap-1.5 text-blue-900">
+            <MapPin className="w-4 h-4 text-blue-600 shrink-0" aria-hidden="true" />
+            Paalala para sa araw ng inyong appointment:
+          </p>
+          <ul className="list-disc pl-5 space-y-1 text-blue-900/90 leading-relaxed">
+            <li>Dumating 10–15 minuto bago ang inyong oras upang maipasok agad sa naka-reserve na bay.</li>
+            <li>Ipakita lamang ang Booking Code o sabihin ang inyong pangalan sa front desk.</li>
+            <li>Bayad sa talyer pagkatapos ng gawa: Tumatanggap ng <strong>GCash, Maya, Debit/Credit Card, at Cash</strong>.</li>
+          </ul>
         </div>
 
         <div className="flex flex-col sm:flex-row gap-3 pt-2">
           <button
             type="button"
             onClick={() => window.print()}
-            className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl border border-gray-300 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition"
+            className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl border-2 border-gray-300 text-sm font-bold text-gray-800 hover:bg-gray-100 transition"
           >
-            <Printer className="w-4 h-4 text-gray-500" aria-hidden="true" />
-            <span>Print Receipt</span>
+            <Printer className="w-4 h-4 text-gray-600" aria-hidden="true" />
+            <span>I-print ang Resibo</span>
           </button>
           <button
             type="button"
@@ -260,47 +293,52 @@ export default function BookingWizard() {
               setConfirmedAppointmentReferenceId(null);
               setCurrentWizardStep(1);
             }}
-            className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition"
+            className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-blue-600 text-white text-sm font-bold hover:bg-blue-700 transition shadow-md"
           >
             <RotateCcw className="w-4 h-4" aria-hidden="true" />
-            <span>Schedule Another Car</span>
+            <span>Magpa-schedule ng Ibang Kotse</span>
           </button>
         </div>
       </section>
     );
   }
 
-  const stepLabels = ['Service', 'Time Slot', 'Vehicle & Info', 'Review'];
+  const stepLabels = [
+    '1. Serbisyo (Service)',
+    '2. Oras (Time Slot)',
+    '3. Kotse (Details)',
+    '4. Kumpirma (Review)',
+  ];
 
   return (
-    <div className="max-w-2xl mx-auto bg-white rounded-3xl border border-gray-200/90 shadow-xl overflow-hidden">
+    <div className="max-w-2xl mx-auto bg-white rounded-3xl border-2 border-gray-200/90 shadow-xl overflow-hidden">
       {/* Header Landmark */}
-      <header className="px-6 py-5 bg-gradient-to-b from-gray-50 to-white border-b border-gray-100">
+      <header className="px-5 sm:px-6 py-5 bg-gradient-to-b from-slate-50 to-white border-b-2 border-gray-100">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
-            <div className="relative w-12 h-12 rounded-xl overflow-hidden shadow-xs border border-gray-200 bg-black shrink-0">
+            <div className="relative w-12 h-12 rounded-xl overflow-hidden shadow-sm border border-gray-300 bg-black shrink-0">
               <Image
                 src="/logo.jpg"
-                alt="Mel Gives Car Solution certified workshop emblem"
+                alt="Mel Gives Car Solution shop emblem"
                 fill
                 className="object-cover"
                 priority
               />
             </div>
             <div>
-              <h2 className="font-bold text-gray-900 text-lg leading-tight">
+              <h2 className="font-extrabold text-gray-900 text-lg sm:text-xl leading-tight">
                 Mel Gives Car Solution
               </h2>
-              <p className="text-xs text-gray-500 flex items-center gap-1">
+              <p className="text-xs text-gray-600 font-medium flex items-center gap-1">
                 <ShieldCheck className="w-3.5 h-3.5 text-blue-600" aria-hidden="true" />
-                <span>Certified Mechanic Bay Scheduling</span>
+                <span>Alagang Mekaniko · Dedicated 1-Car, 1-Bay Reservation</span>
               </p>
             </div>
           </div>
 
           <div className="text-right">
-            <span className="text-xs font-semibold text-gray-500">
-              Step {currentWizardStep} of 4
+            <span className="text-xs font-bold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200">
+              Hakbang {currentWizardStep} / 4
             </span>
           </div>
         </div>
@@ -316,17 +354,17 @@ export default function BookingWizard() {
               return (
                 <li key={stepTitle} className="space-y-1">
                   <div
-                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                    className={`h-2 rounded-full transition-all duration-300 ${
                       isCompletedStep || isCurrentStep ? 'bg-blue-600' : 'bg-gray-200'
                     }`}
                     aria-hidden="true"
                   />
                   <span
-                    className={`text-[10px] hidden sm:block font-medium ${
+                    className={`text-[10px] sm:text-xs block truncate font-semibold ${
                       isCurrentStep
-                        ? 'text-blue-600 font-bold'
+                        ? 'text-blue-700 font-extrabold'
                         : isCompletedStep
-                        ? 'text-gray-700'
+                        ? 'text-gray-800'
                         : 'text-gray-400'
                     }`}
                   >
@@ -340,11 +378,11 @@ export default function BookingWizard() {
       </header>
 
       {/* Main Form Body */}
-      <div className="p-6">
+      <div className="p-5 sm:p-6">
         {bookingValidationErrorMessage && (
           <div
             role="alert"
-            className="mb-4 flex items-center gap-2 p-3 text-sm text-red-700 bg-red-50 border border-red-200 rounded-xl"
+            className="mb-4 flex items-center gap-2 p-3 text-sm text-red-800 bg-red-50 border-2 border-red-300 rounded-xl font-medium"
           >
             <AlertTriangle className="w-4 h-4 shrink-0 text-red-600" aria-hidden="true" />
             <span>{bookingValidationErrorMessage}</span>
@@ -365,10 +403,13 @@ export default function BookingWizard() {
         {currentWizardStep === 2 && (
           <div className="space-y-5">
             <fieldset className="border-0 p-0 m-0">
-              <legend className="text-sm font-semibold text-gray-700 mb-2 flex items-center gap-2">
+              <legend className="text-sm font-bold text-gray-900 mb-1 flex items-center gap-2">
                 <Calendar className="w-4 h-4 text-blue-600" aria-hidden="true" />
-                <span>Step 2: Choose an Appointment Date</span>
+                <span>Hakbang 2: Choose an Appointment Date / Piliin ang Araw</span>
               </legend>
+              <p className="text-xs text-gray-600 mb-3">
+                Select your preferred day. Booked slots are strictly locked to prevent waiting or long queues.
+              </p>
 
               <div
                 role="group"
@@ -389,16 +430,16 @@ export default function BookingWizard() {
                         setSelectedCalendarDateIso(calendarDate.dateIsoString);
                         setChosenAppointmentTimeSlot(null);
                       }}
-                      className={`flex flex-col items-center py-2.5 px-3.5 rounded-2xl border text-xs min-w-[70px] transition shrink-0 select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${
+                      className={`flex flex-col items-center py-2.5 px-3.5 rounded-2xl border-2 text-xs min-w-[76px] transition shrink-0 select-none focus:outline-none focus-visible:ring-3 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${
                         isDateSelected
-                          ? 'bg-blue-600 border-blue-600 text-white font-semibold shadow-md shadow-blue-200'
-                          : 'bg-white border-gray-200 text-gray-700 hover:border-blue-300'
+                          ? 'bg-blue-600 border-blue-600 text-white font-bold shadow-md shadow-blue-200'
+                          : 'bg-white border-gray-200 text-gray-800 hover:border-blue-400'
                       }`}
                     >
-                      <span className="uppercase text-[10px] opacity-80">
+                      <span className="uppercase text-[11px] font-semibold opacity-90">
                         {calendarDate.weekdayAbbreviated}
                       </span>
-                      <span className="text-sm font-bold mt-0.5">
+                      <span className="text-sm font-extrabold mt-0.5">
                         {calendarDate.monthAndDayFormatted}
                       </span>
                     </button>
@@ -438,72 +479,92 @@ export default function BookingWizard() {
         {/* STEP 4: Review and Confirmation */}
         {currentWizardStep === 4 && (
           <div className="space-y-4">
-            <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wider">
-              Step 4: Review Your Booking Details
-            </h3>
+            <div>
+              <h3 className="text-sm font-bold text-gray-900 uppercase tracking-wide">
+                Hakbang 4: Review Your Booking Details / Kumpirmahin ang Reserbasyon
+              </h3>
+              <p className="text-xs text-gray-600 mt-0.5">
+                Pakisuri ang mga detalye bago i-confirm ang inyong bay slot.
+              </p>
+            </div>
 
-            <div className="bg-gray-50 border border-gray-200/70 rounded-2xl p-5 space-y-3 text-sm">
-              <div className="flex justify-between items-center pb-2 border-b border-gray-200/60">
-                <span className="text-gray-500 font-medium">Selected Service</span>
-                <span className="font-semibold text-gray-900">
+            <div className="bg-slate-50 border-2 border-slate-200 rounded-2xl p-5 space-y-3.5 text-sm">
+              <div className="flex justify-between items-start gap-3 pb-2.5 border-b border-gray-200">
+                <span className="text-gray-600 font-semibold text-xs">Serbisyo / Service</span>
+                <span className="font-bold text-gray-900 text-right">
                   {selectedAutomotiveService?.name}
                 </span>
               </div>
 
-              <div className="flex justify-between items-center pb-2 border-b border-gray-200/60">
-                <span className="text-gray-500 font-medium">Appointment Window</span>
-                <span className="font-semibold text-gray-900">
-                  {selectedCalendarDateIso} at {chosenAppointmentTimeSlot?.formattedDisplayLabel}
+              <div className="flex justify-between items-center pb-2.5 border-b border-gray-200">
+                <span className="text-gray-600 font-semibold text-xs">Araw at Oras / Window</span>
+                <span className="font-bold text-gray-900">
+                  {selectedCalendarDateIso} ({chosenAppointmentTimeSlot?.formattedDisplayLabel})
                 </span>
               </div>
 
-              <div className="flex justify-between items-center pb-2 border-b border-gray-200/60">
-                <span className="text-gray-500 font-medium">Vehicle</span>
-                <span className="font-semibold text-gray-900">
+              <div className="flex justify-between items-center pb-2.5 border-b border-gray-200">
+                <span className="text-gray-600 font-semibold text-xs">Sasakyan / Vehicle</span>
+                <span className="font-bold text-gray-900">
                   {customerVehicleDetails.modelYear}{' '}
                   {customerVehicleDetails.manufacturerMake}{' '}
                   {customerVehicleDetails.modelName}{' '}
-                  {customerVehicleDetails.licensePlateNumber
-                    ? `(${customerVehicleDetails.licensePlateNumber.toUpperCase()})`
-                    : ''}
+                  {customerVehicleDetails.licensePlateNumber ? (
+                    <span className="ml-1 text-slate-700 bg-slate-200 px-1.5 py-0.5 rounded text-xs font-mono">
+                      {customerVehicleDetails.licensePlateNumber}
+                    </span>
+                  ) : ''}
                 </span>
               </div>
 
-              <div className="flex justify-between items-center pb-2 border-b border-gray-200/60">
-                <span className="text-gray-500 font-medium">Customer</span>
-                <span className="font-semibold text-gray-900">
-                  {customerContactDetails.customerFullName} ·{' '}
-                  {customerContactDetails.customerPhoneNumber}
+              {customerVehicleDetails.currentOdometerKm && (
+                <div className="flex justify-between items-center pb-2.5 border-b border-gray-200">
+                  <span className="text-gray-600 font-semibold text-xs">Odometer Mileage</span>
+                  <span className="font-bold text-gray-900">
+                    {customerVehicleDetails.currentOdometerKm.toLocaleString()} km
+                  </span>
+                </div>
+              )}
+
+              <div className="flex justify-between items-center pb-2.5 border-b border-gray-200">
+                <span className="text-gray-600 font-semibold text-xs">May-ari / Customer</span>
+                <span className="font-bold text-gray-900">
+                  {customerContactDetails.customerFullName} · {customerContactDetails.customerPhoneNumber}
                 </span>
               </div>
 
               <div className="flex justify-between items-center pt-1 text-base">
-                <span className="font-semibold text-gray-700">Estimated Total</span>
-                <span className="font-bold text-blue-600">
-                  ~${selectedAutomotiveService?.estimatedPriceInDollars}
+                <span className="font-bold text-gray-800">Tinatayang Halaga / Estimated Total</span>
+                <span className="font-extrabold text-blue-700 text-lg">
+                  ~₱{selectedAutomotiveService?.estimatedPriceInPhp.toLocaleString('en-PH')}
                 </span>
               </div>
             </div>
 
-            <p className="text-xs text-gray-500 leading-relaxed">
-              * Payment is rendered directly at Mel&apos;s shop upon completion of service. No advance
-              credit card charge is required.
-            </p>
+            <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-start gap-2.5 text-xs text-emerald-950">
+              <Banknote className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
+              <div>
+                <p className="font-bold text-emerald-900">Walang Advance Payment o Credit Card na Kailangan</p>
+                <p className="text-emerald-800 mt-0.5 leading-relaxed">
+                  Bayad sa shop pagkatapos masuri at ma-test drive ang inyong sasakyan. Tumatanggap kami ng <strong>GCash, Maya, Debit/Credit Card, at Cash</strong>.
+                </p>
+              </div>
+            </div>
           </div>
         )}
       </div>
 
       {/* Navigation Footer Controls */}
-      <footer className="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
+      <footer className="px-5 sm:px-6 py-4 bg-slate-50 border-t-2 border-gray-100 flex items-center justify-between">
         {currentWizardStep > 1 ? (
           <button
             type="button"
             onClick={handleReturnToPreviousStep}
             disabled={isSubmittingAppointment}
-            className="flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-gray-600 hover:text-gray-900 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-400"
+            className="flex items-center gap-1 px-4 py-2.5 text-sm font-bold text-gray-700 hover:text-gray-900 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-400"
           >
             <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-            <span>Previous</span>
+            <span>Bumalik / Back</span>
           </button>
         ) : (
           <div aria-hidden="true" />
@@ -513,9 +574,9 @@ export default function BookingWizard() {
           <button
             type="button"
             onClick={handleAdvanceToNextStep}
-            className="flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+            className="flex items-center gap-1.5 px-6 py-3 rounded-xl bg-blue-600 text-white text-sm font-bold hover:bg-blue-700 transition shadow-sm focus:outline-none focus-visible:ring-3 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
           >
-            <span>Continue</span>
+            <span>Magpatuloy / Next</span>
             <ChevronRight className="w-4 h-4" aria-hidden="true" />
           </button>
         ) : (
@@ -523,15 +584,15 @@ export default function BookingWizard() {
             type="button"
             onClick={handleFinalBookingSubmission}
             disabled={isSubmittingAppointment}
-            className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition shadow-md shadow-blue-200 disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+            className="flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 text-white text-sm font-bold hover:bg-blue-700 transition shadow-md shadow-blue-200 disabled:opacity-50 focus:outline-none focus-visible:ring-3 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
           >
             {isSubmittingAppointment ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
-                <span>Reserving Your Slot...</span>
+                <span>Nire-reserve ang Inyong Bay...</span>
               </>
             ) : (
-              <span>Confirm Appointment</span>
+              <span>I-confirm ang Appointment</span>
             )}
           </button>
         )}

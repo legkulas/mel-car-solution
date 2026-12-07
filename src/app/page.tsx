@@ -5,48 +5,54 @@ import BookingWizard from '@/components/customer/BookingWizard';
 import {
   ShieldCheck,
   Clock,
-  Wrench,
-  Star,
   MapPin,
   Phone,
   LayoutDashboard,
+  Droplets,
+  Sparkles,
+  Banknote,
 } from 'lucide-react';
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 via-slate-50 to-gray-100 text-gray-900 flex flex-col justify-between font-sans">
+    <div className="min-h-screen bg-slate-50 text-gray-900 flex flex-col justify-between font-sans">
       {/* Top Banner & Navigation */}
-      <header role="banner" className="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-gray-200">
+      <header role="banner" className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b-2 border-gray-200">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="relative w-9 h-9 rounded-lg overflow-hidden border border-gray-200 bg-black shrink-0">
+            <div className="relative w-10 h-10 rounded-xl overflow-hidden border-2 border-gray-300 bg-black shrink-0 shadow-xs">
               <Image
                 src="/logo.jpg"
-                alt="Mel Gives Car Solution shop emblem"
+                alt="Mel Gives Car Solution official shop logo"
                 fill
                 className="object-cover"
                 priority
               />
             </div>
-            <span className="font-bold text-gray-900 tracking-tight text-base sm:text-lg">
-              Mel Gives Car Solution
-            </span>
+            <div>
+              <span className="font-extrabold text-gray-900 tracking-tight text-base sm:text-lg block leading-tight">
+                Mel Gives Car Solution
+              </span>
+              <span className="text-[11px] font-semibold text-blue-700 hidden sm:block">
+                Talyer & Maintenance Hub · Metro Manila
+              </span>
+            </div>
           </div>
 
-          <nav aria-label="Main site navigation" className="flex items-center gap-4 text-xs font-semibold">
+          <nav aria-label="Main site navigation" className="flex items-center gap-3 sm:gap-4 text-xs font-bold">
             <a
-              href="tel:5550192834"
-              className="hidden sm:flex items-center gap-1.5 text-gray-600 hover:text-blue-600 transition"
-              aria-label="Call Mel Gives Car Solution at 555-019-2834"
+              href="tel:09178882277"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-300 hover:bg-emerald-100 transition"
+              aria-label="Call Mel Gives Car Solution at 0917-888-2277"
             >
-              <Phone className="w-3.5 h-3.5 text-blue-600" aria-hidden="true" />
-              <span>(555) 019-2834</span>
+              <Phone className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
+              <span>0917 888 2277</span>
             </a>
             <Link
               href="/dashboard"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-200 bg-gray-50 hover:bg-gray-100 text-gray-700 transition"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border-2 border-gray-200 bg-white hover:bg-gray-100 text-gray-800 transition"
             >
-              <LayoutDashboard className="w-3.5 h-3.5 text-gray-500" aria-hidden="true" />
+              <LayoutDashboard className="w-3.5 h-3.5 text-gray-600" aria-hidden="true" />
               <span>Mechanic Login</span>
             </Link>
           </nav>
@@ -56,86 +62,154 @@ export default function Home() {
       {/* Main Content Area */}
       <main id="main-content" role="main" className="flex-1">
         {/* Hero Section */}
-        <section aria-labelledby="hero-main-heading" className="pt-8 pb-4 text-center px-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold mb-3">
-            <Star className="w-3.5 h-3.5 fill-blue-600 text-blue-600" aria-hidden="true" />
-            <span>Certified Automotive Repair & Maintenance</span>
+        <section aria-labelledby="hero-main-heading" className="pt-8 pb-4 text-center px-4 max-w-4xl mx-auto">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100 border border-blue-300 text-blue-900 text-xs font-bold mb-3 shadow-xs">
+            <Sparkles className="w-3.5 h-3.5 text-blue-700" aria-hidden="true" />
+            <span>Alagang Mekaniko · Certified PMS & Concurrency Bay Booking</span>
           </div>
+
           <h1
             id="hero-main-heading"
-            className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight"
+            className="text-3xl sm:text-4xl md:text-5xl font-black text-gray-950 tracking-tight leading-tight"
           >
-            Book Your Auto Service in 60 Seconds
+            Iwas-Tirik Car Maintenance <br className="hidden sm:inline" />
+            <span className="text-blue-700">& Guaranteed Bay Booking</span>
           </h1>
-          <p className="text-sm sm:text-base text-gray-600 max-w-lg mx-auto mt-2">
-            Transparent pricing estimates, no upfront credit card required, and dedicated 1-hour shop bays.
+
+          <p className="text-sm sm:text-base text-gray-700 max-w-2xl mx-auto mt-3 font-medium leading-relaxed">
+            Built for Philippine driving realities: heavy stop-and-go traffic (EDSA/C5), high summer heat, monsoon flash floods, and long provincial byahe. Guaranteed 1-car, 1-bay reserved slot—<strong>walang singitan, walang mahabang pila</strong>.
           </p>
+
+          {/* Quick-Scan Road Context Badges */}
+          <div className="flex flex-wrap items-center justify-center gap-2 mt-4 text-xs font-bold">
+            <span className="px-3 py-1 rounded-full bg-slate-200 text-slate-800 border border-slate-300">
+              🚗 Stop-and-Go Traffic Tested
+            </span>
+            <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
+              🌊 Tag-Ulan & Flood Water Defense
+            </span>
+            <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300">
+              ⛰️ Provincial Byahe Inspection
+            </span>
+            <span className="px-3 py-1 rounded-full bg-blue-100 text-blue-900 border border-blue-300">
+              💳 GCash / Maya / Cash Accepted
+            </span>
+          </div>
         </section>
 
         {/* Customer Interactive Booking Flow */}
-        <section aria-label="Appointment reservation tool" className="max-w-5xl mx-auto px-4 sm:px-6 w-full py-4 mb-8">
+        <section aria-label="Appointment reservation tool" className="max-w-5xl mx-auto px-4 sm:px-6 w-full py-4 mb-6">
           <BookingWizard />
         </section>
 
-        {/* Guarantees & Trust Factors */}
+        {/* Asian & Philippine Road Realities: Why Alagang Mel Works */}
         <section
-          aria-labelledby="workshop-guarantees-heading"
-          className="max-w-4xl mx-auto px-4 py-8 border-t border-gray-200/80"
+          aria-labelledby="local-conditions-heading"
+          className="max-w-5xl mx-auto px-4 sm:px-6 py-8 border-t-2 border-gray-200"
         >
-          <h2 id="workshop-guarantees-heading" className="sr-only">
-            Workshop Guarantees and Principles
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
-            <div className="flex flex-col items-center">
-              <div
-                className="w-10 h-10 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center mb-2"
-                aria-hidden="true"
-              >
-                <ShieldCheck className="w-5 h-5" />
+          <div className="text-center max-w-2xl mx-auto mb-8">
+            <h2 id="local-conditions-heading" className="text-2xl font-black text-gray-950 tracking-tight">
+              Bakit Iba ang Alagang Mel Gives Car Solution?
+            </h2>
+            <p className="text-xs sm:text-sm text-gray-600 mt-1 font-medium">
+              We design every service package specifically around local vehicle maintenance needs.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {/* Card 1: Stop-and-Go City Traffic */}
+            <div className="bg-white border-2 border-gray-200 rounded-2xl p-4.5 shadow-xs flex flex-col justify-between">
+              <div>
+                <div
+                  className="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center mb-3 font-bold"
+                  aria-hidden="true"
+                >
+                  <Clock className="w-5 h-5" />
+                </div>
+                <h3 className="font-extrabold text-gray-900 text-sm">Heavy Traffic & Idling PMS</h3>
+                <p className="text-xs text-gray-600 mt-1.5 leading-relaxed">
+                  2 hours in city traffic causes severe engine oil breakdown and carbon buildup. Our synthetic oil blend is rated for extreme idling temperatures.
+                </p>
               </div>
-              <h3 className="font-semibold text-gray-900 text-sm">Certified Master Technicians</h3>
-              <p className="text-xs text-gray-500 mt-1">
-                Servicing according to OEM manufacturer specifications and parts.
-              </p>
+              <div className="mt-3 pt-2 border-t border-gray-100 text-[11px] font-bold text-blue-700">
+                ✓ Extended engine life in gridlock
+              </div>
             </div>
 
-            <div className="flex flex-col items-center">
-              <div
-                className="w-10 h-10 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center mb-2"
-                aria-hidden="true"
-              >
-                <Clock className="w-5 h-5" />
+            {/* Card 2: Tag-ulan & Flood Water */}
+            <div className="bg-white border-2 border-gray-200 rounded-2xl p-4.5 shadow-xs flex flex-col justify-between">
+              <div>
+                <div
+                  className="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center mb-3 font-bold"
+                  aria-hidden="true"
+                >
+                  <Droplets className="w-5 h-5" />
+                </div>
+                <h3 className="font-extrabold text-gray-900 text-sm">Tag-Ulan & Baha Protection</h3>
+                <p className="text-xs text-gray-600 mt-1.5 leading-relaxed">
+                  Wading through knee-deep rain floods washes away axle grease and rusts underchassis components. We inspect rubber boots, brakes, and wheel bearings.
+                </p>
               </div>
-              <h3 className="font-semibold text-gray-900 text-sm">Strict Zero Double-Booking</h3>
-              <p className="text-xs text-gray-500 mt-1">
-                Dedicated service bay allocated solely for your reserved time.
-              </p>
+              <div className="mt-3 pt-2 border-t border-gray-100 text-[11px] font-bold text-sky-700">
+                ✓ Post-monsoon underchassis check
+              </div>
             </div>
 
-            <div className="flex flex-col items-center">
-              <div
-                className="w-10 h-10 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mb-2"
-                aria-hidden="true"
-              >
-                <Wrench className="w-5 h-5" />
+            {/* Card 3: Zero Singitan Guarantee */}
+            <div className="bg-white border-2 border-gray-200 rounded-2xl p-4.5 shadow-xs flex flex-col justify-between">
+              <div>
+                <div
+                  className="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-3 font-bold"
+                  aria-hidden="true"
+                >
+                  <ShieldCheck className="w-5 h-5" />
+                </div>
+                <h3 className="font-extrabold text-gray-900 text-sm">Walang Singitan Bay Guarantee</h3>
+                <p className="text-xs text-gray-600 mt-1.5 leading-relaxed">
+                  Every booked appointment locks out that service bay in our database using PostgreSQL exclusion locks. Walang unahan—nakalaan ang oras para sa iyo.
+                </p>
               </div>
-              <h3 className="font-semibold text-gray-900 text-sm">Upfront Honest Pricing</h3>
-              <p className="text-xs text-gray-500 mt-1">
-                Pay in-shop only after your vehicle has been serviced and inspected.
-              </p>
+              <div className="mt-3 pt-2 border-t border-gray-100 text-[11px] font-bold text-amber-800">
+                ✓ 100% Guaranteed slot availability
+              </div>
+            </div>
+
+            {/* Card 4: Transparent Pricing */}
+            <div className="bg-white border-2 border-gray-200 rounded-2xl p-4.5 shadow-xs flex flex-col justify-between">
+              <div>
+                <div
+                  className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-3 font-bold"
+                  aria-hidden="true"
+                >
+                  <Banknote className="w-5 h-5" />
+                </div>
+                <h3 className="font-extrabold text-gray-900 text-sm">Bayad sa Shop Pagkatapos</h3>
+                <p className="text-xs text-gray-600 mt-1.5 leading-relaxed">
+                  Walang advance deposit. Transparent estimate sa simula, at bayaran lamang sa talyer pagkatapos ng trabaho at test drive. GCash, Maya, at Cash.
+                </p>
+              </div>
+              <div className="mt-3 pt-2 border-t border-gray-100 text-[11px] font-bold text-emerald-700">
+                ✓ No hidden charges, no surprises
+              </div>
             </div>
           </div>
         </section>
       </main>
 
       {/* Footer Landmark with Contact and Address */}
-      <footer role="contentinfo" className="bg-white border-t border-gray-200 py-6 text-center text-xs text-gray-500">
+      <footer role="contentinfo" className="bg-white border-t-2 border-gray-200 py-6 text-xs text-gray-600">
         <div className="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <address className="flex items-center gap-1.5 not-italic text-gray-600">
-            <MapPin className="w-3.5 h-3.5 text-gray-400" aria-hidden="true" />
-            <span>Mel Gives Car Solution Workshop · Operating Hours: Mon–Sat 8:00 AM – 5:00 PM</span>
+          <address className="flex flex-col sm:flex-row items-center gap-2 not-italic text-center sm:text-left">
+            <span className="flex items-center gap-1 font-semibold text-gray-800">
+              <MapPin className="w-3.5 h-3.5 text-blue-600" aria-hidden="true" />
+              Mel Gives Car Solution Workshop · Accessible via SLEX / NLEX Service Roads
+            </span>
+            <span className="hidden sm:inline text-gray-400">|</span>
+            <span className="text-gray-600">Lunes–Sabado 8:00 AM – 5:00 PM</span>
           </address>
-          <p>© {new Date().getFullYear()} Mel Gives Car Solution. All rights reserved.</p>
+          <p className="font-medium text-gray-500">
+            © {new Date().getFullYear()} Mel Gives Car Solution. Proudly serving Filipino drivers.
+          </p>
         </div>
       </footer>
     </div>

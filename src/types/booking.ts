@@ -9,8 +9,13 @@ export interface AutomotiveService {
   name: string;
   description: string;
   durationInMinutes: number;
-  estimatedPriceInDollars: number;
+  estimatedPriceInPhp: number;
+  /** @deprecated Kept for legacy backward compatibility */
+  estimatedPriceInDollars?: number;
   isActive: boolean;
+  categoryTag?: string;
+  idealForContext?: string;
+  mileageInterval?: string;
 }
 
 /** Represents a 1-hour appointment window */
@@ -34,6 +39,8 @@ export interface CustomerVehicleInformation {
   manufacturerMake: string;
   modelName: string;
   licensePlateNumber?: string;
+  vehicleBodyType?: string;
+  currentOdometerKm?: number;
 }
 
 /** Complete booking payload submitted to the server */

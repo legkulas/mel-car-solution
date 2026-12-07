@@ -7,15 +7,16 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Mel Gives Car Solution | Certified Automotive Repair & Scheduling',
+  title: 'Mel Gives Car Solution | Iwas-Tirik Car Maintenance & Bay Booking',
   description:
-    'Book certified automotive mechanic appointments online with upfront pricing and guaranteed 1-hour bay slots.',
+    'Book certified automotive mechanic appointments online with upfront Philippine Peso (₱) pricing, guaranteed 1-car 1-bay slots, and heavy-traffic/flood-ready PMS packages.',
   keywords: [
-    'car repair',
+    'car repair philippines',
     'mechanic scheduling',
-    'oil change',
+    'change oil manila',
+    'pms promo',
     'brake service',
-    'engine diagnostics',
+    'flood underchassis check',
     'auto repair shop',
   ],
 };

@@ -17,13 +17,14 @@ CREATE TABLE IF NOT EXISTS services (
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- Seed Initial Services
+-- Seed Initial Services with Philippine Peso (₱) pricing & local road context
 INSERT INTO services (name, description, duration_minutes, price_estimate) VALUES
-('Synthetic Oil & Filter Change', 'Full synthetic oil replacement, new filter, fluid top-up, and 20-point safety inspection.', 60, 75.00),
-('Brake Inspection & Pad Replacement', 'Comprehensive brake system check, rotor inspection, and front or rear pad replacement.', 90, 180.00),
-('General Diagnostics & Check Engine', 'OBD-II computer diagnostics, battery/alternator test, and component troubleshooting.', 60, 95.00),
-('Tire Rotation & Wheel Balancing', 'Even tread wear rotation, pressure optimization, and precision high-speed wheel balancing.', 45, 50.00),
-('Transmission & Coolant Flush', 'Complete fluid exchange, system purge, and leak pressure test.', 90, 160.00)
+('Comprehensive PMS & Full Synthetic Oil Change', 'Formulated for severe stop-and-go city idling (EDSA/C5). Includes 4L–5L synthetic motor oil, OEM filter, 30-point flood/underchassis safety audit, and essential fluid top-offs.', 60, 3200.00),
+('Heavy-Traffic Brake Service & Ceramic Pad Replacement', 'Critical for bumper-to-bumper city traffic and steep highway ramps. Rotor wear measurement, caliper pin lubrication, brake fluid test, and ceramic pad installation.', 90, 2850.00),
+('Tag-Ulan & Flood Water Underchassis Inspection', 'Specialized post-flood or rainy season checkup. Full inspection of steering rack boots, suspension bushings, ball joints, wheel bearing seals, and exhaust rust protection.', 60, 1450.00),
+('Computer Diagnostics & High-Heat Aircon Inspection', '35°C+ tropical heat diagnostics. OBD-II sensor scanner review, alternator charging test, 12V battery health, cabin AC vent cooling pressure, and radiator fan motor check.', 60, 1800.00),
+('Radiator Coolant & ATF / CVT Transmission Flush', 'Prevents engine overheating and transmission slippage in brutal midday traffic jams. Pressurized coolant exchange and transmission fluid refresh.', 90, 3950.00),
+('Camber Alignment, Wheel Balancing & Tire Rotation', 'Corrects steering drift caused by street potholes, concrete ruts, and road work. Electronic wheel balancing, tire rotation, and tire pressure calibration.', 45, 1200.00)
 ON CONFLICT DO NOTHING;
 
 -- 2. Customers Table

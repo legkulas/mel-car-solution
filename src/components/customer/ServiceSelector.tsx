@@ -2,59 +2,93 @@
 
 /**
  * ServiceSelector Component
- * Allows customers to browse and choose an automotive service.
- * Conforms to W3C WAI-ARIA standards for selectable option groups.
+ * Specially designed for Asian and Philippine driving conditions:
+ * - Stop-and-go city traffic, monsoon flood exposure, high-ambient heat, and rough road surfaces.
+ * Conforms to W3C WAI-ARIA standards for selectable option groups with high-contrast, glare-resistant styling.
  */
 
 import React from 'react';
 import { AutomotiveService } from '@/types/booking';
-import { Wrench, Disc, Cpu, Gauge, RefreshCw, Check } from 'lucide-react';
+import { Wrench, Disc, Cpu, Gauge, RefreshCw, Droplets, Check } from 'lucide-react';
 
 export const CATALOG_AUTOMOTIVE_SERVICES: AutomotiveService[] = [
   {
     id: 'service-synthetic-oil-change',
-    name: 'Synthetic Oil & Filter Change',
+    name: 'Comprehensive PMS & Full Synthetic Oil Change',
     description:
-      'Complete synthetic motor oil drain and refill, premium filter replacement, fluid top-off, and multi-point safety check.',
+      'Formulated for severe stop-and-go city idling (EDSA/C5). Includes 4L–5L synthetic motor oil, OEM oil filter, 30-point flood/underchassis safety audit, and essential fluid top-offs.',
     durationInMinutes: 60,
-    estimatedPriceInDollars: 75,
+    estimatedPriceInPhp: 3200,
+    estimatedPriceInDollars: 58,
     isActive: true,
+    categoryTag: 'Stop-and-Go Traffic Essential',
+    idealForContext: 'Daily commuters, Grab/taxi vehicles, city hatchbacks & MPVs',
+    mileageInterval: 'Every 5,000–10,000 km',
   },
   {
     id: 'service-brake-pad-replacement',
-    name: 'Brake Inspection & Pad Replacement',
+    name: 'Heavy-Traffic Brake Service & Ceramic Pad Replacement',
     description:
-      'Comprehensive inspection of rotors, calipers, and hydraulic lines with front or rear ceramic pad installation.',
+      'Critical for bumper-to-bumper city traffic and steep highway ramps. Includes rotor thickness measurement, caliper pin lubrication, brake fluid test, and ceramic pad installation.',
     durationInMinutes: 90,
-    estimatedPriceInDollars: 180,
+    estimatedPriceInPhp: 2850,
+    estimatedPriceInDollars: 52,
     isActive: true,
+    categoryTag: 'Brakes & Mountain Byahe Ready',
+    idealForContext: 'Squeaking brakes, pedal pulsation, provincial trips to Baguio/Tagaytay',
+    mileageInterval: 'Every 20,000–30,000 km',
+  },
+  {
+    id: 'service-flood-underchassis-check',
+    name: 'Tag-Ulan & Flood Water Underchassis Inspection',
+    description:
+      'Specialized post-flood or rainy season checkup. Full inspection of steering rack boots, suspension bushings, ball joints, wheel bearing seals, and exhaust rust protection.',
+    durationInMinutes: 60,
+    estimatedPriceInPhp: 1450,
+    estimatedPriceInDollars: 26,
+    isActive: true,
+    categoryTag: 'Monsoon & Flood Defense',
+    idealForContext: 'Vehicles driven through floodwater, pothole-heavy routes, rainy season',
+    mileageInterval: 'Post-flood or twice a year',
   },
   {
     id: 'service-engine-diagnostics',
-    name: 'General Diagnostics & Check Engine',
+    name: 'Computer Diagnostics & High-Heat Aircon Inspection',
     description:
-      'Professional OBD-II computer diagnostic scanning, battery/charging circuit analysis, and comprehensive sensor review.',
+      '35°C+ tropical heat diagnostics. OBD-II sensor scanner review, alternator charging test, 12V battery health, cabin AC vent cooling pressure, and radiator fan motor check.',
     durationInMinutes: 60,
-    estimatedPriceInDollars: 95,
+    estimatedPriceInPhp: 1800,
+    estimatedPriceInDollars: 33,
     isActive: true,
-  },
-  {
-    id: 'service-tire-rotation-balance',
-    name: 'Tire Rotation & High-Speed Balancing',
-    description:
-      'Even tread wear cross-rotation, tire pressure calibration, and precision electronic wheel balancing.',
-    durationInMinutes: 45,
-    estimatedPriceInDollars: 50,
-    isActive: true,
+    categoryTag: 'Iwas-Tirik & Cooling Check',
+    idealForContext: 'Check engine light, weak air conditioning, battery warning lights',
+    mileageInterval: 'When warning lights appear or before summer',
   },
   {
     id: 'service-fluid-flush-exchange',
-    name: 'Transmission & Coolant Flush',
+    name: 'Radiator Coolant & ATF / CVT Transmission Flush',
     description:
-      'Complete cooling system and transmission fluid exchange with pressurized leak and thermostat testing.',
+      'Prevents engine overheating and transmission slippage in brutal midday traffic jams. Complete pressurized coolant exchange and fresh transmission fluid refresh.',
     durationInMinutes: 90,
-    estimatedPriceInDollars: 160,
+    estimatedPriceInPhp: 3950,
+    estimatedPriceInDollars: 72,
     isActive: true,
+    categoryTag: 'Overheating & Gearbox Defense',
+    idealForContext: 'Automatic & CVT transmissions over 40,000 km, crawling traffic',
+    mileageInterval: 'Every 40,000 km or 2 years',
+  },
+  {
+    id: 'service-tire-rotation-balance',
+    name: 'Camber Alignment, Wheel Balancing & Tire Rotation',
+    description:
+      'Corrects steering drift caused by street potholes, concrete ruts, and road work. Electronic wheel balancing, tire rotation, and tire pressure calibration.',
+    durationInMinutes: 45,
+    estimatedPriceInPhp: 1200,
+    estimatedPriceInDollars: 22,
+    isActive: true,
+    categoryTag: 'Pothole & Rough Road Realignment',
+    idealForContext: 'Steering vibration at 80 km/h on expressways, uneven tire wear',
+    mileageInterval: 'Every 10,000 km',
   },
 ];
 
@@ -68,31 +102,36 @@ export default function ServiceSelector({
   onServiceSelectionChange,
 }: ServiceSelectorProps) {
   function renderServiceCategoryIcon(serviceIdentifier: string) {
-    const iconBaseClasses = 'w-5 h-5';
+    const iconBaseClasses = 'w-5 h-5 shrink-0';
     switch (serviceIdentifier) {
       case 'service-brake-pad-replacement':
-        return <Disc className={`${iconBaseClasses} text-amber-500`} aria-hidden="true" />;
+        return <Disc className={`${iconBaseClasses} text-amber-600`} aria-hidden="true" />;
+      case 'service-flood-underchassis-check':
+        return <Droplets className={`${iconBaseClasses} text-sky-600`} aria-hidden="true" />;
       case 'service-engine-diagnostics':
-        return <Cpu className={`${iconBaseClasses} text-purple-500`} aria-hidden="true" />;
+        return <Cpu className={`${iconBaseClasses} text-indigo-600`} aria-hidden="true" />;
       case 'service-tire-rotation-balance':
-        return <Gauge className={`${iconBaseClasses} text-emerald-500`} aria-hidden="true" />;
+        return <Gauge className={`${iconBaseClasses} text-emerald-600`} aria-hidden="true" />;
       case 'service-fluid-flush-exchange':
-        return <RefreshCw className={`${iconBaseClasses} text-cyan-500`} aria-hidden="true" />;
+        return <RefreshCw className={`${iconBaseClasses} text-teal-600`} aria-hidden="true" />;
       default:
-        return <Wrench className={`${iconBaseClasses} text-blue-500`} aria-hidden="true" />;
+        return <Wrench className={`${iconBaseClasses} text-blue-600`} aria-hidden="true" />;
     }
   }
 
   return (
-    <fieldset className="space-y-3 border-0 p-0 m-0">
-      <legend className="text-sm font-semibold text-gray-600 uppercase tracking-wider block mb-2">
-        Step 1: Select an Automotive Service
+    <fieldset className="space-y-3.5 border-0 p-0 m-0">
+      <legend className="text-sm font-bold text-gray-900 uppercase tracking-wide block mb-1">
+        Hakbang 1: Select Your Service / Piliin ang Serbisyo
       </legend>
+      <p className="text-xs text-gray-600 mb-3">
+        Tailored for Philippine road conditions—heavy traffic, rainy season, high heat, and long provincial byahe.
+      </p>
 
       <div
         role="radiogroup"
-        aria-label="Available auto repair and maintenance services"
-        className="grid grid-cols-1 sm:grid-cols-2 gap-3"
+        aria-label="Available auto repair and PMS services for Philippine drivers"
+        className="grid grid-cols-1 md:grid-cols-2 gap-3.5"
       >
         {CATALOG_AUTOMOTIVE_SERVICES.map((automotiveService) => {
           const isServiceSelected =
@@ -111,45 +150,63 @@ export default function ServiceSelector({
                   onServiceSelectionChange(automotiveService);
                 }
               }}
-              className={`cursor-pointer text-left p-4 rounded-2xl border transition-all duration-150 flex flex-col justify-between relative select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${
+              className={`cursor-pointer text-left p-4.5 rounded-2xl border-2 transition-all duration-150 flex flex-col justify-between relative select-none focus:outline-none focus-visible:ring-3 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${
                 isServiceSelected
-                  ? 'border-blue-600 bg-blue-50/60 ring-1 ring-blue-600 shadow-xs'
-                  : 'border-gray-200 bg-white hover:border-gray-300 hover:shadow-xs'
+                  ? 'border-blue-600 bg-blue-50/70 shadow-sm ring-1 ring-blue-600'
+                  : 'border-gray-200 bg-white hover:border-blue-300 hover:shadow-xs'
               }`}
             >
-              <div className="flex items-start justify-between w-full mb-3">
-                <div
-                  className="p-2.5 rounded-xl bg-gray-50 border border-gray-100 flex items-center justify-center"
-                  aria-hidden="true"
-                >
-                  {renderServiceCategoryIcon(automotiveService.id)}
+              {/* Category Pill and Check Indicator */}
+              <div className="flex items-start justify-between w-full gap-2 mb-2.5">
+                <div className="flex items-center gap-2">
+                  <div
+                    className="p-2 rounded-xl bg-gray-100/90 border border-gray-200/80 flex items-center justify-center"
+                    aria-hidden="true"
+                  >
+                    {renderServiceCategoryIcon(automotiveService.id)}
+                  </div>
+                  {automotiveService.categoryTag && (
+                    <span className="text-[11px] font-bold text-slate-700 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md tracking-tight">
+                      {automotiveService.categoryTag}
+                    </span>
+                  )}
                 </div>
 
-                {isServiceSelected && (
+                {isServiceSelected ? (
                   <span
-                    className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-blue-600 text-white"
-                    aria-label="Selected"
+                    className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-blue-600 text-white shrink-0 shadow-xs"
+                    aria-label="Napili / Selected"
                   >
-                    <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                    <Check className="w-3.5 h-3.5 stroke-[3]" aria-hidden="true" />
                   </span>
+                ) : (
+                  <span className="w-5 h-5 rounded-full border-2 border-gray-300 shrink-0" aria-hidden="true" />
                 )}
               </div>
 
-              <div>
-                <h3 className="font-semibold text-gray-900 text-base leading-snug">
+              {/* Service Title & Description */}
+              <div className="space-y-1.5 flex-1">
+                <h3 className="font-bold text-gray-900 text-base leading-snug">
                   {automotiveService.name}
                 </h3>
-                <p className="text-xs text-gray-500 mt-1.5 line-clamp-2 leading-relaxed">
+                <p className="text-xs text-gray-600 leading-relaxed">
                   {automotiveService.description}
                 </p>
+
+                {automotiveService.idealForContext && (
+                  <p className="text-[11px] text-blue-900/80 bg-blue-100/50 rounded-lg px-2 py-1 mt-2 font-medium">
+                    <span className="font-semibold text-blue-950">Best for:</span> {automotiveService.idealForContext}
+                  </p>
+                )}
               </div>
 
-              <div className="flex items-center justify-between mt-4 pt-3 border-t border-gray-100 text-xs">
-                <span className="text-gray-500 font-medium">
-                  {automotiveService.durationInMinutes} minutes
+              {/* Price and Duration */}
+              <div className="flex items-center justify-between mt-4 pt-3 border-t border-gray-200/70 text-xs">
+                <span className="text-gray-600 font-medium flex items-center gap-1">
+                  ⏱️ {automotiveService.durationInMinutes} mins allocated bay
                 </span>
-                <span className="font-bold text-gray-900 text-sm">
-                  Est. ${automotiveService.estimatedPriceInDollars}
+                <span className="font-extrabold text-blue-700 text-base">
+                  Est. ₱{automotiveService.estimatedPriceInPhp.toLocaleString('en-PH')}
                 </span>
               </div>
             </div>
