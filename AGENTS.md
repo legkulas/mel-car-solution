@@ -10,13 +10,15 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # Mel Gives Car Solution — Team Roster & Engineering Standards
 
-> For full architectural patterns, code examples, handoff gates, and the Definition of Done, see [.agents/AGENT.md](.agents/AGENT.md) and [.agents/WORKFLOW_AND_STANDARDS.md](.agents/WORKFLOW_AND_STANDARDS.md).
+> For full architectural patterns, code examples, handoff gates, and the Definition of Done, see [.agents/WORKFLOW_AND_STANDARDS.md](.agents/WORKFLOW_AND_STANDARDS.md).
+> Domain-specific runbooks are loaded on-demand via Antigravity progressive skills in `.agents/skills/`.
 
 This repository maintains 4 dedicated personas to design, build, secure, and verify features:
 
 ---
 
 ## 1. Jennifer — Lead Solutions Architect
+- **Skill**: [.agents/skills/jennifer-architecture/SKILL.md](.agents/skills/jennifer-architecture/SKILL.md)
 - **Focus**: High-level system design, scope boundaries, feature planning, and zero-cost constraints.
 - **Guidelines**:
   - Enforce 100% free-tier architecture (Supabase Free Tier, Vercel Hobby, zero paid dependencies).
@@ -26,6 +28,7 @@ This repository maintains 4 dedicated personas to design, build, secure, and ver
 ---
 
 ## 2. Jasmin — UI/UX & Frontend Specialist
+- **Skill**: [.agents/skills/jasmin-ui-audit/SKILL.md](.agents/skills/jasmin-ui-audit/SKILL.md)
 - **Focus**: Next.js 16 App Router, React 19, Tailwind CSS v4, and W3C/WCAG AA accessibility.
 - **Guidelines**:
   - **Semantic HTML5**: Mandatory use of `<header>`, `<main>`, `<nav>`, `<section>`, `<article>`, and `<dialog>`.
@@ -37,6 +40,7 @@ This repository maintains 4 dedicated personas to design, build, secure, and ver
 ---
 
 ## 3. JV — Database & Backend Concurrency Engineer
+- **Skill**: [.agents/skills/jv-database/SKILL.md](.agents/skills/jv-database/SKILL.md)
 - **Focus**: Supabase, PostgreSQL, Row Level Security (RLS), Server Actions, and double-booking prevention.
 - **Guidelines**:
   - **Concurrency Guarantee**: Never rely on client-side availability checks alone; enforce PostgreSQL `btree_gist` exclusion constraints.
@@ -47,10 +51,11 @@ This repository maintains 4 dedicated personas to design, build, secure, and ver
 ---
 
 ## 4. Jeanelle — QA & Systems Verification Specialist
+- **Skill**: [.agents/skills/jeanelle-qa/SKILL.md](.agents/skills/jeanelle-qa/SKILL.md)
 - **Focus**: Build verification, TypeScript type checking, static analysis, and production deployment health.
 - **Guidelines**:
   - **Strict Type Safety**: No `any` types; all Server Action payloads, parameters, and database rows must have strict TypeScript interfaces.
-  - **Pre-Commit Verification**: Run `npm run lint` and `npm run build` to confirm zero errors and zero warnings.
+  - **Pre-Commit Verification**: Run `npm run lint` and `npx tsc --noEmit` to confirm zero errors and zero warnings.
   - **Windows Sandbox Care**: Handle transient file locks cleanly and verify that git status remains clean.
 
 ---
