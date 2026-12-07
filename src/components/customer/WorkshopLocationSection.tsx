@@ -1,0 +1,130 @@
+import React from 'react';
+import { MapPin, Clock, Phone, Navigation, ShieldCheck } from 'lucide-react';
+
+export default function WorkshopLocationSection() {
+  return (
+    <section
+      id="location"
+      aria-labelledby="location-heading"
+      className="py-14 bg-gradient-to-b from-white via-blue-50/30 to-slate-100 border-t border-blue-100"
+    >
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="bg-white rounded-3xl border-2 border-slate-200 p-6 sm:p-8 lg:p-10 shadow-lg flex flex-col lg:flex-row items-stretch justify-between gap-8">
+          {/* Workshop Details & Hours */}
+          <div className="flex-1 flex flex-col justify-between">
+            <div>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100 text-blue-900 text-xs font-bold mb-3">
+                <Navigation className="w-3.5 h-3.5 text-blue-700" aria-hidden="true" />
+                <span>Madaling Puntahan · Waze & Google Maps Ready</span>
+              </div>
+
+              <h2
+                id="location-heading"
+                className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight"
+              >
+                Bisitahin ang Aming Talyer
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 mt-2 font-medium leading-relaxed">
+                May maluwag na customer lounge na may aircon, high-speed Wi-Fi, at transparent glass view kung saan puwede mong panoorin ang paggawa sa iyong sasakyan.
+              </p>
+
+              {/* Info Items */}
+              <div className="mt-6 space-y-4">
+                <div className="flex items-start gap-3 text-xs sm:text-sm">
+                  <div className="p-2 rounded-xl bg-blue-50 text-blue-700 shrink-0 border border-blue-100">
+                    <MapPin className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <strong className="block text-slate-900 font-extrabold">Address & Lokasyon</strong>
+                    <span className="text-slate-600 block mt-0.5">
+                      Mel Gives Car Solution Workshop, Service Road, Metro Manila
+                    </span>
+                    <span className="text-[11px] font-bold text-blue-700">
+                      (5 minuto mula sa highway exit, accessible para sa lahat ng sedans at SUVs)
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3 text-xs sm:text-sm">
+                  <div className="p-2 rounded-xl bg-blue-50 text-blue-700 shrink-0 border border-blue-100">
+                    <Clock className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <strong className="block text-slate-900 font-extrabold">Oras ng Operasyon</strong>
+                    <span className="text-slate-600 block mt-0.5">
+                      Lunes hanggang Sabado: 8:00 AM – 5:00 PM
+                    </span>
+                    <span className="text-[11px] text-slate-500 font-medium">
+                      Linggo: Reserved for emergency fleet diagnostics
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3 text-xs sm:text-sm">
+                  <div className="p-2 rounded-xl bg-emerald-50 text-emerald-700 shrink-0 border border-emerald-200">
+                    <Phone className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <strong className="block text-slate-900 font-extrabold">Hotline & Customer Support</strong>
+                    <div className="flex items-center gap-3 mt-1">
+                      <a
+                        href="tel:09178882277"
+                        className="font-black text-emerald-800 hover:text-emerald-950 underline text-sm"
+                      >
+                        0917 888 2277
+                      </a>
+                      <span className="text-slate-400">·</span>
+                      <a
+                        href="tel:09205553311"
+                        className="font-black text-emerald-800 hover:text-emerald-950 underline text-sm"
+                      >
+                        0920 555 3311
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Reassurance Banner */}
+            <div className="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-blue-900 font-bold">
+              <ShieldCheck className="w-4 h-4 text-blue-600 shrink-0" aria-hidden="true" />
+              <span>Garantisadong walang singitan kapag may confirmed online appointment.</span>
+            </div>
+          </div>
+
+          {/* Quick Contact & Action Card */}
+          <div className="w-full lg:w-80 bg-blue-50/70 border-2 border-blue-100 rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <span className="text-[11px] font-extrabold uppercase tracking-wider text-blue-700">
+                Pang-Araw-Araw o Bago Mag-Byahe
+              </span>
+              <h3 className="text-lg font-black text-slate-950 mt-1">
+                Kailangan ng agarang payo bago bumyahe?
+              </h3>
+              <p className="text-xs text-slate-600 mt-2 leading-relaxed">
+                Tumawag o mag-text sa aming chief mechanic bago umalis para sa Tagaytay, Baguio, o Bicol. Libreng konsultasyon sa telepono.
+              </p>
+            </div>
+
+            <div className="mt-6 space-y-2.5">
+              <a
+                href="tel:09178882277"
+                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-md transition"
+              >
+                <Phone className="w-4 h-4" aria-hidden="true" />
+                <span>Tumawag sa Mekaniko</span>
+              </a>
+              <a
+                href="#booking-wizard"
+                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs shadow-md transition"
+              >
+                <span>Mag-book ng Bay Slot</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

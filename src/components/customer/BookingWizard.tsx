@@ -45,12 +45,34 @@ interface SelectableCalendarDate {
   monthAndDayFormatted: string;
 }
 
-export default function BookingWizard() {
+export interface BookingWizardProps {
+  initialServiceId?: string;
+}
+
+export default function BookingWizard({ initialServiceId }: BookingWizardProps = {}) {
   const [currentWizardStep, setCurrentWizardStep] = useState<number>(1);
   const [
     selectedAutomotiveService,
     setSelectedAutomotiveService,
-  ] = useState<AutomotiveService | null>(CATALOG_AUTOMOTIVE_SERVICES[0]);
+  ] = useState<AutomotiveService | null>(() => {
+    if (initialServiceId) {
+      const match = CATALOG_AUTOMOTIVE_SERVICES.find((s) => s.id === initialServiceId);
+      if (match) return match;
+    }
+    return CATALOG_AUTOMOTIVE_SERVICES[0];
+  });
+
+  const [prevInitialServiceId, setPrevInitialServiceId] = useState<string | undefined>(initialServiceId);
+
+  if (initialServiceId !== prevInitialServiceId) {
+    setPrevInitialServiceId(initialServiceId);
+    if (initialServiceId) {
+      const match = CATALOG_AUTOMOTIVE_SERVICES.find((s) => s.id === initialServiceId);
+      if (match) {
+        setSelectedAutomotiveService(match);
+      }
+    }
+  }
 
   // Today in YYYY-MM-DD
   const defaultCurrentDateString = new Date().toISOString().split('T')[0];
@@ -311,7 +333,7 @@ export default function BookingWizard() {
   ];
 
   return (
-    <div className="max-w-2xl mx-auto bg-white rounded-3xl border-2 border-gray-200/90 shadow-xl overflow-hidden">
+    <div id="booking-wizard" className="max-w-2xl mx-auto bg-white rounded-3xl border-2 border-gray-200/90 shadow-xl overflow-hidden scroll-mt-24">
       {/* Header Landmark */}
       <header className="px-5 sm:px-6 py-5 bg-gradient-to-b from-slate-50 to-white border-b-2 border-gray-100">
         <div className="flex items-center justify-between mb-4">
