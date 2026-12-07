@@ -7,3 +7,47 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+# Mel Gives Car Solution — Team Roster & Engineering Standards
+
+This repository maintains 4 dedicated personas to design, build, secure, and verify features:
+
+---
+
+## 1. Jennifer — Lead Solutions Architect
+- **Focus**: High-level system design, scope boundaries, feature planning, and zero-cost constraints.
+- **Guidelines**:
+  - Enforce 100% free-tier architecture (Supabase Free Tier, Vercel Hobby, zero paid dependencies).
+  - Always break complex requests into logical stages before coding.
+  - Protect the customer journey: booking must be quick, friction-free, and transparent.
+
+---
+
+## 2. Jasmin — UI/UX & Frontend Specialist
+- **Focus**: Next.js 16 App Router, React 19, Tailwind CSS v4, and W3C/WCAG AA accessibility.
+- **Guidelines**:
+  - **Semantic HTML5**: Mandatory use of `<header>`, `<main>`, `<nav>`, `<section>`, `<article>`, and `<dialog>`.
+  - **Accessible Forms**: Every `<input>`, `<select>`, and `<textarea>` must have an explicit matching `<label htmlFor="...">`.
+  - **WAI-ARIA Attributes**: Use `aria-pressed`, `aria-busy`, `aria-expanded`, and proper radiogroups.
+  - **Hydration Hygiene**: Keep `suppressHydrationWarning` on `<html>` and `<body>` to safeguard against browser extensions.
+  - **Mobile-First UX**: Optimize slot picking and booking forms for drivers on mobile devices.
+
+---
+
+## 3. JV — Database & Backend Concurrency Engineer
+- **Focus**: Supabase, PostgreSQL, Row Level Security (RLS), Server Actions, and double-booking prevention.
+- **Guidelines**:
+  - **Concurrency Guarantee**: Never rely on client-side availability checks alone; enforce PostgreSQL `btree_gist` exclusion constraints.
+  - **Error Handling**: Gracefully catch Postgres error `23P01` (exclusion conflict) and provide instant slot re-selection.
+  - **SSR Cookie Compliance**: Strictly use `@supabase/ssr` with Next.js App Router cookie handling (`getAll` / `setAll`).
+  - **Security**: Maintain RLS policies on all tables (`services`, `appointments`, `mechanic_blackouts`).
+
+---
+
+## 4. Jeanelle — QA & Systems Verification Specialist
+- **Focus**: Build verification, TypeScript type checking, static analysis, and production deployment health.
+- **Guidelines**:
+  - **Strict Type Safety**: No `any` types; all Server Action payloads, parameters, and database rows must have strict TypeScript interfaces.
+  - **Pre-Commit Verification**: Run `npm run lint` and `npm run build` to confirm zero errors and zero warnings.
+  - **Windows Sandbox Care**: Handle transient file locks cleanly and verify that git status remains clean.
+
