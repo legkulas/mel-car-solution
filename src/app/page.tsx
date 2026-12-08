@@ -48,9 +48,9 @@ export default function Home() {
 
         {/* 7. Interactive 1-Car, 1-Bay Reservation Flow */}
         <section
-          id="booking-wizard-section"
+          id="booking-wizard"
           aria-label="Appointment reservation tool"
-          className="max-w-5xl mx-auto px-4 sm:px-6 w-full py-12"
+          className="max-w-5xl mx-auto px-4 sm:px-6 w-full py-12 scroll-mt-24"
         >
           <div className="text-center max-w-xl mx-auto mb-6">
             <span className="text-xs font-bold uppercase tracking-widest text-red-600 bg-red-50 px-3 py-1 rounded-full border border-red-200">
