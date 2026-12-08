@@ -10,7 +10,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem; /* 88px offset for sticky header */
+  scroll-padding-top: 6rem; /* 96px offset for sticky header */
 }
 
 body {

@@ -333,7 +333,7 @@ export default function BookingWizard({ initialServiceId }: BookingWizardProps =
   ];
 
   return (
-    <div id="booking-wizard" className="max-w-2xl mx-auto bg-white rounded-3xl border-2 border-gray-200/90 shadow-xl overflow-hidden scroll-mt-24">
+    <div id="booking-wizard-card" className="max-w-2xl mx-auto bg-white rounded-3xl border-2 border-gray-200/90 shadow-xl overflow-hidden">
       {/* Header Landmark */}
       <header className="px-5 sm:px-6 py-5 bg-gradient-to-b from-slate-50 to-white border-b-2 border-gray-100">
         <div className="flex items-center justify-between mb-4">

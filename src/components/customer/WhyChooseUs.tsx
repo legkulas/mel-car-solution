@@ -48,7 +48,7 @@ const PILLARS: Pillar[] = [
 export default function WhyChooseUs() {
   return (
     <section
-      id="why-us"
+      id="about"
       aria-labelledby="why-choose-us-heading"
       className="motix-why-section"
     >

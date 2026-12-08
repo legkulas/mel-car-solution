@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Phone, LayoutDashboard } from 'lucide-react';
 import CopyPhoneNumberButton from './CopyPhoneNumberButton';
+import { smoothScrollTo } from '@/utils/smoothScroll';
 
 export default function MotixHeader() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -33,26 +34,10 @@ export default function MotixHeader() {
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
     e.preventDefault();
-    const targetElement = document.getElementById(targetId);
-    if (!targetElement) return;
-
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    // Header offset: 80px sticky header height + 12px breathing room so titles aren't clipped
-    const headerOffset = 84;
-    const elementPosition = targetElement.getBoundingClientRect().top;
-    const offsetPosition = elementPosition + window.scrollY - headerOffset;
-
-    window.scrollTo({
-      top: offsetPosition,
-      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+    smoothScrollTo(targetId, {
+      headerOffset: 88,
+      updateHash: true,
     });
-
-    if (typeof window !== 'undefined' && window.history.pushState) {
-      window.history.pushState(null, '', `#${targetId}`);
-    }
   };
 
   return (

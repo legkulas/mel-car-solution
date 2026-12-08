@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { ArrowUp } from 'lucide-react';
+import { smoothScrollTo } from '@/utils/smoothScroll';
 
 interface ScrollToTopButtonProps {
   /** Scroll distance threshold in px before the button appears. Default: 320 */
@@ -44,9 +45,9 @@ export default function ScrollToTopButton({
   }, [thresholdPx]);
 
   const handleScrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
+    smoothScrollTo(0, {
+      duration: 450,
+      updateHash: false,
     });
   };
 

@@ -17,6 +17,7 @@ import WorkshopLocationSection from '@/components/customer/WorkshopLocationSecti
 import ScrollProgressBar from '@/components/customer/ScrollProgressBar';
 import ScrollReveal from '@/components/customer/ScrollReveal';
 import ScrollToTopButton from '@/components/customer/ScrollToTopButton';
+import SmoothScrollManager from '@/components/customer/SmoothScrollManager';
 import CopyPhoneNumberButton from '@/components/customer/CopyPhoneNumberButton';
 import { AutomotiveService } from '@/types/booking';
 import { Phone, Clock, MapPin } from 'lucide-react';
@@ -30,7 +31,8 @@ export default function Home() {
 
   return (
     <div className="motix-page-root">
-      {/* 0. Top Interactive Scroll Progress Bar */}
+      {/* 0. Global Smooth Scroll Manager & Progress Bar */}
+      <SmoothScrollManager />
       <ScrollProgressBar />
 
       {/* 1. Top Red Announcement Bar (MOTIX Top Bar) */}
@@ -79,9 +81,7 @@ export default function Home() {
         </ScrollReveal>
 
         {/* 8. 4 Core Pillars: Why Choose Us */}
-        <section id="about" className="scroll-mt-24">
-          <WhyChooseUs />
-        </section>
+        <WhyChooseUs />
 
         {/* 9. Verified Customer Testimonials with Philippine Vehicles */}
         <TestimonialsSection />
@@ -92,9 +92,7 @@ export default function Home() {
         </ScrollReveal>
 
         {/* 11. Workshop Location, Operating Hours & Directions */}
-        <section id="contact" className="scroll-mt-24">
-          <WorkshopLocationSection />
-        </section>
+        <WorkshopLocationSection />
       </main>
 
       {/* 12. Footer Landmark */}

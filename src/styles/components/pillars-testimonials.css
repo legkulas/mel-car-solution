@@ -3,7 +3,7 @@
      Why Choose Us Pillars Section (WhyChooseUs)
      ========================================================================== */
   .motix-why-section {
-    @apply py-14 bg-white border-t border-gray-200;
+    @apply py-14 bg-white border-t border-gray-200 scroll-mt-28;
   }
 
   .motix-why-container {
@@ -66,7 +66,7 @@
      Testimonials Section (TestimonialsSection)
      ========================================================================== */
   .motix-testimonials-section {
-    @apply py-14 bg-gradient-to-b from-[#f5f5f5] via-slate-50 to-white border-t border-gray-200 scroll-mt-24;
+    @apply py-14 bg-gradient-to-b from-[#f5f5f5] via-slate-50 to-white border-t border-gray-200 scroll-mt-28;
   }
 
   .motix-testimonials-container {

@@ -6,7 +6,7 @@ import ScrollReveal from './ScrollReveal';
 export default function WorkshopLocationSection() {
   return (
     <section
-      id="location"
+      id="contact"
       aria-labelledby="location-heading"
       className="motix-location-section"
     >

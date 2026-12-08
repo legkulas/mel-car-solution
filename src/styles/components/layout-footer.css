@@ -11,7 +11,7 @@
   }
 
   .motix-wizard-section {
-    @apply max-w-5xl mx-auto px-4 sm:px-6 w-full py-12 scroll-mt-24;
+    @apply max-w-5xl mx-auto px-4 sm:px-6 w-full py-12 scroll-mt-28;
   }
 
   .motix-wizard-header {

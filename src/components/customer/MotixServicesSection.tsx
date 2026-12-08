@@ -7,6 +7,7 @@ import { CATALOG_AUTOMOTIVE_SERVICES } from './ServiceSelector';
 import { ArrowRight, Phone, Calendar } from 'lucide-react';
 import CopyPhoneNumberButton from './CopyPhoneNumberButton';
 import ScrollReveal from './ScrollReveal';
+import { smoothScrollTo } from '@/utils/smoothScroll';
 
 interface MotixServicesSectionProps {
   onSelectService?: (service: AutomotiveService) => void;
@@ -97,10 +98,10 @@ export default function MotixServicesSection({ onSelectService }: MotixServicesS
     if (matchedService && onSelectService) {
       onSelectService(matchedService);
     }
-    const wizardEl = document.getElementById('booking-wizard');
-    if (wizardEl) {
-      wizardEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    smoothScrollTo('booking-wizard', {
+      headerOffset: 88,
+      updateHash: true,
+    });
   };
 
   return (
