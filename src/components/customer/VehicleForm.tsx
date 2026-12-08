@@ -59,7 +59,7 @@ export default function VehicleForm({
       {/* 1. Customer Contact Fieldset */}
       <fieldset className="space-y-3.5 border-0 p-0 m-0">
         <legend className="text-sm font-bold text-gray-900 flex items-center gap-2 mb-1">
-          <User className="w-4 h-4 text-blue-600" aria-hidden="true" />
+          <User className="w-4 h-4 text-[#f4581f]" aria-hidden="true" />
           <span>Step 3A: Contact Details / Impormasyon ng May-ari</span>
         </legend>
         <p className="text-xs text-gray-600">
@@ -88,7 +88,7 @@ export default function VehicleForm({
                   customerFullName: changeEvent.target.value,
                 })
               }
-              className="w-full px-3.5 py-2.5 text-sm bg-white border-2 border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-400 font-medium focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20"
+              className="w-full px-3.5 py-2.5 text-sm bg-white border-2 border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-400 font-medium focus:outline-none focus:border-[#f4581f] focus:ring-2 focus:ring-[#f4581f]/20"
             />
           </div>
 
@@ -113,7 +113,7 @@ export default function VehicleForm({
                   customerPhoneNumber: changeEvent.target.value,
                 })
               }
-              className="w-full px-3.5 py-2.5 text-sm bg-white border-2 border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-400 font-medium focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20"
+              className="w-full px-3.5 py-2.5 text-sm bg-white border-2 border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-400 font-medium focus:outline-none focus:border-[#f4581f] focus:ring-2 focus:ring-[#f4581f]/20"
             />
           </div>
 
@@ -138,7 +138,7 @@ export default function VehicleForm({
                   customerEmailAddress: changeEvent.target.value,
                 })
               }
-              className="w-full px-3.5 py-2.5 text-sm bg-white border-2 border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-400 font-medium focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20"
+              className="w-full px-3.5 py-2.5 text-sm bg-white border-2 border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-400 font-medium focus:outline-none focus:border-[#f4581f] focus:ring-2 focus:ring-[#f4581f]/20"
             />
             <p className="text-[11px] text-gray-500 mt-1">
               Receipt with shop map pin and bay schedule is instantly sent here.
@@ -150,7 +150,7 @@ export default function VehicleForm({
       {/* 2. Vehicle Details Fieldset */}
       <fieldset className="space-y-3.5 border-0 p-0 m-0">
         <legend className="text-sm font-bold text-gray-900 flex items-center gap-2 mb-1">
-          <Car className="w-4 h-4 text-blue-600" aria-hidden="true" />
+          <Car className="w-4 h-4 text-[#f4581f]" aria-hidden="true" />
           <span>Step 3B: Vehicle Specification / Detalye ng Kotse</span>
         </legend>
 
@@ -173,7 +173,7 @@ export default function VehicleForm({
                 className={`px-2.5 py-1 text-xs rounded-lg border font-semibold transition ${
                   customerVehicleDetails.manufacturerMake.toLowerCase() ===
                   popularMake.toLowerCase()
-                    ? 'bg-blue-600 border-blue-600 text-white'
+                    ? 'bg-[#f4581f] border-[#f4581f] text-white'
                     : 'bg-gray-100 hover:bg-gray-200 border-gray-200 text-gray-800'
                 }`}
               >
@@ -207,7 +207,7 @@ export default function VehicleForm({
                 })
               }
               placeholder="2020"
-              className="w-full px-3.5 py-2.5 text-sm bg-white border-2 border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-400 font-medium focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20"
+              className="w-full px-3.5 py-2.5 text-sm bg-white border-2 border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-400 font-medium focus:outline-none focus:border-[#f4581f] focus:ring-2 focus:ring-[#f4581f]/20"
             />
           </div>
 
@@ -231,7 +231,7 @@ export default function VehicleForm({
                   manufacturerMake: changeEvent.target.value,
                 })
               }
-              className="w-full px-3.5 py-2.5 text-sm bg-white border-2 border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-400 font-medium focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20"
+              className="w-full px-3.5 py-2.5 text-sm bg-white border-2 border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-400 font-medium focus:outline-none focus:border-[#f4581f] focus:ring-2 focus:ring-[#f4581f]/20"
             />
           </div>
 
@@ -255,7 +255,7 @@ export default function VehicleForm({
                   modelName: changeEvent.target.value,
                 })
               }
-              className="w-full px-3.5 py-2.5 text-sm bg-white border-2 border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-400 font-medium focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20"
+              className="w-full px-3.5 py-2.5 text-sm bg-white border-2 border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-400 font-medium focus:outline-none focus:border-[#f4581f] focus:ring-2 focus:ring-[#f4581f]/20"
             />
           </div>
 
@@ -277,7 +277,7 @@ export default function VehicleForm({
                   licensePlateNumber: changeEvent.target.value.toUpperCase(),
                 })
               }
-              className="w-full px-3.5 py-2.5 text-sm bg-white border-2 border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-400 uppercase tracking-wider font-semibold focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20"
+              className="w-full px-3.5 py-2.5 text-sm bg-white border-2 border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-400 uppercase tracking-wider font-semibold focus:outline-none focus:border-[#f4581f] focus:ring-2 focus:ring-[#f4581f]/20"
             />
           </div>
 
@@ -304,7 +304,7 @@ export default function VehicleForm({
                     parseInt(changeEvent.target.value, 10) || undefined,
                 })
               }
-              className="w-full px-3.5 py-2.5 text-sm bg-white border-2 border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-400 font-medium focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20"
+              className="w-full px-3.5 py-2.5 text-sm bg-white border-2 border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-400 font-medium focus:outline-none focus:border-[#f4581f] focus:ring-2 focus:ring-[#f4581f]/20"
             />
           </div>
         </div>
@@ -316,7 +316,7 @@ export default function VehicleForm({
           htmlFor="customer-symptoms-notes-textarea"
           className="block text-xs font-semibold text-gray-800 flex items-center gap-1.5"
         >
-          <FileText className="w-3.5 h-3.5 text-blue-600" aria-hidden="true" />
+          <FileText className="w-3.5 h-3.5 text-[#f4581f]" aria-hidden="true" />
           <span>Vehicle Symptoms or Travel Notes / Napapansin sa Sasakyan (Optional)</span>
         </label>
         <p className="text-[11px] text-gray-500">
@@ -329,7 +329,7 @@ export default function VehicleForm({
           value={customerAdditionalNotes}
           onChange={(changeEvent) => onCustomerNotesChange(changeEvent.target.value)}
           placeholder="Halimbawa: Mahina ang lamig ng aircon pag tirik ang araw, may kalampag sa lubak, o naitawid sa baha kamakailan..."
-          className="w-full px-3.5 py-2.5 text-sm bg-white border-2 border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-400 font-medium focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20"
+          className="w-full px-3.5 py-2.5 text-sm bg-white border-2 border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-400 font-medium focus:outline-none focus:border-[#f4581f] focus:ring-2 focus:ring-[#f4581f]/20"
         />
       </div>
     </div>

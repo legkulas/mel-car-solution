@@ -25,6 +25,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
+  themeColor: '#f4581f',
 };
 
 export default function RootLayout({
@@ -41,7 +42,7 @@ export default function RootLayout({
         {/* W3C Accessibility: Skip Navigation Link for screen readers & keyboard users */}
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-white focus:font-semibold focus:rounded-xl focus:shadow-lg focus:outline-none"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#f4581f] focus:text-white focus:font-semibold focus:rounded-xl focus:shadow-lg focus:outline-none"
         >
           Skip to main content
         </a>

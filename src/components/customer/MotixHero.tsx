@@ -41,7 +41,7 @@ export default function MotixHero() {
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <a
               href="#booking-wizard"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-red-600 hover:bg-red-700 active:bg-red-800 text-white font-extrabold text-sm shadow-lg shadow-red-600/30 transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#f4581f] hover:bg-[#dc450e] active:bg-[#c43c0c] text-white font-extrabold text-sm shadow-lg shadow-[#f4581f]/30 transition-all cursor-pointer"
             >
               <Calendar className="w-4 h-4" aria-hidden="true" />
               <span>Mag-book ng Bay Slot</span>
@@ -78,7 +78,7 @@ export default function MotixHero() {
             {/* Google / Concurrency Bay Guarantee Badge */}
             <div className="space-y-1">
               <div className="flex items-center gap-1.5 font-black text-white text-sm">
-                <ShieldCheck className="w-4 h-4 text-blue-400" aria-hidden="true" />
+                <ShieldCheck className="w-4 h-4 text-[#f4581f]" aria-hidden="true" />
                 <span>Google Verified Reviews</span>
               </div>
               <div className="flex items-center gap-1.5">

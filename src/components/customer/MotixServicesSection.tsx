@@ -104,7 +104,7 @@ export default function MotixServicesSection({ onSelectService }: MotixServicesS
             <div className="pt-4 space-y-3">
               <a
                 href="#booking-wizard"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs sm:text-sm shadow-md transition"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#f4581f] hover:bg-[#dc450e] text-white font-extrabold text-xs sm:text-sm shadow-md shadow-[#f4581f]/20 transition"
               >
                 <Calendar className="w-4 h-4" aria-hidden="true" />
                 <span>Reserve a Service Bay</span>
@@ -112,7 +112,7 @@ export default function MotixServicesSection({ onSelectService }: MotixServicesS
               </a>
 
               <p className="text-xs text-slate-500 font-semibold flex items-center gap-1.5">
-                <Phone className="w-3.5 h-3.5 text-red-600 inline" aria-hidden="true" />
+                <Phone className="w-3.5 h-3.5 text-[#f4581f] inline" aria-hidden="true" />
                 <span>Questions? Call 0917-888-2277</span>
               </p>
             </div>
@@ -127,10 +127,10 @@ export default function MotixServicesSection({ onSelectService }: MotixServicesS
               >
                 {/* Text Content */}
                 <div className="flex-1 space-y-1.5">
-                  <span className="text-xs font-black uppercase tracking-wider text-red-600 block">
+                  <span className="text-xs font-black uppercase tracking-wider text-[#f4581f] block">
                     {item.category}
                   </span>
-                  <h3 className="text-lg sm:text-xl font-black text-slate-950 group-hover:text-red-600 transition-colors">
+                  <h3 className="text-lg sm:text-xl font-black text-slate-950 group-hover:text-[#f4581f] transition-colors">
                     {item.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-md">
@@ -149,7 +149,7 @@ export default function MotixServicesSection({ onSelectService }: MotixServicesS
                     <button
                       type="button"
                       onClick={() => handleServiceClick(item.id)}
-                      className="text-xs font-extrabold text-red-600 hover:text-red-700 underline flex items-center gap-1 cursor-pointer"
+                      className="text-xs font-extrabold text-[#f4581f] hover:text-[#dc450e] underline flex items-center gap-1 cursor-pointer"
                     >
                       <span>Book This Bay</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />

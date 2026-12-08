@@ -52,13 +52,13 @@ export default function FaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-section-heading"
-      className="py-14 bg-white border-t border-blue-100"
+      className="py-14 bg-white border-t border-gray-200"
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100 text-blue-900 text-xs font-bold mb-2">
-            <HelpCircle className="w-3.5 h-3.5 text-blue-700" aria-hidden="true" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fff3ed] text-[#f4581f] text-xs font-bold mb-2 border border-[#fed5c2]">
+            <HelpCircle className="w-3.5 h-3.5 text-[#f4581f]" aria-hidden="true" />
             <span>Mga Karaniwang Tanong ng Motorista</span>
           </div>
           <h2
@@ -82,7 +82,7 @@ export default function FaqSection() {
             return (
               <div
                 key={index}
-                className="border-2 border-slate-200 rounded-2xl overflow-hidden transition-all duration-200 bg-white hover:border-blue-300"
+                className="border-2 border-slate-200 rounded-2xl overflow-hidden transition-all duration-200 bg-white hover:border-[#fed5c2]"
               >
                 <button
                   id={buttonId}
@@ -90,12 +90,12 @@ export default function FaqSection() {
                   onClick={() => toggleAccordion(index)}
                   aria-expanded={isOpen}
                   aria-controls={contentId}
-                  className="w-full flex items-center justify-between p-4 sm:p-5 text-left font-extrabold text-sm sm:text-base text-slate-900 hover:text-blue-700 transition-colors cursor-pointer"
+                  className="w-full flex items-center justify-between p-4 sm:p-5 text-left font-extrabold text-sm sm:text-base text-slate-900 hover:text-[#f4581f] transition-colors cursor-pointer"
                 >
                   <span className="pr-4">{item.question}</span>
                   <div
-                    className={`p-1.5 rounded-lg bg-blue-50 text-blue-700 shrink-0 transition-transform duration-200 ${
-                      isOpen ? 'rotate-180 bg-blue-600 text-white' : ''
+                    className={`p-1.5 rounded-lg bg-[#fff3ed] text-[#f4581f] shrink-0 transition-transform duration-200 ${
+                      isOpen ? 'rotate-180 bg-[#f4581f] text-white' : ''
                     }`}
                   >
                     <ChevronDown className="w-4 h-4" aria-hidden="true" />

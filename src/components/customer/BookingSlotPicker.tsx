@@ -77,11 +77,11 @@ export default function BookingSlotPicker({
     <div className="space-y-3.5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
         <h3 className="text-sm font-bold text-gray-900 flex items-center gap-2">
-          <Clock className="w-4 h-4 text-blue-600" aria-hidden="true" />
+          <Clock className="w-4 h-4 text-[#f4581f]" aria-hidden="true" />
           <span>Available 1-Hour Bay Slots / Mga Bukas na Oras</span>
         </h3>
         <span className="text-xs text-gray-600 font-semibold">
-          Petsa: <span className="text-blue-700 font-bold">{selectedCalendarDate}</span>
+          Petsa: <span className="text-[#f4581f] font-bold">{selectedCalendarDate}</span>
         </span>
       </div>
 
@@ -150,12 +150,12 @@ export default function BookingSlotPicker({
                 aria-pressed={isSlotActiveAndSelected}
                 aria-label={`${candidateSlot.formattedDisplayLabel}: ${slotAccessibilityStatusText}`}
                 onClick={() => onSlotSelected(candidateSlot)}
-                className={`min-h-[52px] py-2.5 px-3 text-xs sm:text-sm font-bold rounded-xl border-2 transition-all duration-150 flex flex-col items-center justify-center select-none focus:outline-none focus-visible:ring-3 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${
+                className={`min-h-[52px] py-2.5 px-3 text-xs sm:text-sm font-bold rounded-xl border-2 transition-all duration-150 flex flex-col items-center justify-center select-none focus:outline-none focus-visible:ring-3 focus-visible:ring-[#f4581f] focus-visible:ring-offset-2 ${
                   !candidateSlot.isAvailableForBooking
                     ? 'bg-gray-100 border-gray-200 text-gray-400 cursor-not-allowed line-through opacity-60'
                     : isSlotActiveAndSelected
-                    ? 'bg-blue-600 border-blue-600 text-white font-extrabold shadow-md shadow-blue-200'
-                    : 'bg-white border-gray-200 text-gray-900 hover:border-blue-500 hover:text-blue-700 hover:shadow-xs'
+                    ? 'bg-[#f4581f] border-[#f4581f] text-white font-extrabold shadow-md shadow-[#f4581f]/25'
+                    : 'bg-white border-gray-200 text-gray-900 hover:border-[#f4581f] hover:text-[#f4581f] hover:shadow-xs'
                 }`}
               >
                 <span>{candidateSlot.formattedDisplayLabel}</span>
@@ -163,7 +163,7 @@ export default function BookingSlotPicker({
                   !candidateSlot.isAvailableForBooking
                     ? 'text-gray-400'
                     : isSlotActiveAndSelected
-                    ? 'text-blue-100'
+                    ? 'text-orange-100'
                     : 'text-emerald-700 font-semibold'
                 }`}>
                   {candidateSlot.isAvailableForBooking ? '● Bukas (Available)' : 'Puno na (Booked)'}

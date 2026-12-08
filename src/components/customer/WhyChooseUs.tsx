@@ -11,7 +11,7 @@ interface Pillar {
 
 const PILLARS: Pillar[] = [
   {
-    icon: <Banknote className="w-6 h-6 text-blue-600" aria-hidden="true" />,
+    icon: <Banknote className="w-6 h-6 text-[#f4581f]" aria-hidden="true" />,
     badge: 'Presyong Tapat',
     title: 'Walang Surprise Charges & Pay After Work',
     description:
@@ -19,7 +19,7 @@ const PILLARS: Pillar[] = [
     checklist: ['Upfront quote bago galawin ang sasakyan', 'GCash, Maya, at Cash accepted', 'Walang required advance deposit'],
   },
   {
-    icon: <Wrench className="w-6 h-6 text-blue-600" aria-hidden="true" />,
+    icon: <Wrench className="w-6 h-6 text-[#f4581f]" aria-hidden="true" />,
     badge: 'Master Technicians',
     title: 'Dalubhasang Mekaniko & OBD-II Diagnostics',
     description:
@@ -27,7 +27,7 @@ const PILLARS: Pillar[] = [
     checklist: ['Digital OBD-II scanner health report', '15+ taon ng aktwal na repair experience', 'Pina-paliwanag sa may-ari bawat papalitan'],
   },
   {
-    icon: <ShieldCheck className="w-6 h-6 text-blue-600" aria-hidden="true" />,
+    icon: <ShieldCheck className="w-6 h-6 text-[#f4581f]" aria-hidden="true" />,
     badge: 'Zero Singitan Bay',
     title: '1-Car, 1-Bay Concurrency Guarantee',
     description:
@@ -35,7 +35,7 @@ const PILLARS: Pillar[] = [
     checklist: ['Naka-lock ang schedule para sa iyo', 'Mabilis na turnover at on-time release', 'Maluwag na customer waiting lounge'],
   },
   {
-    icon: <Gauge className="w-6 h-6 text-blue-600" aria-hidden="true" />,
+    icon: <Gauge className="w-6 h-6 text-[#f4581f]" aria-hidden="true" />,
     badge: 'Tropicalized Quality',
     title: 'Genuine OEM Parts & Extreme-Heat Fluids',
     description:
@@ -49,12 +49,12 @@ export default function WhyChooseUs() {
     <section
       id="why-us"
       aria-labelledby="why-choose-us-heading"
-      className="py-14 bg-white border-t border-blue-100"
+      className="py-14 bg-white border-t border-gray-200"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <span className="text-xs font-extrabold uppercase tracking-widest text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-[#f4581f] bg-[#fff3ed] px-3 py-1 rounded-full border border-[#fed5c2]">
             Bakit Kami Pinagkakatiwalaan
           </span>
           <h2
@@ -73,13 +73,13 @@ export default function WhyChooseUs() {
           {PILLARS.map((pillar, idx) => (
             <div
               key={idx}
-              className="bg-white rounded-2xl border-2 border-slate-200 hover:border-blue-500 hover:shadow-lg transition-all duration-200 p-6 flex flex-col justify-between group"
+              className="bg-white rounded-2xl border-2 border-slate-200 hover:border-[#f4581f] hover:shadow-lg transition-all duration-200 p-6 flex flex-col justify-between group"
             >
               <div>
-                <div className="w-12 h-12 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+                <div className="w-12 h-12 rounded-xl bg-[#fff3ed] border border-[#fed5c2] flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
                   {pillar.icon}
                 </div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md inline-block mb-1">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#f4581f] bg-[#fff3ed] px-2 py-0.5 rounded-md inline-block mb-1 border border-[#fed5c2]">
                   {pillar.badge}
                 </span>
                 <h3 className="font-extrabold text-slate-900 text-base leading-snug">
@@ -93,7 +93,7 @@ export default function WhyChooseUs() {
               <div className="mt-5 pt-3 border-t border-slate-100 space-y-1.5">
                 {pillar.checklist.map((item, i) => (
                   <div key={i} className="flex items-center gap-1.5 text-[11px] text-slate-700 font-medium">
-                    <Check className="w-3.5 h-3.5 text-blue-600 shrink-0" aria-hidden="true" />
+                    <Check className="w-3.5 h-3.5 text-[#f4581f] shrink-0" aria-hidden="true" />
                     <span>{item}</span>
                   </div>
                 ))}

@@ -12,7 +12,7 @@ export default function MotixHeader() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-18 sm:h-20 flex items-center justify-between">
         {/* Brand & Logo (Strict Guardrail: Logo preserved intact) */}
         <Link href="/" className="flex items-center gap-3 group">
-          <div className="relative w-11 h-11 rounded-xl overflow-hidden border-2 border-gray-200 bg-black shrink-0 shadow-xs group-hover:border-red-500 transition-colors">
+          <div className="relative w-11 h-11 rounded-xl overflow-hidden border-2 border-gray-200 bg-black shrink-0 shadow-xs group-hover:border-[#f4581f] transition-colors">
             <Image
               src="/logo.jpg"
               alt="Mel Gives Car Solution official logo"
@@ -22,7 +22,7 @@ export default function MotixHeader() {
             />
           </div>
           <div>
-            <span className="font-black text-slate-950 tracking-tight text-base sm:text-lg block leading-tight group-hover:text-red-600 transition-colors uppercase">
+            <span className="font-black text-slate-950 tracking-tight text-base sm:text-lg block leading-tight group-hover:text-[#f4581f] transition-colors uppercase">
               Mel Gives Car Solution
             </span>
             <span className="text-[11px] font-bold text-slate-500 hidden sm:block">
@@ -36,19 +36,19 @@ export default function MotixHeader() {
           aria-label="Main navigation"
           className="hidden md:flex items-center gap-8 text-sm font-bold text-slate-700"
         >
-          <a href="#services" className="hover:text-red-600 transition-colors">
+          <a href="#services" className="hover:text-[#f4581f] transition-colors">
             Services
           </a>
-          <a href="#about" className="hover:text-red-600 transition-colors">
+          <a href="#about" className="hover:text-[#f4581f] transition-colors">
             About Us
           </a>
-          <a href="#reviews" className="hover:text-red-600 transition-colors">
+          <a href="#reviews" className="hover:text-[#f4581f] transition-colors">
             Reviews
           </a>
-          <a href="#faq" className="hover:text-red-600 transition-colors">
+          <a href="#faq" className="hover:text-[#f4581f] transition-colors">
             FAQ
           </a>
-          <a href="#contact" className="hover:text-red-600 transition-colors">
+          <a href="#contact" className="hover:text-[#f4581f] transition-colors">
             Contact
           </a>
         </nav>
@@ -66,7 +66,7 @@ export default function MotixHeader() {
 
           <a
             href="tel:09178882277"
-            className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-lg bg-red-600 hover:bg-red-700 active:bg-red-800 text-white font-extrabold text-xs sm:text-sm shadow-md shadow-red-500/20 transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-lg bg-[#f4581f] hover:bg-[#dc450e] active:bg-[#c43c0c] text-white font-extrabold text-xs sm:text-sm shadow-md shadow-[#f4581f]/25 transition-all cursor-pointer"
             aria-label="Call Mel Gives Car Solution at 0917-888-2277"
           >
             <Phone className="w-4 h-4 hidden xs:inline" aria-hidden="true" />

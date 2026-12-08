@@ -274,26 +274,26 @@ export default function BookingWizard({ initialServiceId }: BookingWizardProps =
 
           <div className="flex justify-between items-center">
             <span className="text-gray-600 font-medium text-xs">Tinatayang Bayarin / Estimated</span>
-            <span className="font-extrabold text-blue-700 text-base">
+            <span className="font-extrabold text-[#f4581f] text-base">
               ₱{selectedAutomotiveService?.estimatedPriceInPhp.toLocaleString('en-PH')}
             </span>
           </div>
 
           <div className="flex justify-between items-center border-t border-gray-300 pt-3 text-xs">
             <span className="text-gray-600 font-semibold">Booking Reference Code</span>
-            <span className="font-mono font-extrabold text-blue-800 text-sm bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
+            <span className="font-mono font-extrabold text-[#f4581f] text-sm bg-[#fff3ed] px-2 py-0.5 rounded border border-[#fed5c2]">
               {confirmedAppointmentReferenceId}
             </span>
           </div>
         </div>
 
         {/* Local Driver Reminders */}
-        <div className="bg-blue-50/70 border border-blue-200 rounded-2xl p-4 text-left text-xs text-blue-950 space-y-1.5">
-          <p className="font-bold flex items-center gap-1.5 text-blue-900">
-            <MapPin className="w-4 h-4 text-blue-600 shrink-0" aria-hidden="true" />
+        <div className="bg-[#fff3ed] border border-[#fed5c2] rounded-2xl p-4 text-left text-xs text-[#333235] space-y-1.5">
+          <p className="font-bold flex items-center gap-1.5 text-[#333235]">
+            <MapPin className="w-4 h-4 text-[#f4581f] shrink-0" aria-hidden="true" />
             Paalala para sa araw ng inyong appointment:
           </p>
-          <ul className="list-disc pl-5 space-y-1 text-blue-900/90 leading-relaxed">
+          <ul className="list-disc pl-5 space-y-1 text-[#333235]/90 leading-relaxed">
             <li>Dumating 10–15 minuto bago ang inyong oras upang maipasok agad sa naka-reserve na bay.</li>
             <li>Ipakita lamang ang Booking Code o sabihin ang inyong pangalan sa front desk.</li>
             <li>Bayad sa talyer pagkatapos ng gawa: Tumatanggap ng <strong>GCash, Maya, Debit/Credit Card, at Cash</strong>.</li>
@@ -315,7 +315,7 @@ export default function BookingWizard({ initialServiceId }: BookingWizardProps =
               setConfirmedAppointmentReferenceId(null);
               setCurrentWizardStep(1);
             }}
-            className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-blue-600 text-white text-sm font-bold hover:bg-blue-700 transition shadow-md"
+            className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#f4581f] text-white text-sm font-bold hover:bg-[#dc450e] active:bg-[#c43c0c] transition shadow-md shadow-[#f4581f]/20"
           >
             <RotateCcw className="w-4 h-4" aria-hidden="true" />
             <span>Magpa-schedule ng Ibang Kotse</span>
@@ -352,7 +352,7 @@ export default function BookingWizard({ initialServiceId }: BookingWizardProps =
                 Mel Gives Car Solution
               </h2>
               <p className="text-xs text-gray-600 font-medium flex items-center gap-1">
-                <ShieldCheck className="w-3.5 h-3.5 text-blue-600" aria-hidden="true" />
+                <ShieldCheck className="w-3.5 h-3.5 text-[#f4581f]" aria-hidden="true" />
                 <span>Alagang Mekaniko · Dedicated 1-Car, 1-Bay Reservation</span>
               </p>
             </div>
@@ -377,14 +377,14 @@ export default function BookingWizard({ initialServiceId }: BookingWizardProps =
                 <li key={stepTitle} className="space-y-1">
                   <div
                     className={`h-2 rounded-full transition-all duration-300 ${
-                      isCompletedStep || isCurrentStep ? 'bg-blue-600' : 'bg-gray-200'
+                      isCompletedStep || isCurrentStep ? 'bg-[#f4581f]' : 'bg-gray-200'
                     }`}
                     aria-hidden="true"
                   />
                   <span
                     className={`text-[10px] sm:text-xs block truncate font-semibold ${
                       isCurrentStep
-                        ? 'text-blue-700 font-extrabold'
+                        ? 'text-[#f4581f] font-extrabold'
                         : isCompletedStep
                         ? 'text-gray-800'
                         : 'text-gray-400'
@@ -426,7 +426,7 @@ export default function BookingWizard({ initialServiceId }: BookingWizardProps =
           <div className="space-y-5">
             <fieldset className="border-0 p-0 m-0">
               <legend className="text-sm font-bold text-gray-900 mb-1 flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-blue-600" aria-hidden="true" />
+                <Calendar className="w-4 h-4 text-[#f4581f]" aria-hidden="true" />
                 <span>Hakbang 2: Choose an Appointment Date / Piliin ang Araw</span>
               </legend>
               <p className="text-xs text-gray-600 mb-3">
@@ -452,10 +452,10 @@ export default function BookingWizard({ initialServiceId }: BookingWizardProps =
                         setSelectedCalendarDateIso(calendarDate.dateIsoString);
                         setChosenAppointmentTimeSlot(null);
                       }}
-                      className={`flex flex-col items-center py-2.5 px-3.5 rounded-2xl border-2 text-xs min-w-[76px] transition shrink-0 select-none focus:outline-none focus-visible:ring-3 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${
+                      className={`flex flex-col items-center py-2.5 px-3.5 rounded-2xl border-2 text-xs min-w-[76px] transition shrink-0 select-none focus:outline-none focus-visible:ring-3 focus-visible:ring-[#f4581f] focus-visible:ring-offset-2 ${
                         isDateSelected
-                          ? 'bg-blue-600 border-blue-600 text-white font-bold shadow-md shadow-blue-200'
-                          : 'bg-white border-gray-200 text-gray-800 hover:border-blue-400'
+                          ? 'bg-[#f4581f] border-[#f4581f] text-white font-bold shadow-md shadow-[#f4581f]/25'
+                          : 'bg-white border-gray-200 text-gray-800 hover:border-[#f4581f]'
                       }`}
                     >
                       <span className="uppercase text-[11px] font-semibold opacity-90">
@@ -557,7 +557,7 @@ export default function BookingWizard({ initialServiceId }: BookingWizardProps =
 
               <div className="flex justify-between items-center pt-1 text-base">
                 <span className="font-bold text-gray-800">Tinatayang Halaga / Estimated Total</span>
-                <span className="font-extrabold text-blue-700 text-lg">
+                <span className="font-extrabold text-[#f4581f] text-lg">
                   ~₱{selectedAutomotiveService?.estimatedPriceInPhp.toLocaleString('en-PH')}
                 </span>
               </div>
@@ -596,7 +596,7 @@ export default function BookingWizard({ initialServiceId }: BookingWizardProps =
           <button
             type="button"
             onClick={handleAdvanceToNextStep}
-            className="flex items-center gap-1.5 px-6 py-3 rounded-xl bg-blue-600 text-white text-sm font-bold hover:bg-blue-700 transition shadow-sm focus:outline-none focus-visible:ring-3 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+            className="flex items-center gap-1.5 px-6 py-3 rounded-xl bg-[#f4581f] text-white text-sm font-bold hover:bg-[#dc450e] active:bg-[#c43c0c] transition shadow-sm shadow-[#f4581f]/20 focus:outline-none focus-visible:ring-3 focus-visible:ring-[#f4581f] focus-visible:ring-offset-2"
           >
             <span>Magpatuloy / Next</span>
             <ChevronRight className="w-4 h-4" aria-hidden="true" />
@@ -606,7 +606,7 @@ export default function BookingWizard({ initialServiceId }: BookingWizardProps =
             type="button"
             onClick={handleFinalBookingSubmission}
             disabled={isSubmittingAppointment}
-            className="flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 text-white text-sm font-bold hover:bg-blue-700 transition shadow-md shadow-blue-200 disabled:opacity-50 focus:outline-none focus-visible:ring-3 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+            className="flex items-center gap-2 px-6 py-3 rounded-xl bg-[#f4581f] text-white text-sm font-bold hover:bg-[#dc450e] active:bg-[#c43c0c] transition shadow-md shadow-[#f4581f]/25 disabled:opacity-50 focus:outline-none focus-visible:ring-3 focus-visible:ring-[#f4581f] focus-visible:ring-offset-2"
           >
             {isSubmittingAppointment ? (
               <>

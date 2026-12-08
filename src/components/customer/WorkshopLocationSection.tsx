@@ -6,15 +6,15 @@ export default function WorkshopLocationSection() {
     <section
       id="location"
       aria-labelledby="location-heading"
-      className="py-14 bg-gradient-to-b from-white via-blue-50/30 to-slate-100 border-t border-blue-100"
+      className="py-14 bg-gradient-to-b from-white via-orange-50/20 to-[#f5f5f5] border-t border-gray-200"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="bg-white rounded-3xl border-2 border-slate-200 p-6 sm:p-8 lg:p-10 shadow-lg flex flex-col lg:flex-row items-stretch justify-between gap-8">
           {/* Workshop Details & Hours */}
           <div className="flex-1 flex flex-col justify-between">
             <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100 text-blue-900 text-xs font-bold mb-3">
-                <Navigation className="w-3.5 h-3.5 text-blue-700" aria-hidden="true" />
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fff3ed] text-[#f4581f] text-xs font-bold mb-3 border border-[#fed5c2]">
+                <Navigation className="w-3.5 h-3.5 text-[#f4581f]" aria-hidden="true" />
                 <span>Madaling Puntahan · Waze & Google Maps Ready</span>
               </div>
 
@@ -31,7 +31,7 @@ export default function WorkshopLocationSection() {
               {/* Info Items */}
               <div className="mt-6 space-y-4">
                 <div className="flex items-start gap-3 text-xs sm:text-sm">
-                  <div className="p-2 rounded-xl bg-blue-50 text-blue-700 shrink-0 border border-blue-100">
+                  <div className="p-2 rounded-xl bg-[#fff3ed] text-[#f4581f] shrink-0 border border-[#fed5c2]">
                     <MapPin className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <div>
@@ -39,14 +39,14 @@ export default function WorkshopLocationSection() {
                     <span className="text-slate-600 block mt-0.5">
                       Mel Gives Car Solution Workshop, Service Road, Metro Manila
                     </span>
-                    <span className="text-[11px] font-bold text-blue-700">
+                    <span className="text-[11px] font-bold text-[#f4581f]">
                       (5 minuto mula sa highway exit, accessible para sa lahat ng sedans at SUVs)
                     </span>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3 text-xs sm:text-sm">
-                  <div className="p-2 rounded-xl bg-blue-50 text-blue-700 shrink-0 border border-blue-100">
+                  <div className="p-2 rounded-xl bg-[#fff3ed] text-[#f4581f] shrink-0 border border-[#fed5c2]">
                     <Clock className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <div>
@@ -87,16 +87,16 @@ export default function WorkshopLocationSection() {
             </div>
 
             {/* Reassurance Banner */}
-            <div className="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-blue-900 font-bold">
-              <ShieldCheck className="w-4 h-4 text-blue-600 shrink-0" aria-hidden="true" />
+            <div className="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-slate-900 font-bold">
+              <ShieldCheck className="w-4 h-4 text-[#f4581f] shrink-0" aria-hidden="true" />
               <span>Garantisadong walang singitan kapag may confirmed online appointment.</span>
             </div>
           </div>
 
           {/* Quick Contact & Action Card */}
-          <div className="w-full lg:w-80 bg-blue-50/70 border-2 border-blue-100 rounded-2xl p-6 flex flex-col justify-between">
+          <div className="w-full lg:w-80 bg-[#fff3ed] border-2 border-[#fed5c2] rounded-2xl p-6 flex flex-col justify-between">
             <div>
-              <span className="text-[11px] font-extrabold uppercase tracking-wider text-blue-700">
+              <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#f4581f]">
                 Pang-Araw-Araw o Bago Mag-Byahe
               </span>
               <h3 className="text-lg font-black text-slate-950 mt-1">
@@ -117,7 +117,7 @@ export default function WorkshopLocationSection() {
               </a>
               <a
                 href="#booking-wizard"
-                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs shadow-md transition"
+                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#f4581f] hover:bg-[#dc450e] text-white font-extrabold text-xs shadow-md transition"
               >
                 <span>Mag-book ng Bay Slot</span>
               </a>

@@ -59,13 +59,13 @@ export default function ServiceShowcase({ onSelectService }: ServiceShowcaseProp
     <section
       id="services"
       aria-labelledby="services-showcase-heading"
-      className="py-14 bg-gradient-to-b from-white via-blue-50/40 to-white"
+      className="py-14 bg-gradient-to-b from-white via-orange-50/30 to-white"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Section Heading */}
         <div className="text-center max-w-2xl mx-auto mb-8">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100 text-blue-900 text-xs font-bold mb-2">
-            <Sparkles className="w-3.5 h-3.5 text-blue-700" aria-hidden="true" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fff3ed] text-[#dc450e] text-xs font-bold mb-2 border border-[#fed5c2]">
+            <Sparkles className="w-3.5 h-3.5 text-[#f4581f]" aria-hidden="true" />
             <span>Alagang Presyong Tapat · Labor & Basic Fluids Included</span>
           </div>
           <h2
@@ -91,8 +91,8 @@ export default function ServiceShowcase({ onSelectService }: ServiceShowcaseProp
                 onClick={() => setActiveTab(tab.id)}
                 className={`px-4 py-2 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer ${
                   isActive
-                    ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
-                    : 'bg-white text-slate-700 border border-slate-200 hover:border-blue-300 hover:bg-blue-50/50'
+                    ? 'bg-[#f4581f] text-white shadow-md shadow-[#f4581f]/20'
+                    : 'bg-white text-slate-700 border border-slate-200 hover:border-[#f4581f] hover:bg-[#fff3ed]'
                 }`}
               >
                 {tab.label}
@@ -106,12 +106,12 @@ export default function ServiceShowcase({ onSelectService }: ServiceShowcaseProp
           {filteredServices.map((service) => (
             <article
               key={service.id}
-              className="bg-white rounded-2xl border-2 border-slate-200 hover:border-blue-500 hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden group"
+              className="bg-white rounded-2xl border-2 border-slate-200 hover:border-[#f4581f] hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden group"
             >
               {/* Card Top Accent / Price Banner */}
               <div className="p-5 sm:p-6 pb-4">
                 <div className="flex items-start justify-between gap-2 mb-3">
-                  <span className="inline-block px-2.5 py-1 rounded-md text-[11px] font-extrabold uppercase tracking-wide bg-blue-50 text-blue-700 border border-blue-200">
+                  <span className="inline-block px-2.5 py-1 rounded-md text-[11px] font-extrabold uppercase tracking-wide bg-[#fff3ed] text-[#f4581f] border border-[#fed5c2]">
                     {service.categoryTag || 'Workshop Service'}
                   </span>
                   <span className="flex items-center gap-1 text-[11px] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
@@ -120,13 +120,13 @@ export default function ServiceShowcase({ onSelectService }: ServiceShowcaseProp
                   </span>
                 </div>
 
-                <h3 className="font-black text-slate-900 text-lg group-hover:text-blue-700 transition-colors line-clamp-2">
+                <h3 className="font-black text-slate-900 text-lg group-hover:text-[#f4581f] transition-colors line-clamp-2">
                   {service.name}
                 </h3>
 
                 {/* Price Display */}
                 <div className="mt-3 flex items-baseline gap-2">
-                  <span className="text-3xl font-black text-blue-700 tracking-tight">
+                  <span className="text-3xl font-black text-[#f4581f] tracking-tight">
                     ₱{service.estimatedPriceInPhp.toLocaleString('en-PH')}
                   </span>
                   <span className="text-xs text-slate-500 font-medium">tantyang simula</span>
@@ -141,7 +141,7 @@ export default function ServiceShowcase({ onSelectService }: ServiceShowcaseProp
               <div className="px-5 sm:px-6 py-3 bg-slate-50/80 border-y border-slate-100 space-y-2 text-xs">
                 {service.idealForContext && (
                   <div className="flex items-start gap-2 text-slate-700">
-                    <Car className="w-3.5 h-3.5 text-blue-600 shrink-0 mt-0.5" aria-hidden="true" />
+                    <Car className="w-3.5 h-3.5 text-[#f4581f] shrink-0 mt-0.5" aria-hidden="true" />
                     <span className="text-[11px] leading-snug">
                       <strong>Para sa:</strong> {service.idealForContext}
                     </span>
@@ -156,7 +156,7 @@ export default function ServiceShowcase({ onSelectService }: ServiceShowcaseProp
                   </div>
                 )}
                 <div className="flex items-center gap-2 text-slate-600">
-                  <ShieldCheck className="w-3.5 h-3.5 text-blue-600 shrink-0" aria-hidden="true" />
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#f4581f] shrink-0" aria-hidden="true" />
                   <span className="text-[11px] font-medium">Walang downpayment · Pay after service</span>
                 </div>
               </div>
@@ -166,7 +166,7 @@ export default function ServiceShowcase({ onSelectService }: ServiceShowcaseProp
                 <button
                   type="button"
                   onClick={() => handleChooseService(service)}
-                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-extrabold text-xs sm:text-sm bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white shadow-md shadow-blue-500/15 transition-all duration-150 cursor-pointer"
+                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-extrabold text-xs sm:text-sm bg-[#f4581f] hover:bg-[#dc450e] active:bg-[#c43c0c] text-white shadow-md shadow-[#f4581f]/20 transition-all duration-150 cursor-pointer"
                   aria-label={`Piliin ang ${service.name} at pumunta sa appointment booking`}
                 >
                   <Calendar className="w-4 h-4" aria-hidden="true" />

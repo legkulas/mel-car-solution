@@ -115,7 +115,7 @@ export default function ServiceSelector({
       case 'service-fluid-flush-exchange':
         return <RefreshCw className={`${iconBaseClasses} text-teal-600`} aria-hidden="true" />;
       default:
-        return <Wrench className={`${iconBaseClasses} text-blue-600`} aria-hidden="true" />;
+        return <Wrench className={`${iconBaseClasses} text-[#f4581f]`} aria-hidden="true" />;
     }
   }
 
@@ -150,10 +150,10 @@ export default function ServiceSelector({
                   onServiceSelectionChange(automotiveService);
                 }
               }}
-              className={`cursor-pointer text-left p-4.5 rounded-2xl border-2 transition-all duration-150 flex flex-col justify-between relative select-none focus:outline-none focus-visible:ring-3 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${
+              className={`cursor-pointer text-left p-4.5 rounded-2xl border-2 transition-all duration-150 flex flex-col justify-between relative select-none focus:outline-none focus-visible:ring-3 focus-visible:ring-[#f4581f] focus-visible:ring-offset-2 ${
                 isServiceSelected
-                  ? 'border-blue-600 bg-blue-50/70 shadow-sm ring-1 ring-blue-600'
-                  : 'border-gray-200 bg-white hover:border-blue-300 hover:shadow-xs'
+                  ? 'border-[#f4581f] bg-[#fff3ed]/60 shadow-sm ring-1 ring-[#f4581f]'
+                  : 'border-gray-200 bg-white hover:border-[#fed5c2] hover:shadow-xs'
               }`}
             >
               {/* Category Pill and Check Indicator */}
@@ -174,7 +174,7 @@ export default function ServiceSelector({
 
                 {isServiceSelected ? (
                   <span
-                    className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-blue-600 text-white shrink-0 shadow-xs"
+                    className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#f4581f] text-white shrink-0 shadow-xs"
                     aria-label="Napili / Selected"
                   >
                     <Check className="w-3.5 h-3.5 stroke-[3]" aria-hidden="true" />
@@ -194,8 +194,8 @@ export default function ServiceSelector({
                 </p>
 
                 {automotiveService.idealForContext && (
-                  <p className="text-[11px] text-blue-900/80 bg-blue-100/50 rounded-lg px-2 py-1 mt-2 font-medium">
-                    <span className="font-semibold text-blue-950">Best for:</span> {automotiveService.idealForContext}
+                  <p className="text-[11px] text-slate-800 bg-[#fff3ed] border border-[#fed5c2] rounded-lg px-2 py-1 mt-2 font-medium">
+                    <span className="font-semibold text-[#f4581f]">Best for:</span> {automotiveService.idealForContext}
                   </p>
                 )}
               </div>
@@ -205,7 +205,7 @@ export default function ServiceSelector({
                 <span className="text-gray-600 font-medium flex items-center gap-1">
                   ⏱️ {automotiveService.durationInMinutes} mins allocated bay
                 </span>
-                <span className="font-extrabold text-blue-700 text-base">
+                <span className="font-extrabold text-[#f4581f] text-base">
                   Est. ₱{automotiveService.estimatedPriceInPhp.toLocaleString('en-PH')}
                 </span>
               </div>

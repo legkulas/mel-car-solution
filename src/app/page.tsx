@@ -53,7 +53,7 @@ export default function Home() {
           className="max-w-5xl mx-auto px-4 sm:px-6 w-full py-12 scroll-mt-24"
         >
           <div className="text-center max-w-xl mx-auto mb-6">
-            <span className="text-xs font-bold uppercase tracking-widest text-red-600 bg-red-50 px-3 py-1 rounded-full border border-red-200">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#f4581f] bg-[#fff3ed] px-3 py-1 rounded-full border border-[#fed5c2]">
               Guaranteed 1-Car, 1-Bay Reservation
             </span>
             <h2 className="text-2xl sm:text-3xl font-black text-slate-950 mt-2">
@@ -103,7 +103,7 @@ export default function Home() {
                   <span className="font-black text-white text-base block leading-tight">
                     Mel Gives Car Solution
                   </span>
-                  <span className="text-[11px] text-red-400 font-medium">
+                  <span className="text-[11px] text-[#f4581f] font-medium">
                     Talyer & Maintenance Hub
                   </span>
                 </div>
@@ -119,12 +119,12 @@ export default function Home() {
                 Mga Serbisyo
               </h3>
               <ul className="space-y-2 text-slate-400 text-xs">
-                <li><a href="#services" className="hover:text-red-400 transition-colors">Computer OBD-II Diagnostics</a></li>
-                <li><a href="#services" className="hover:text-red-400 transition-colors">Heavy-Traffic Brake Service</a></li>
-                <li><a href="#services" className="hover:text-red-400 transition-colors">Comprehensive PMS & Oil Change</a></li>
-                <li><a href="#services" className="hover:text-red-400 transition-colors">Tag-Ulan & Flood Check</a></li>
-                <li><a href="#services" className="hover:text-red-400 transition-colors">Radiator & Coolant Flush</a></li>
-                <li><a href="#services" className="hover:text-red-400 transition-colors">Camber & Alignment Tuning</a></li>
+                <li><a href="#services" className="hover:text-[#f4581f] transition-colors">Computer OBD-II Diagnostics</a></li>
+                <li><a href="#services" className="hover:text-[#f4581f] transition-colors">Heavy-Traffic Brake Service</a></li>
+                <li><a href="#services" className="hover:text-[#f4581f] transition-colors">Comprehensive PMS & Oil Change</a></li>
+                <li><a href="#services" className="hover:text-[#f4581f] transition-colors">Tag-Ulan & Flood Check</a></li>
+                <li><a href="#services" className="hover:text-[#f4581f] transition-colors">Radiator & Coolant Flush</a></li>
+                <li><a href="#services" className="hover:text-[#f4581f] transition-colors">Camber & Alignment Tuning</a></li>
               </ul>
             </div>
 
@@ -153,15 +153,15 @@ export default function Home() {
               </h3>
               <div className="space-y-2 text-slate-400 text-xs">
                 <p className="flex items-center gap-1.5">
-                  <Phone className="w-3.5 h-3.5 text-red-400" aria-hidden="true" />
+                  <Phone className="w-3.5 h-3.5 text-[#f4581f]" aria-hidden="true" />
                   <a href="tel:09178882277" className="hover:text-white font-bold text-slate-300">0917 888 2277</a>
                 </p>
                 <p className="flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-red-400" aria-hidden="true" />
+                  <Clock className="w-3.5 h-3.5 text-[#f4581f]" aria-hidden="true" />
                   <span>Lunes–Sabado: 8:00 AM – 5:00 PM</span>
                 </p>
                 <p className="flex items-start gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-red-400 shrink-0 mt-0.5" aria-hidden="true" />
+                  <MapPin className="w-3.5 h-3.5 text-[#f4581f] shrink-0 mt-0.5" aria-hidden="true" />
                   <span>Service Road, Metro Manila (Accessible via SLEX / NLEX)</span>
                 </p>
                 <div className="pt-2">
@@ -177,11 +177,11 @@ export default function Home() {
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-slate-500 text-[11px]">
             <p>© {new Date().getFullYear()} Mel Gives Car Solution. All rights reserved. Built for Filipino drivers.</p>
             <div className="flex items-center gap-4">
-              <Link href="/dashboard" className="hover:text-red-400 transition-colors">
+              <Link href="/dashboard" className="hover:text-[#f4581f] transition-colors">
                 Mechanic Portal Login
               </Link>
               <span>·</span>
-              <a href="#main-content" className="hover:text-red-400 transition-colors">
+              <a href="#main-content" className="hover:text-[#f4581f] transition-colors">
                 Bumalik sa Taas ↑
               </a>
             </div>

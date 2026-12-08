@@ -6,7 +6,7 @@ export default function MotixCustomerProof() {
   return (
     <section
       aria-label="Customer satisfaction and driver reviews"
-      className="bg-[#F8F9FA] border-b border-gray-200 py-10 sm:py-14"
+      className="bg-[#f5f5f5] border-b border-gray-200 py-10 sm:py-14"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-center">
@@ -61,10 +61,10 @@ export default function MotixCustomerProof() {
 
           {/* Right Column: Featured Testimonial Quote */}
           <div className="space-y-3 bg-white p-6 sm:p-7 rounded-2xl border border-gray-200 shadow-2xs">
-            {/* 5 Red Stars Matching MOTIX */}
-            <div className="flex text-red-600 gap-0.5" aria-label="5 out of 5 stars">
+            {/* 5 Stars in Brand Orange */}
+            <div className="flex text-[#f4581f] gap-0.5" aria-label="5 out of 5 stars">
               {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-4 h-4 fill-red-600 text-red-600" />
+                <Star key={i} className="w-4 h-4 fill-[#f4581f] text-[#f4581f]" />
               ))}
             </div>
 
