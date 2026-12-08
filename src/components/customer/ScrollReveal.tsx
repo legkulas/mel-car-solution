@@ -7,9 +7,11 @@ interface ScrollRevealProps {
   className?: string;
   /** Stagger delay in milliseconds */
   delayMs?: number;
+  /** Animation variant: 'fade-up' (default) | 'slide-left' | 'slide-right' | 'scale-up' */
+  animation?: 'fade-up' | 'slide-left' | 'slide-right' | 'scale-up';
   /** Intersection threshold (0.0 to 1.0) */
   threshold?: number;
-  /** Root margin offset, e.g. "0px 0px -60px 0px" */
+  /** Root margin offset */
   rootMargin?: string;
   /** Custom HTML tag to render */
   as?: React.ElementType;
@@ -19,26 +21,22 @@ interface ScrollRevealProps {
  * High-performance ScrollReveal component.
  * Uses IntersectionObserver to trigger smooth GPU entrance transitions
  * as elements scroll into the viewport.
- * Automatically respects `prefers-reduced-motion: reduce`.
  */
 export default function ScrollReveal({
   children,
   className = '',
   delayMs = 0,
-  threshold = 0.1,
-  rootMargin = '0px 0px -40px 0px',
+  animation = 'fade-up',
+  threshold = 0.12,
+  rootMargin = '0px 0px -25px 0px',
   as: Component = 'div',
 }: ScrollRevealProps) {
   const [isVisible, setIsVisible] = useState(false);
   const containerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    // Accessibility check: immediately reveal if reduced motion is preferred or if IntersectionObserver is absent
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
+    // If IntersectionObserver is unsupported in legacy environment, reveal gracefully
+    if (typeof IntersectionObserver === 'undefined') {
       const frameId = window.requestAnimationFrame(() => {
         setIsVisible(true);
       });
@@ -72,11 +70,16 @@ export default function ScrollReveal({
     };
   }, [threshold, rootMargin]);
 
+  let animationClass = 'reveal-on-scroll';
+  if (animation === 'slide-left') animationClass = 'reveal-slide-left';
+  if (animation === 'slide-right') animationClass = 'reveal-slide-right';
+  if (animation === 'scale-up') animationClass = 'reveal-scale-up';
+
   return (
     <Component
       ref={containerRef}
       style={delayMs > 0 ? { transitionDelay: `${delayMs}ms` } : undefined}
-      className={`reveal-on-scroll ${isVisible ? 'reveal-visible' : ''} ${className}`}
+      className={`${animationClass} ${isVisible ? 'reveal-visible' : ''} ${className}`}
     >
       {children}
     </Component>

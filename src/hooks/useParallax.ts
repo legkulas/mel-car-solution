@@ -37,12 +37,17 @@ interface UseParallaxOptions {
    * Default: false
    */
   relativeToViewport?: boolean;
+
+  /**
+   * Optional scale to maintain on the element (e.g. 1.1 to prevent background edge gaps).
+   * Default: 1
+   */
+  scale?: number;
 }
 
 /**
  * Reusable, GPU-composited parallax hook.
- * Uses requestAnimationFrame, translate3d, and immediately disables motion
- * if `prefers-reduced-motion: reduce` is active in the user's OS or browser.
+ * Uses requestAnimationFrame, translate3d, and hardware acceleration.
  */
 export function useParallax<T extends HTMLElement = HTMLDivElement>(
   options: UseParallaxOptions = {}
@@ -53,6 +58,7 @@ export function useParallax<T extends HTMLElement = HTMLDivElement>(
     direction = 'down',
     disabled = false,
     relativeToViewport = false,
+    scale = 1,
   } = options;
 
   const elementRef = useRef<T>(null);
@@ -60,15 +66,6 @@ export function useParallax<T extends HTMLElement = HTMLDivElement>(
 
   useEffect(() => {
     if (disabled || typeof window === 'undefined') {
-      return;
-    }
-
-    // Accessibility Gate: Check prefers-reduced-motion
-    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (reducedMotionQuery.matches) {
-      if (elementRef.current) {
-        elementRef.current.style.transform = '';
-      }
       return;
     }
 
@@ -96,7 +93,7 @@ export function useParallax<T extends HTMLElement = HTMLDivElement>(
         const viewportHeight = window.innerHeight;
 
         // Only compute when element is visible or about to enter viewport
-        if (rect.bottom >= -100 && rect.top <= viewportHeight + 100) {
+        if (rect.bottom >= -120 && rect.top <= viewportHeight + 120) {
           const directionMultiplier = direction === 'down' ? 1 : -1;
           let rawOffset: number;
 
@@ -112,44 +109,28 @@ export function useParallax<T extends HTMLElement = HTMLDivElement>(
 
           // Restrain within boundaries
           const clampedOffset = Math.max(-maxOffset, Math.min(maxOffset, rawOffset));
+          const scalePrefix = scale !== 1 ? `scale(${scale}) ` : '';
 
-          targetElement.style.transform = `translate3d(0, ${clampedOffset.toFixed(2)}px, 0)`;
+          targetElement.style.transform = `${scalePrefix}translate3d(0, ${clampedOffset.toFixed(2)}px, 0)`;
         }
       });
     };
 
     // Listen to scroll with passive listener for maximum performance
     window.addEventListener('scroll', handleScroll, { passive: true });
-    // Initial call to set correct positioning
     handleScroll();
-
-    // Listen to reduced-motion preference changes dynamically
-    const handleMotionPreferenceChange = (e: MediaQueryListEvent) => {
-      if (e.matches) {
-        window.removeEventListener('scroll', handleScroll);
-        if (targetElement) {
-          targetElement.style.transform = '';
-          targetElement.style.willChange = '';
-        }
-      } else {
-        window.addEventListener('scroll', handleScroll, { passive: true });
-        handleScroll();
-      }
-    };
-
-    reducedMotionQuery.addEventListener('change', handleMotionPreferenceChange);
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
-      reducedMotionQuery.removeEventListener('change', handleMotionPreferenceChange);
       if (animationFrameIdRef.current !== null) {
         window.cancelAnimationFrame(animationFrameIdRef.current);
       }
       if (targetElement) {
+        targetElement.style.transform = '';
         targetElement.style.willChange = '';
       }
     };
-  }, [speed, maxOffset, direction, disabled, relativeToViewport]);
+  }, [speed, maxOffset, direction, disabled, relativeToViewport, scale]);
 
   return elementRef;
 }

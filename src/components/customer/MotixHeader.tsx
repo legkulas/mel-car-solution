@@ -1,12 +1,36 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Phone, LayoutDashboard } from 'lucide-react';
 import CopyPhoneNumberButton from './CopyPhoneNumberButton';
 
 export default function MotixHeader() {
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    let animationFrameId: number | null = null;
+
+    const handleScroll = () => {
+      if (animationFrameId !== null) return;
+      animationFrameId = window.requestAnimationFrame(() => {
+        animationFrameId = null;
+        setIsScrolled(window.scrollY > 24);
+      });
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (animationFrameId !== null) {
+        window.cancelAnimationFrame(animationFrameId);
+      }
+    };
+  }, []);
+
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
     e.preventDefault();
     const targetElement = document.getElementById(targetId);
@@ -34,9 +58,17 @@ export default function MotixHeader() {
   return (
     <header
       role="banner"
-      className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-2xs"
+      className={`sticky top-0 z-40 transition-surface ${
+        isScrolled
+          ? 'bg-white/98 backdrop-blur-lg border-b border-orange-200/70 shadow-md py-0'
+          : 'bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-2xs py-1'
+      }`}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-18 sm:h-20 flex items-center justify-between">
+      <div
+        className={`max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between transition-surface ${
+          isScrolled ? 'h-16 sm:h-18' : 'h-18 sm:h-20'
+        }`}
+      >
         {/* Brand & Logo (Strict Guardrail: Logo preserved intact) */}
         <Link href="/" className="flex items-center gap-3 group">
           <div className="relative w-11 h-11 rounded-xl overflow-hidden border-2 border-gray-200 bg-black shrink-0 shadow-xs group-hover:border-[#f4581f] transition-interactive">

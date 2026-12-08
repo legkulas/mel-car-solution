@@ -14,6 +14,7 @@ import WhyChooseUs from '@/components/customer/WhyChooseUs';
 import TestimonialsSection from '@/components/customer/TestimonialsSection';
 import FaqSection from '@/components/customer/FaqSection';
 import WorkshopLocationSection from '@/components/customer/WorkshopLocationSection';
+import ScrollProgressBar from '@/components/customer/ScrollProgressBar';
 import ScrollReveal from '@/components/customer/ScrollReveal';
 import ScrollToTopButton from '@/components/customer/ScrollToTopButton';
 import CopyPhoneNumberButton from '@/components/customer/CopyPhoneNumberButton';
@@ -29,6 +30,9 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-white text-gray-900 flex flex-col justify-between font-sans">
+      {/* 0. Top Interactive Scroll Progress Bar */}
+      <ScrollProgressBar />
+
       {/* 1. Top Red Announcement Bar (MOTIX Top Bar) */}
       <MotixTopBar />
 
@@ -41,22 +45,18 @@ export default function Home() {
         <MotixHero />
 
         {/* 4. Social Proof & Customer Satisfaction Banner (MOTIX 2-Column Sub-Hero) */}
-        <ScrollReveal>
-          <MotixCustomerProof />
-        </ScrollReveal>
+        <MotixCustomerProof />
 
         {/* 5. Supported Vehicle Brands Ticker (Toyota, Mitsubishi, Honda, Nissan, Isuzu, Hyundai, Suzuki, Ford) */}
-        <ScrollReveal delayMs={100}>
+        <ScrollReveal animation="fade-up" delayMs={60}>
           <BrandTicker />
         </ScrollReveal>
 
         {/* 6. "Our Services" Split 2-Column Section with Horizontal Cards & Photos (MOTIX Services Layout) */}
-        <ScrollReveal>
-          <MotixServicesSection onSelectService={handleSelectServiceFromShowcase} />
-        </ScrollReveal>
+        <MotixServicesSection onSelectService={handleSelectServiceFromShowcase} />
 
         {/* 7. Interactive 1-Car, 1-Bay Reservation Flow */}
-        <ScrollReveal>
+        <ScrollReveal animation="fade-up">
           <section
             id="booking-wizard"
             aria-label="Appointment reservation tool"
@@ -79,28 +79,22 @@ export default function Home() {
         </ScrollReveal>
 
         {/* 8. 4 Core Pillars: Why Choose Us */}
-        <ScrollReveal>
-          <section id="about" className="scroll-mt-24">
-            <WhyChooseUs />
-          </section>
-        </ScrollReveal>
+        <section id="about" className="scroll-mt-24">
+          <WhyChooseUs />
+        </section>
 
         {/* 9. Verified Customer Testimonials with Philippine Vehicles */}
-        <ScrollReveal>
-          <TestimonialsSection />
-        </ScrollReveal>
+        <TestimonialsSection />
 
         {/* 10. Frequently Asked Questions (FAQ Accordion) */}
-        <ScrollReveal>
+        <ScrollReveal animation="fade-up">
           <FaqSection />
         </ScrollReveal>
 
         {/* 11. Workshop Location, Operating Hours & Directions */}
-        <ScrollReveal>
-          <section id="contact" className="scroll-mt-24">
-            <WorkshopLocationSection />
-          </section>
-        </ScrollReveal>
+        <section id="contact" className="scroll-mt-24">
+          <WorkshopLocationSection />
+        </section>
       </main>
 
       {/* 12. Footer Landmark */}

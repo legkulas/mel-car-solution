@@ -1,6 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { Star } from 'lucide-react';
+import ScrollReveal from './ScrollReveal';
 
 export default function MotixCustomerProof() {
   return (
@@ -11,7 +12,7 @@ export default function MotixCustomerProof() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-center">
           {/* Left Column: Overlapping Avatars & Headline */}
-          <div className="space-y-4">
+          <ScrollReveal animation="slide-left" className="space-y-4">
             <div className="flex items-center gap-3">
               {/* Overlapping Avatar Circles */}
               <div className="flex -space-x-2.5 overflow-hidden">
@@ -57,10 +58,10 @@ export default function MotixCustomerProof() {
               12.5K+ Happy Customers <br />
               in Metro Manila & Luzon
             </h2>
-          </div>
+          </ScrollReveal>
 
           {/* Right Column: Featured Testimonial Quote */}
-          <div className="space-y-3 bg-white p-6 sm:p-7 rounded-2xl border border-gray-200 shadow-2xs">
+          <ScrollReveal animation="slide-right" delayMs={120} className="space-y-3 bg-white p-6 sm:p-7 rounded-2xl border border-gray-200 shadow-2xs">
             {/* 5 Stars in Brand Orange */}
             <div className="flex text-[#f4581f] gap-0.5" aria-label="5 out of 5 stars">
               {[...Array(5)].map((_, i) => (
@@ -78,7 +79,7 @@ export default function MotixCustomerProof() {
               <span className="font-black text-slate-950 block">Eduardo M.</span>
               <span className="text-slate-500 font-medium">Toyota Vios 2019 Owner · Quezon City</span>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

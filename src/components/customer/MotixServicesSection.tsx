@@ -6,6 +6,7 @@ import { AutomotiveService } from '@/types/booking';
 import { CATALOG_AUTOMOTIVE_SERVICES } from './ServiceSelector';
 import { ArrowRight, Phone, Calendar } from 'lucide-react';
 import CopyPhoneNumberButton from './CopyPhoneNumberButton';
+import ScrollReveal from './ScrollReveal';
 
 interface MotixServicesSectionProps {
   onSelectService?: (service: AutomotiveService) => void;
@@ -113,7 +114,7 @@ export default function MotixServicesSection({ onSelectService }: MotixServicesS
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
 
           {/* Left Column: Heading & Subtitle (Sticky on Desktop) */}
-          <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-4">
+          <ScrollReveal animation="slide-left" className="lg:col-span-4 lg:sticky lg:top-28 space-y-4">
             <h2
               id="services-heading"
               className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-950 tracking-tight leading-tight"
@@ -192,13 +193,16 @@ export default function MotixServicesSection({ onSelectService }: MotixServicesS
                 ))}
               </div>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Right Column: Stacked Horizontal Service Cards with Photos */}
           <div className="lg:col-span-8 divide-y divide-gray-200">
-            {MOTIX_DISPLAY_SERVICES.map((item) => (
-              <article
+            {MOTIX_DISPLAY_SERVICES.map((item, index) => (
+              <ScrollReveal
                 key={item.id}
+                delayMs={index * 70}
+                animation="fade-up"
+                as="article"
                 className="py-6 sm:py-8 first:pt-0 last:pb-0 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 group hover:bg-slate-50/70 p-3 sm:p-4 rounded-2xl transition-surface hover:shadow-xs"
               >
                 {/* Text Content */}
@@ -242,7 +246,7 @@ export default function MotixServicesSection({ onSelectService }: MotixServicesS
                     className="object-cover group-hover:scale-105 transition-surface"
                   />
                 </div>
-              </article>
+              </ScrollReveal>
             ))}
           </div>
 

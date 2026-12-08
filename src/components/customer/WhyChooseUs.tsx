@@ -1,5 +1,6 @@
 import React from 'react';
 import { Banknote, Wrench, ShieldCheck, Gauge, Check } from 'lucide-react';
+import ScrollReveal from './ScrollReveal';
 
 interface Pillar {
   icon: React.ReactNode;
@@ -71,8 +72,10 @@ export default function WhyChooseUs() {
         {/* 4 Pillars Grid Inspired by Reference Sheets 3 & 4 */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {PILLARS.map((pillar, idx) => (
-            <div
+            <ScrollReveal
               key={idx}
+              delayMs={idx * 90}
+              animation="fade-up"
               className="bg-white rounded-2xl border-2 border-slate-200 hover:border-[#f4581f] hover:shadow-lg transition-surface hover:-translate-y-0.5 p-6 flex flex-col justify-between group"
             >
               <div>
@@ -98,7 +101,7 @@ export default function WhyChooseUs() {
                   </div>
                 ))}
               </div>
-            </div>
+            </ScrollReveal>
           ))}
         </div>
       </div>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { MapPin, Clock, Phone, Navigation, ShieldCheck } from 'lucide-react';
 import CopyPhoneNumberButton from './CopyPhoneNumberButton';
+import ScrollReveal from './ScrollReveal';
 
 export default function WorkshopLocationSection() {
   return (
@@ -12,7 +13,7 @@ export default function WorkshopLocationSection() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="bg-white rounded-3xl border-2 border-slate-200 p-6 sm:p-8 lg:p-10 shadow-lg flex flex-col lg:flex-row items-stretch justify-between gap-8">
           {/* Workshop Details & Hours */}
-          <div className="flex-1 flex flex-col justify-between">
+          <ScrollReveal animation="slide-left" className="flex-1 flex flex-col justify-between">
             <div>
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fff3ed] text-[#f4581f] text-xs font-bold mb-3 border border-[#fed5c2]">
                 <Navigation className="w-3.5 h-3.5 text-[#f4581f]" aria-hidden="true" />
@@ -98,10 +99,10 @@ export default function WorkshopLocationSection() {
               <ShieldCheck className="w-4 h-4 text-[#f4581f] shrink-0" aria-hidden="true" />
               <span>Garantisadong walang singitan kapag may confirmed online appointment.</span>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Quick Contact & Action Card */}
-          <div className="w-full lg:w-80 bg-[#fff3ed] border-2 border-[#fed5c2] rounded-2xl p-6 flex flex-col justify-between">
+          <ScrollReveal animation="slide-right" delayMs={120} className="w-full lg:w-80 bg-[#fff3ed] border-2 border-[#fed5c2] rounded-2xl p-6 flex flex-col justify-between">
             <div>
               <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#f4581f]">
                 Pang-Araw-Araw o Bago Mag-Byahe
@@ -129,7 +130,7 @@ export default function WorkshopLocationSection() {
                 <span>Mag-book ng Bay Slot</span>
               </a>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

@@ -7,9 +7,16 @@ import { useParallax } from '@/hooks/useParallax';
 
 export default function MotixHero() {
   const parallaxBgRef = useParallax<HTMLDivElement>({
-    speed: 0.22,
-    maxOffset: 90,
+    speed: 0.35,
+    maxOffset: 160,
     direction: 'down',
+    scale: 1.18,
+  });
+
+  const parallaxBadgesRef = useParallax<HTMLDivElement>({
+    speed: 0.12,
+    maxOffset: 45,
+    direction: 'up',
   });
 
   return (
@@ -72,7 +79,10 @@ export default function MotixHero() {
           </div>
 
           {/* Dual Trust Badges Inspired by MOTIX (Trustpilot & Google / Slot Guarantee) */}
-          <div className="pt-6 border-t border-white/20 flex flex-wrap items-center gap-6 sm:gap-10 text-xs">
+          <div
+            ref={parallaxBadgesRef}
+            className="pt-6 border-t border-white/20 flex flex-wrap items-center gap-6 sm:gap-10 text-xs will-change-transform"
+          >
             {/* Trustpilot / Customer Trust Badge */}
             <div className="space-y-1">
               <div className="flex items-center gap-1.5 font-black text-white text-sm">
@@ -106,6 +116,22 @@ export default function MotixHero() {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Interactive Scroll Down Prompt */}
+      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center text-white/75 hover:text-white transition-interactive">
+        <a
+          href="#services"
+          className="flex flex-col items-center gap-1 group focus:outline-none"
+          aria-label="Scroll down to automotive services"
+        >
+          <span className="text-[10px] font-black uppercase tracking-widest text-slate-300 group-hover:text-[#f4581f] transition-interactive">
+            Scroll to Explore
+          </span>
+          <div className="w-5 h-8 rounded-full border-2 border-white/40 group-hover:border-[#f4581f] flex items-start justify-center p-1 transition-interactive">
+            <div className="w-1.5 h-2 bg-[#f4581f] rounded-full animate-scroll-bounce" />
+          </div>
+        </a>
       </div>
     </section>
   );

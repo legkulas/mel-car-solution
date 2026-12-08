@@ -1,5 +1,6 @@
 import React from 'react';
 import { Star, ShieldCheck } from 'lucide-react';
+import ScrollReveal from './ScrollReveal';
 
 interface Testimonial {
   name: string;
@@ -77,8 +78,11 @@ export default function TestimonialsSection() {
         {/* Reviews Grid Inspired by Reference Sheets 3 & 6 */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {TESTIMONIALS.map((review, idx) => (
-            <article
+            <ScrollReveal
               key={idx}
+              delayMs={idx * 110}
+              animation="fade-up"
+              as="article"
               className="bg-white rounded-2xl border-2 border-slate-200 hover:border-[#f4581f] p-6 shadow-xs hover:shadow-md transition-surface hover:-translate-y-0.5 flex flex-col justify-between"
             >
               <div>
@@ -119,7 +123,7 @@ export default function TestimonialsSection() {
                   </span>
                 </div>
               </div>
-            </article>
+            </ScrollReveal>
           ))}
         </div>
       </div>
