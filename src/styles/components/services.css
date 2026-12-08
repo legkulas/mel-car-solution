@@ -1,0 +1,120 @@
+@layer components {
+  /* ==========================================================================
+     Services Section (MotixServicesSection)
+     ========================================================================== */
+  .motix-services-section {
+    @apply py-16 sm:py-24 bg-white border-b border-gray-200 scroll-mt-24;
+  }
+
+  .motix-services-container {
+    @apply max-w-6xl mx-auto px-4 sm:px-6;
+  }
+
+  .motix-services-grid {
+    @apply grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start;
+  }
+
+  .motix-services-aside {
+    @apply lg:col-span-4 lg:sticky lg:top-28 space-y-4;
+  }
+
+  .motix-services-heading {
+    @apply text-3xl sm:text-4xl lg:text-5xl font-black text-slate-950 tracking-tight leading-tight;
+  }
+
+  .motix-services-desc {
+    @apply text-sm sm:text-base text-slate-600 font-medium leading-relaxed;
+  }
+
+  .motix-services-aside-actions {
+    @apply pt-4 space-y-3;
+  }
+
+  .motix-services-reserve-btn {
+    @apply inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#f4581f] hover:bg-[#dc450e] active:bg-[#c43c0c] text-white font-extrabold text-xs sm:text-sm shadow-md shadow-[#f4581f]/20 transition-interactive hover:scale-[1.02] active:scale-[0.98];
+  }
+
+  .motix-services-contact-row {
+    @apply text-xs text-slate-500 font-semibold flex flex-wrap items-center gap-2;
+  }
+
+  .motix-services-contact-item {
+    @apply inline-flex items-center gap-1.5;
+  }
+
+  .motix-services-phone-link {
+    @apply text-[#f4581f] font-bold underline hover:text-[#dc450e] transition-interactive;
+  }
+
+  .motix-services-cloud-box {
+    @apply pt-3 border-t border-gray-100;
+  }
+
+  .motix-services-cloud-label {
+    @apply text-[11px] font-extrabold uppercase tracking-wider text-slate-900 block mb-2;
+  }
+
+  .motix-services-cloud-pills {
+    @apply flex flex-wrap gap-1.5 text-[11px] font-bold text-slate-700;
+  }
+
+  .motix-services-cloud-pill {
+    @apply px-2 py-0.5 rounded-md bg-slate-100 text-slate-800 border border-slate-200;
+  }
+
+  .motix-services-cards-list {
+    @apply lg:col-span-8 divide-y divide-gray-200;
+  }
+
+  .motix-service-card {
+    @apply py-6 sm:py-8 first:pt-0 last:pb-0 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 hover:bg-slate-50/70 p-3 sm:p-4 rounded-2xl transition-surface hover:shadow-xs;
+  }
+
+  .motix-service-card-body {
+    @apply flex-1 space-y-1.5;
+  }
+
+  .motix-service-card-category {
+    @apply text-xs font-black uppercase tracking-wider text-[#f4581f] block;
+  }
+
+  .motix-service-card-title {
+    @apply text-lg sm:text-xl font-black text-slate-950 group-hover:text-[#f4581f] transition-interactive;
+  }
+
+  .motix-service-card-desc {
+    @apply text-xs sm:text-sm text-slate-600 leading-relaxed max-w-md;
+  }
+
+  .motix-service-card-meta {
+    @apply pt-2 flex items-center gap-4;
+  }
+
+  .motix-service-card-price {
+    @apply text-sm font-black text-slate-900;
+  }
+
+  .motix-service-card-separator {
+    @apply text-xs text-slate-400;
+  }
+
+  .motix-service-card-duration {
+    @apply text-xs text-slate-500 font-medium;
+  }
+
+  .motix-service-card-book-btn {
+    @apply text-xs font-extrabold text-[#f4581f] hover:text-[#dc450e] underline flex items-center gap-1 cursor-pointer transition-interactive;
+  }
+
+  .motix-service-card-book-icon {
+    @apply w-3.5 h-3.5 group-hover:translate-x-1 transition-interactive;
+  }
+
+  .motix-service-card-thumbnail {
+    @apply relative w-full sm:w-44 h-36 sm:h-28 rounded-xl overflow-hidden shrink-0 border border-gray-200 shadow-2xs group-hover:shadow-md transition-surface;
+  }
+
+  .motix-service-card-img {
+    @apply object-cover group-hover:scale-105 transition-surface;
+  }
+}

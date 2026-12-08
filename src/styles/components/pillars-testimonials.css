@@ -1,0 +1,135 @@
+@layer components {
+  /* ==========================================================================
+     Why Choose Us Pillars Section (WhyChooseUs)
+     ========================================================================== */
+  .motix-why-section {
+    @apply py-14 bg-white border-t border-gray-200;
+  }
+
+  .motix-why-container {
+    @apply max-w-6xl mx-auto px-4 sm:px-6;
+  }
+
+  .motix-why-header {
+    @apply text-center max-w-2xl mx-auto mb-10;
+  }
+
+  .motix-why-badge {
+    @apply text-xs font-extrabold uppercase tracking-widest text-[#f4581f] bg-[#fff3ed] px-3 py-1 rounded-full border border-[#fed5c2];
+  }
+
+  .motix-why-title {
+    @apply text-2xl sm:text-3xl md:text-4xl font-black text-slate-950 tracking-tight mt-3;
+  }
+
+  .motix-why-subtitle {
+    @apply text-xs sm:text-sm text-slate-600 mt-2 font-medium;
+  }
+
+  .motix-why-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6;
+  }
+
+  .motix-pillar-card {
+    @apply bg-white rounded-2xl border-2 border-slate-200 hover:border-[#f4581f] hover:shadow-lg transition-surface hover:-translate-y-0.5 p-6 flex flex-col justify-between;
+  }
+
+  .motix-pillar-icon-box {
+    @apply w-12 h-12 rounded-xl bg-[#fff3ed] border border-[#fed5c2] flex items-center justify-center mb-4 group-hover:scale-105 transition-interactive;
+  }
+
+  .motix-pillar-badge {
+    @apply text-[10px] font-bold uppercase tracking-wider text-[#f4581f] bg-[#fff3ed] px-2 py-0.5 rounded-md inline-block mb-1 border border-[#fed5c2];
+  }
+
+  .motix-pillar-title {
+    @apply font-extrabold text-slate-900 text-base leading-snug;
+  }
+
+  .motix-pillar-desc {
+    @apply text-xs text-slate-600 mt-2 leading-relaxed;
+  }
+
+  .motix-pillar-checklist {
+    @apply mt-5 pt-3 border-t border-slate-100 space-y-1.5;
+  }
+
+  .motix-pillar-check-item {
+    @apply flex items-center gap-1.5 text-[11px] text-slate-700 font-medium;
+  }
+
+  .motix-pillar-check-icon {
+    @apply w-3.5 h-3.5 text-[#f4581f] shrink-0;
+  }
+
+  /* ==========================================================================
+     Testimonials Section (TestimonialsSection)
+     ========================================================================== */
+  .motix-testimonials-section {
+    @apply py-14 bg-gradient-to-b from-[#f5f5f5] via-slate-50 to-white border-t border-gray-200 scroll-mt-24;
+  }
+
+  .motix-testimonials-container {
+    @apply max-w-6xl mx-auto px-4 sm:px-6;
+  }
+
+  .motix-testimonials-header {
+    @apply text-center max-w-2xl mx-auto mb-10;
+  }
+
+  .motix-testimonials-badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fff3ed] text-[#f4581f] text-xs font-bold mb-2 border border-[#fed5c2];
+  }
+
+  .motix-testimonials-title {
+    @apply text-2xl sm:text-3xl md:text-4xl font-black text-slate-950 tracking-tight;
+  }
+
+  .motix-testimonials-subtitle {
+    @apply text-xs sm:text-sm text-slate-600 mt-2 font-medium;
+  }
+
+  .motix-testimonials-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 gap-6;
+  }
+
+  .motix-testimonial-card {
+    @apply bg-white rounded-2xl border-2 border-slate-200 hover:border-[#f4581f] p-6 shadow-xs hover:shadow-md transition-surface hover:-translate-y-0.5 flex flex-col justify-between;
+  }
+
+  .motix-testimonial-card-top {
+    @apply flex items-center justify-between mb-3;
+  }
+
+  .motix-testimonial-card-stars {
+    @apply flex items-center gap-0.5 text-[#f4581f];
+  }
+
+  .motix-testimonial-card-verified {
+    @apply text-[11px] font-bold text-[#f4581f] bg-[#fff3ed] px-2 py-0.5 rounded-md border border-[#fed5c2];
+  }
+
+  .motix-testimonial-card-quote {
+    @apply text-xs sm:text-sm text-slate-700 leading-relaxed italic relative;
+  }
+
+  .motix-testimonial-card-footer {
+    @apply mt-5 pt-3 border-t border-slate-100 flex items-center justify-between gap-3;
+  }
+
+  .motix-testimonial-card-name {
+    @apply font-black text-slate-950 text-xs sm:text-sm;
+  }
+
+  .motix-testimonial-card-location {
+    @apply text-[11px] text-slate-500 font-medium;
+  }
+
+  .motix-testimonial-card-vehicle {
+    @apply inline-block text-[11px] font-bold text-slate-800 bg-slate-100 px-2.5 py-1 rounded-md;
+  }
+
+  .motix-testimonial-card-service {
+    @apply block text-[10px] text-slate-500 font-medium mt-0.5;
+  }
+}

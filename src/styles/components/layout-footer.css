@@ -1,0 +1,155 @@
+@layer components {
+  /* ==========================================================================
+     Page Layout & Booking Container (page.tsx)
+     ========================================================================== */
+  .motix-page-root {
+    @apply min-h-screen bg-white text-gray-900 flex flex-col justify-between font-sans;
+  }
+
+  .motix-main-content {
+    @apply flex-1 scroll-mt-24;
+  }
+
+  .motix-wizard-section {
+    @apply max-w-5xl mx-auto px-4 sm:px-6 w-full py-12 scroll-mt-24;
+  }
+
+  .motix-wizard-header {
+    @apply text-center max-w-xl mx-auto mb-6;
+  }
+
+  .motix-wizard-badge {
+    @apply text-xs font-bold uppercase tracking-widest text-[#f4581f] bg-[#fff3ed] px-3 py-1 rounded-full border border-[#fed5c2];
+  }
+
+  .motix-wizard-title {
+    @apply text-2xl sm:text-3xl font-black text-slate-950 mt-2;
+  }
+
+  .motix-wizard-subtitle {
+    @apply text-xs sm:text-sm text-slate-600 mt-1 font-medium;
+  }
+
+  /* ==========================================================================
+     Footer Landmark (page.tsx)
+     ========================================================================== */
+  .motix-footer-root {
+    @apply bg-slate-950 text-white border-t border-slate-800 py-12 text-xs;
+  }
+
+  .motix-footer-container {
+    @apply max-w-6xl mx-auto px-4 sm:px-6;
+  }
+
+  .motix-footer-grid {
+    @apply grid grid-cols-1 md:grid-cols-4 gap-8 mb-8 pb-8 border-b border-slate-800;
+  }
+
+  .motix-footer-brand-col {
+    @apply space-y-3;
+  }
+
+  .motix-footer-brand-header {
+    @apply flex items-center gap-3;
+  }
+
+  .motix-footer-brand-logo-frame {
+    @apply relative w-10 h-10 rounded-xl overflow-hidden border border-slate-700 bg-black shrink-0;
+  }
+
+  .motix-footer-brand-title {
+    @apply font-black text-white text-base block leading-tight;
+  }
+
+  .motix-footer-brand-subtitle {
+    @apply text-[11px] text-[#f4581f] font-medium;
+  }
+
+  .motix-footer-brand-desc {
+    @apply text-slate-400 text-xs leading-relaxed;
+  }
+
+  .motix-footer-heading {
+    @apply font-extrabold text-white text-xs uppercase tracking-wider mb-3;
+  }
+
+  .motix-footer-services-list {
+    @apply space-y-1.5 text-slate-400 text-xs;
+  }
+
+  .motix-footer-service-link {
+    @apply hover:text-[#f4581f] transition-interactive;
+  }
+
+  .motix-footer-vehicles-desc {
+    @apply text-slate-400 text-xs leading-relaxed mb-2;
+  }
+
+  .motix-footer-tags-wrapper {
+    @apply flex flex-wrap gap-1.5 text-[10px] font-bold text-slate-300;
+  }
+
+  .motix-footer-vehicle-tag {
+    @apply px-2 py-0.5 rounded bg-slate-800 border border-slate-700;
+  }
+
+  .motix-footer-contact-stack {
+    @apply space-y-2 text-slate-400 text-xs;
+  }
+
+  .motix-footer-phone-row {
+    @apply flex items-center gap-2 flex-wrap;
+  }
+
+  .motix-footer-phone-item {
+    @apply inline-flex items-center gap-1;
+  }
+
+  .motix-footer-phone-link {
+    @apply hover:text-white font-bold text-slate-300 transition-interactive;
+  }
+
+  .motix-footer-phone-separator {
+    @apply text-slate-600 select-none;
+  }
+
+  .motix-footer-info-row {
+    @apply flex items-center gap-1.5;
+  }
+
+  .motix-footer-info-row-start {
+    @apply flex items-start gap-1.5;
+  }
+
+  .motix-footer-info-icon {
+    @apply w-3.5 h-3.5 text-[#f4581f] shrink-0;
+  }
+
+  .motix-footer-payment-wrapper {
+    @apply pt-2;
+  }
+
+  .motix-footer-payment-badge {
+    @apply inline-block text-[10px] font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-800 px-2 py-0.5 rounded;
+  }
+
+  .motix-footer-bottom-bar {
+    @apply flex flex-col sm:flex-row items-center justify-between gap-3 text-slate-500 text-[11px];
+  }
+
+  .motix-footer-copyright {
+    @apply text-slate-500 text-[11px];
+  }
+
+  .motix-footer-bottom-links {
+    @apply flex items-center gap-4;
+  }
+
+  .motix-footer-bottom-link {
+    @apply hover:text-[#f4581f] transition-interactive;
+  }
+
+  .motix-footer-bottom-dot {
+    @apply select-none;
+  }
+}

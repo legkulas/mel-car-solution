@@ -84,10 +84,10 @@ export default function CopyPhoneNumberButton({
         onClick={handleCopy}
         aria-label={defaultAriaLabel}
         title={hasCopied ? 'Na-kopya na!' : `Kopyahin: ${phoneNumber}`}
-        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold transition-interactive cursor-pointer select-none border focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f4581f] ${
+        className={`motix-copy-badge-btn ${
           hasCopied
-            ? 'bg-emerald-600 text-white border-emerald-700 shadow-2xs'
-            : 'bg-[#fff3ed] text-[#f4581f] border-[#fed5c2] hover:bg-[#f4581f] hover:text-white'
+            ? 'motix-copy-badge-btn-active'
+            : 'motix-copy-badge-btn-inactive'
         } ${className}`}
       >
         {hasCopied ? (
@@ -109,7 +109,12 @@ export default function CopyPhoneNumberButton({
   }
 
   // Variant: 'icon' / 'ghost'
-  const sizeClasses = size === 'xs' ? 'p-1 w-6 h-6' : 'p-1.5 w-7 h-7';
+  const sizeClass = size === 'xs' ? 'motix-copy-icon-xs' : 'motix-copy-icon-sm';
+  const variantClass = hasCopied
+    ? 'motix-copy-icon-btn-active'
+    : variant === 'ghost'
+    ? 'motix-copy-icon-btn-ghost'
+    : 'motix-copy-icon-btn-default';
 
   return (
     <button
@@ -117,13 +122,7 @@ export default function CopyPhoneNumberButton({
       onClick={handleCopy}
       aria-label={defaultAriaLabel}
       title={hasCopied ? 'Na-kopya na!' : `Kopyahin: ${phoneNumber}`}
-      className={`relative inline-flex items-center justify-center rounded-md transition-interactive cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f4581f] ${sizeClasses} ${
-        hasCopied
-          ? 'bg-emerald-600 text-white shadow-2xs scale-105'
-          : variant === 'ghost'
-          ? 'text-white/80 hover:text-white hover:bg-white/20'
-          : 'text-slate-500 hover:text-[#f4581f] hover:bg-[#fff3ed]'
-      } ${className}`}
+      className={`motix-copy-icon-btn ${sizeClass} ${variantClass} ${className}`}
     >
       {hasCopied ? (
         <Check className="w-3.5 h-3.5" aria-hidden="true" />
@@ -136,7 +135,7 @@ export default function CopyPhoneNumberButton({
         <span
           role="status"
           aria-live="polite"
-          className="absolute -top-7 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded bg-emerald-700 text-white text-[9px] font-black uppercase tracking-wider shadow-md pointer-events-none whitespace-nowrap animate-in fade-in zoom-in-95 duration-150"
+          className="motix-copy-toast-badge"
         >
           Copied!
         </span>

@@ -1,0 +1,180 @@
+@layer components {
+  /* ==========================================================================
+     Top Announcement Bar (MotixTopBar)
+     ========================================================================== */
+  .motix-topbar-aside {
+    @apply bg-[#f4581f] text-white text-xs font-semibold py-2 px-4 text-center border-b border-[#dc450e] tracking-wide;
+  }
+
+  .motix-topbar-container {
+    @apply max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1;
+  }
+
+  .motix-topbar-label {
+    @apply font-semibold text-white;
+  }
+
+  .motix-topbar-phone-group {
+    @apply inline-flex items-center gap-2;
+  }
+
+  .motix-topbar-phone-item {
+    @apply inline-flex items-center gap-1;
+  }
+
+  .motix-topbar-phone-icon {
+    @apply w-3 h-3 inline text-white shrink-0;
+  }
+
+  .motix-topbar-phone-link {
+    @apply font-extrabold underline hover:text-orange-100 transition-interactive;
+  }
+
+  .motix-topbar-separator {
+    @apply text-orange-200 select-none;
+  }
+
+  /* ==========================================================================
+     Main Navigation Header (MotixHeader)
+     ========================================================================== */
+  .motix-header-banner {
+    @apply sticky top-0 z-40 transition-surface;
+  }
+
+  .motix-header-banner-scrolled {
+    @apply bg-white/98 backdrop-blur-lg border-b border-orange-200/70 shadow-md py-0;
+  }
+
+  .motix-header-banner-normal {
+    @apply bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-2xs py-1;
+  }
+
+  .motix-header-container {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between transition-surface;
+  }
+
+  .motix-header-container-scrolled {
+    @apply h-16 sm:h-18;
+  }
+
+  .motix-header-container-normal {
+    @apply h-18 sm:h-20;
+  }
+
+  .motix-header-brand-link {
+    @apply flex items-center gap-3;
+  }
+
+  .motix-header-logo-frame {
+    @apply relative w-11 h-11 rounded-xl overflow-hidden border-2 border-gray-200 bg-black shrink-0 shadow-xs group-hover:border-[#f4581f] transition-interactive;
+  }
+
+  .motix-header-brand-block {
+    @apply flex flex-col justify-center;
+  }
+
+  .motix-header-brand-title {
+    @apply font-black text-slate-950 tracking-tight text-base sm:text-lg block leading-tight group-hover:text-[#f4581f] transition-interactive uppercase;
+  }
+
+  .motix-header-brand-subtitle {
+    @apply text-[11px] font-bold text-slate-500 hidden sm:block;
+  }
+
+  .motix-header-nav {
+    @apply hidden md:flex items-center gap-8 text-sm font-bold text-slate-700;
+  }
+
+  .motix-header-nav-link {
+    @apply hover:text-[#f4581f] transition-interactive cursor-pointer select-none;
+  }
+
+  .motix-header-actions {
+    @apply flex items-center gap-3;
+  }
+
+  .motix-header-mechanic-btn {
+    @apply hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 font-bold text-xs transition-interactive;
+  }
+
+  .motix-header-phone-cluster {
+    @apply flex items-center gap-2;
+  }
+
+  .motix-header-call-btn {
+    @apply inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-lg bg-[#f4581f] hover:bg-[#dc450e] active:bg-[#c43c0c] text-white font-extrabold text-xs sm:text-sm shadow-md shadow-[#f4581f]/25 transition-interactive hover:scale-[1.02] active:scale-[0.98] cursor-pointer;
+  }
+
+  /* ==========================================================================
+     Top Scroll Progress Bar (ScrollProgressBar)
+     ========================================================================== */
+  .motix-scroll-progress-track {
+    @apply fixed top-0 left-0 right-0 z-50 h-[3px] pointer-events-none bg-black/5;
+  }
+
+  .motix-scroll-progress-bar {
+    @apply h-full bg-gradient-to-r from-[#f4581f] via-[#ff7c42] to-[#dc450e] origin-left will-change-transform shadow-xs shadow-[#f4581f];
+  }
+
+  /* ==========================================================================
+     Scroll to Top Button (ScrollToTopButton)
+     ========================================================================== */
+  .motix-scroll-top-btn {
+    @apply fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-[#f4581f] hover:bg-[#dc450e] active:bg-[#c43c0c] text-white shadow-xl shadow-[#f4581f]/35 flex items-center justify-center cursor-pointer transition-interactive focus:outline-none focus-visible:ring-3 focus-visible:ring-[#f4581f] focus-visible:ring-offset-2;
+  }
+
+  .motix-scroll-top-btn-visible {
+    @apply opacity-100 translate-y-0 scale-100 pointer-events-auto hover:scale-110 active:scale-95;
+  }
+
+  .motix-scroll-top-btn-hidden {
+    @apply opacity-0 translate-y-4 scale-75 pointer-events-none;
+  }
+
+  .motix-scroll-top-icon {
+    @apply w-5 h-5 group-hover:-translate-y-0.5 transition-interactive;
+  }
+
+  /* ==========================================================================
+     Copy Phone Number Button (CopyPhoneNumberButton)
+     ========================================================================== */
+  .motix-copy-badge-btn {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold transition-interactive cursor-pointer select-none border focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f4581f];
+  }
+
+  .motix-copy-badge-btn-active {
+    @apply bg-emerald-600 text-white border-emerald-700 shadow-2xs;
+  }
+
+  .motix-copy-badge-btn-inactive {
+    @apply bg-[#fff3ed] text-[#f4581f] border-[#fed5c2] hover:bg-[#f4581f] hover:text-white;
+  }
+
+  .motix-copy-icon-btn {
+    @apply relative inline-flex items-center justify-center rounded-md transition-interactive cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f4581f];
+  }
+
+  .motix-copy-icon-xs {
+    @apply p-1 w-6 h-6;
+  }
+
+  .motix-copy-icon-sm {
+    @apply p-1.5 w-7 h-7;
+  }
+
+  .motix-copy-icon-btn-active {
+    @apply bg-emerald-600 text-white shadow-2xs scale-105;
+  }
+
+  .motix-copy-icon-btn-ghost {
+    @apply text-white/80 hover:text-white hover:bg-white/20;
+  }
+
+  .motix-copy-icon-btn-default {
+    @apply text-slate-500 hover:text-[#f4581f] hover:bg-[#fff3ed];
+  }
+
+  .motix-copy-toast-badge {
+    @apply absolute -top-7 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded bg-emerald-700 text-white text-[9px] font-black uppercase tracking-wider shadow-md pointer-events-none whitespace-nowrap;
+  }
+}

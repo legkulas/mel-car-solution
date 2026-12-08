@@ -52,28 +52,28 @@ export default function FaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-section-heading"
-      className="py-14 bg-white border-t border-gray-200 scroll-mt-24"
+      className="motix-faq-section"
     >
-      <div className="max-w-4xl mx-auto px-4 sm:px-6">
+      <div className="motix-faq-container">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fff3ed] text-[#f4581f] text-xs font-bold mb-2 border border-[#fed5c2]">
+        <div className="motix-faq-header">
+          <div className="motix-faq-badge">
             <HelpCircle className="w-3.5 h-3.5 text-[#f4581f]" aria-hidden="true" />
             <span>Mga Karaniwang Tanong ng Motorista</span>
           </div>
           <h2
             id="faq-section-heading"
-            className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight"
+            className="motix-faq-title"
           >
             Frequently Asked Questions (FAQ)
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 mt-2 font-medium">
+          <p className="motix-faq-subtitle">
             Lahat ng kailangan mong malaman tungkol sa bay reservation, piyesa, at bayaran.
           </p>
         </div>
 
         {/* Accordion List Inspired by Reference Sheets 4 & 6 */}
-        <div className="space-y-3" role="region" aria-label="Frequently Asked Questions Accordion">
+        <div className="motix-faq-list" role="region" aria-label="Frequently Asked Questions Accordion">
           {FAQ_ITEMS.map((item, index) => {
             const isOpen = openIndex === index;
             const contentId = `faq-content-${index}`;
@@ -82,7 +82,7 @@ export default function FaqSection() {
             return (
               <div
                 key={index}
-                className="border-2 border-slate-200 rounded-2xl overflow-hidden transition-surface bg-white hover:border-[#fed5c2]"
+                className="motix-faq-item"
               >
                 <button
                   id={buttonId}
@@ -90,12 +90,12 @@ export default function FaqSection() {
                   onClick={() => toggleAccordion(index)}
                   aria-expanded={isOpen}
                   aria-controls={contentId}
-                  className="w-full flex items-center justify-between p-4 sm:p-5 text-left font-extrabold text-sm sm:text-base text-slate-900 hover:text-[#f4581f] transition-interactive cursor-pointer"
+                  className="motix-faq-trigger"
                 >
-                  <span className="pr-4">{item.question}</span>
+                  <span className="motix-faq-question">{item.question}</span>
                   <div
-                    className={`p-1.5 rounded-lg bg-[#fff3ed] text-[#f4581f] shrink-0 transition-accordion ${
-                      isOpen ? 'rotate-180 bg-[#f4581f] text-white' : ''
+                    className={`motix-faq-icon-box ${
+                      isOpen ? 'motix-faq-icon-box-open' : ''
                     }`}
                   >
                     <ChevronDown className="w-4 h-4" aria-hidden="true" />
@@ -107,7 +107,7 @@ export default function FaqSection() {
                     id={contentId}
                     role="region"
                     aria-labelledby={buttonId}
-                    className="px-5 pb-5 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 bg-slate-50/50"
+                    className="motix-faq-answer"
                   >
                     {item.answer}
                   </div>

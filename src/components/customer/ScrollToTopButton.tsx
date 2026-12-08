@@ -56,13 +56,13 @@ export default function ScrollToTopButton({
       onClick={handleScrollToTop}
       aria-label="Bumalik sa itaas / Scroll to top of page"
       title="Bumalik sa itaas (Scroll to top)"
-      className={`fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-[#f4581f] hover:bg-[#dc450e] active:bg-[#c43c0c] text-white shadow-xl shadow-[#f4581f]/35 flex items-center justify-center cursor-pointer transition-interactive focus:outline-none focus-visible:ring-3 focus-visible:ring-[#f4581f] focus-visible:ring-offset-2 group ${
+      className={`motix-scroll-top-btn group ${
         isScrolledDown
-          ? 'opacity-100 translate-y-0 scale-100 pointer-events-auto hover:scale-110 active:scale-95'
-          : 'opacity-0 translate-y-4 scale-75 pointer-events-none'
+          ? 'motix-scroll-top-btn-visible'
+          : 'motix-scroll-top-btn-hidden'
       } ${className}`}
     >
-      <ArrowUp className="w-5 h-5 group-hover:-translate-y-0.5 transition-interactive" aria-hidden="true" />
+      <ArrowUp className="motix-scroll-top-icon" aria-hidden="true" />
     </button>
   );
 }

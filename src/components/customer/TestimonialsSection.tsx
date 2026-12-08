@@ -55,70 +55,70 @@ export default function TestimonialsSection() {
     <section
       id="reviews"
       aria-labelledby="testimonials-heading"
-      className="py-14 bg-gradient-to-b from-[#f5f5f5] via-slate-50 to-white border-t border-gray-200 scroll-mt-24"
+      className="motix-testimonials-section"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+      <div className="motix-testimonials-container">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fff3ed] text-[#f4581f] text-xs font-bold mb-2 border border-[#fed5c2]">
+        <div className="motix-testimonials-header">
+          <div className="motix-testimonials-badge">
             <ShieldCheck className="w-3.5 h-3.5 text-[#f4581f]" aria-hidden="true" />
             <span>1,800+ Verified Customer Ratings</span>
           </div>
           <h2
             id="testimonials-heading"
-            className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-950 tracking-tight"
+            className="motix-testimonials-title"
           >
             Tunay na Kwento ng mga Pilipinong Motorista
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 mt-2 font-medium">
+          <p className="motix-testimonials-subtitle">
             Basahin ang karanasan ng mga driver na nagtitiwala sa serbisyong walang singitan at presyong tapat.
           </p>
         </div>
 
         {/* Reviews Grid Inspired by Reference Sheets 3 & 6 */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="motix-testimonials-grid">
           {TESTIMONIALS.map((review, idx) => (
             <ScrollReveal
               key={idx}
               delayMs={idx * 110}
               animation="fade-up"
               as="article"
-              className="bg-white rounded-2xl border-2 border-slate-200 hover:border-[#f4581f] p-6 shadow-xs hover:shadow-md transition-surface hover:-translate-y-0.5 flex flex-col justify-between"
+              className="motix-testimonial-card"
             >
               <div>
-                <div className="flex items-center justify-between mb-3">
+                <div className="motix-testimonial-card-top">
                   {/* Star Rating */}
-                  <div className="flex items-center gap-0.5 text-[#f4581f]" aria-label={`${review.rating} out of 5 stars`}>
+                  <div className="motix-testimonial-card-stars" aria-label={`${review.rating} out of 5 stars`}>
                     {Array.from({ length: review.rating }).map((_, i) => (
                       <Star key={i} className="w-4 h-4 fill-[#f4581f] text-[#f4581f]" aria-hidden="true" />
                     ))}
                   </div>
-                  <span className="text-[11px] font-bold text-[#f4581f] bg-[#fff3ed] px-2 py-0.5 rounded-md border border-[#fed5c2]">
+                  <span className="motix-testimonial-card-verified">
                     Verified Customer
                   </span>
                 </div>
 
-                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed italic relative">
+                <p className="motix-testimonial-card-quote">
                   &ldquo;{review.feedback}&rdquo;
                 </p>
               </div>
 
               {/* Author Meta */}
-              <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
+              <div className="motix-testimonial-card-footer">
                 <div>
-                  <h3 className="font-extrabold text-slate-900 text-xs sm:text-sm">
+                  <h3 className="motix-testimonial-card-name">
                     {review.name}
                   </h3>
-                  <span className="text-[11px] text-slate-500 font-medium">
+                  <span className="motix-testimonial-card-location">
                     {review.location}
                   </span>
                 </div>
 
                 <div className="text-right">
-                  <span className="inline-block text-[11px] font-bold text-slate-800 bg-slate-100 px-2.5 py-1 rounded-md">
+                  <span className="motix-testimonial-card-vehicle">
                     🚗 {review.vehicle}
                   </span>
-                  <span className="block text-[10px] text-slate-500 font-medium mt-0.5">
+                  <span className="motix-testimonial-card-service">
                     {review.serviceReceived}
                   </span>
                 </div>

@@ -8,81 +8,81 @@ export default function WorkshopLocationSection() {
     <section
       id="location"
       aria-labelledby="location-heading"
-      className="py-14 bg-gradient-to-b from-white via-orange-50/20 to-[#f5f5f5] border-t border-gray-200"
+      className="motix-location-section"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="bg-white rounded-3xl border-2 border-slate-200 p-6 sm:p-8 lg:p-10 shadow-lg flex flex-col lg:flex-row items-stretch justify-between gap-8">
+      <div className="motix-location-container">
+        <div className="motix-location-card">
           {/* Workshop Details & Hours */}
-          <ScrollReveal animation="slide-left" className="flex-1 flex flex-col justify-between">
+          <ScrollReveal animation="slide-left" className="motix-location-details">
             <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fff3ed] text-[#f4581f] text-xs font-bold mb-3 border border-[#fed5c2]">
+              <div className="motix-location-badge">
                 <Navigation className="w-3.5 h-3.5 text-[#f4581f]" aria-hidden="true" />
                 <span>Madaling Puntahan · Waze & Google Maps Ready</span>
               </div>
 
               <h2
                 id="location-heading"
-                className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight"
+                className="motix-location-title"
               >
                 Bisitahin ang Aming Talyer
               </h2>
-              <p className="text-xs sm:text-sm text-slate-600 mt-2 font-medium leading-relaxed">
+              <p className="motix-location-subtitle">
                 May maluwag na customer lounge na may aircon, high-speed Wi-Fi, at transparent glass view kung saan puwede mong panoorin ang paggawa sa iyong sasakyan.
               </p>
 
               {/* Info Items */}
-              <div className="mt-6 space-y-4">
-                <div className="flex items-start gap-3 text-xs sm:text-sm">
-                  <div className="p-2 rounded-xl bg-[#fff3ed] text-[#f4581f] shrink-0 border border-[#fed5c2]">
+              <div className="motix-location-info-stack">
+                <div className="motix-location-info-item">
+                  <div className="motix-location-info-icon">
                     <MapPin className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <div>
-                    <strong className="block text-slate-900 font-extrabold">Address & Lokasyon</strong>
-                    <span className="text-slate-600 block mt-0.5">
+                    <strong className="motix-location-info-label">Address & Lokasyon</strong>
+                    <span className="motix-location-info-body">
                       Mel Gives Car Solution Workshop, Service Road, Metro Manila
                     </span>
-                    <span className="text-[11px] font-bold text-[#f4581f]">
+                    <span className="motix-location-info-note">
                       (5 minuto mula sa highway exit, accessible para sa lahat ng sedans at SUVs)
                     </span>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 text-xs sm:text-sm">
-                  <div className="p-2 rounded-xl bg-[#fff3ed] text-[#f4581f] shrink-0 border border-[#fed5c2]">
+                <div className="motix-location-info-item">
+                  <div className="motix-location-info-icon">
                     <Clock className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <div>
-                    <strong className="block text-slate-900 font-extrabold">Oras ng Operasyon</strong>
-                    <span className="text-slate-600 block mt-0.5">
+                    <strong className="motix-location-info-label">Oras ng Operasyon</strong>
+                    <span className="motix-location-info-body">
                       Lunes hanggang Sabado: 8:00 AM – 5:00 PM
                     </span>
-                    <span className="text-[11px] text-slate-500 font-medium">
+                    <span className="motix-location-info-subtext">
                       Linggo: Reserved for emergency fleet diagnostics
                     </span>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 text-xs sm:text-sm">
-                  <div className="p-2 rounded-xl bg-emerald-50 text-emerald-700 shrink-0 border border-emerald-200">
+                <div className="motix-location-info-item">
+                  <div className="motix-location-info-icon-emerald">
                     <Phone className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <div>
-                    <strong className="block text-slate-900 font-extrabold">Hotline & Customer Support</strong>
-                    <div className="flex flex-wrap items-center gap-3 mt-1">
-                      <div className="inline-flex items-center gap-1.5">
+                    <strong className="motix-location-info-label">Hotline & Customer Support</strong>
+                    <div className="motix-location-phone-group">
+                      <div className="motix-location-phone-item">
                         <a
                           href="tel:09063598012"
-                          className="font-black text-emerald-800 hover:text-emerald-950 underline text-sm"
+                          className="motix-location-phone-link"
                         >
                           0906 359 8012
                         </a>
                         <CopyPhoneNumberButton phoneNumber="0906-359-8012" variant="badge" />
                       </div>
                       <span className="text-slate-400">·</span>
-                      <div className="inline-flex items-center gap-1.5">
+                      <div className="motix-location-phone-item">
                         <a
                           href="tel:09332610344"
-                          className="font-black text-emerald-800 hover:text-emerald-950 underline text-sm"
+                          className="motix-location-phone-link"
                         >
                           0933 261 0344
                         </a>
@@ -95,37 +95,37 @@ export default function WorkshopLocationSection() {
             </div>
 
             {/* Reassurance Banner */}
-            <div className="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-slate-900 font-bold">
+            <div className="motix-location-reassurance">
               <ShieldCheck className="w-4 h-4 text-[#f4581f] shrink-0" aria-hidden="true" />
               <span>Garantisadong walang singitan kapag may confirmed online appointment.</span>
             </div>
           </ScrollReveal>
 
           {/* Quick Contact & Action Card */}
-          <ScrollReveal animation="slide-right" delayMs={120} className="w-full lg:w-80 bg-[#fff3ed] border-2 border-[#fed5c2] rounded-2xl p-6 flex flex-col justify-between">
+          <ScrollReveal animation="slide-right" delayMs={120} className="motix-location-quick-card">
             <div>
-              <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#f4581f]">
+              <span className="motix-location-quick-badge">
                 Pang-Araw-Araw o Bago Mag-Byahe
               </span>
-              <h3 className="text-lg font-black text-slate-950 mt-1">
+              <h3 className="motix-location-quick-title">
                 Kailangan ng agarang payo bago bumyahe?
               </h3>
-              <p className="text-xs text-slate-600 mt-2 leading-relaxed">
+              <p className="motix-location-quick-desc">
                 Tumawag o mag-text sa aming chief mechanic bago umalis para sa Tagaytay, Baguio, o Bicol. Libreng konsultasyon sa telepono.
               </p>
             </div>
 
-            <div className="mt-6 space-y-2.5">
+            <div className="motix-location-quick-actions">
               <a
                 href="tel:09063598012"
-                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-extrabold text-xs shadow-md transition-interactive hover:scale-[1.01] active:scale-[0.99]"
+                className="motix-location-call-btn"
               >
                 <Phone className="w-4 h-4" aria-hidden="true" />
                 <span>Tumawag sa Mekaniko</span>
               </a>
               <a
                 href="#booking-wizard"
-                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#f4581f] hover:bg-[#dc450e] active:bg-[#c43c0c] text-white font-extrabold text-xs shadow-md transition-interactive hover:scale-[1.01] active:scale-[0.99]"
+                className="motix-location-book-btn"
               >
                 <span>Mag-book ng Bay Slot</span>
               </a>

@@ -29,7 +29,7 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-gray-900 flex flex-col justify-between font-sans">
+    <div className="motix-page-root">
       {/* 0. Top Interactive Scroll Progress Bar */}
       <ScrollProgressBar />
 
@@ -40,7 +40,7 @@ export default function Home() {
       <MotixHeader />
 
       {/* Main Content Landmarks */}
-      <main id="main-content" role="main" className="flex-1 scroll-mt-24">
+      <main id="main-content" role="main" className="motix-main-content">
         {/* 3. Hero Section (MOTIX Hero with dark workshop photo, dual CTAs, & Trustpilot/Google badges) */}
         <MotixHero />
 
@@ -60,16 +60,16 @@ export default function Home() {
           <section
             id="booking-wizard"
             aria-label="Appointment reservation tool"
-            className="max-w-5xl mx-auto px-4 sm:px-6 w-full py-12 scroll-mt-24"
+            className="motix-wizard-section"
           >
-            <div className="text-center max-w-xl mx-auto mb-6">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#f4581f] bg-[#fff3ed] px-3 py-1 rounded-full border border-[#fed5c2]">
+            <div className="motix-wizard-header">
+              <span className="motix-wizard-badge">
                 Guaranteed 1-Car, 1-Bay Reservation
               </span>
-              <h2 className="text-2xl sm:text-3xl font-black text-slate-950 mt-2">
+              <h2 className="motix-wizard-title">
                 Pumili ng Araw at Oras ng Pagbisita
               </h2>
-              <p className="text-xs sm:text-sm text-slate-600 mt-1 font-medium">
+              <p className="motix-wizard-subtitle">
                 Real-time slot lockout · Walang singitan, walang mahabang pila sa talyer
               </p>
             </div>
@@ -98,13 +98,13 @@ export default function Home() {
       </main>
 
       {/* 12. Footer Landmark */}
-      <footer role="contentinfo" className="bg-slate-950 text-white border-t border-slate-800 py-12 text-xs">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8 pb-8 border-b border-slate-800">
+      <footer role="contentinfo" className="motix-footer-root">
+        <div className="motix-footer-container">
+          <div className="motix-footer-grid">
             {/* Col 1: Brand & Logo */}
-            <div className="space-y-3">
-              <div className="flex items-center gap-3">
-                <div className="relative w-10 h-10 rounded-xl overflow-hidden border border-slate-700 bg-black shrink-0">
+            <div className="motix-footer-brand-col">
+              <div className="motix-footer-brand-header">
+                <div className="motix-footer-brand-logo-frame">
                   <Image
                     src="/logo.jpg"
                     alt="Mel Gives Car Solution emblem"
@@ -113,65 +113,65 @@ export default function Home() {
                   />
                 </div>
                 <div>
-                  <span className="font-black text-white text-base block leading-tight">
+                  <span className="motix-footer-brand-title">
                     Mel Gives Car Solution
                   </span>
-                  <span className="text-[11px] text-[#f4581f] font-medium">
+                  <span className="motix-footer-brand-subtitle">
                     Talyer & Maintenance Hub
                   </span>
                 </div>
               </div>
-              <p className="text-slate-400 text-xs leading-relaxed">
+              <p className="motix-footer-brand-desc">
                 Tapat na serbisyo para sa bawat motorista. 1-car, 1-bay guaranteed reservation na may malinaw na presyo at walang singitan.
               </p>
             </div>
 
             {/* Col 2: Services Quick Links */}
             <div>
-              <h3 className="font-extrabold text-white text-xs uppercase tracking-wider mb-3">
+              <h3 className="motix-footer-heading">
                 Mga Serbisyo
               </h3>
-              <ul className="space-y-1.5 text-slate-400 text-xs">
-                <li><a href="#services" className="hover:text-[#f4581f] transition-interactive">Engine Overhaul & Tune Up</a></li>
-                <li><a href="#services" className="hover:text-[#f4581f] transition-interactive">Change Oil & Heavy PMS</a></li>
-                <li><a href="#services" className="hover:text-[#f4581f] transition-interactive">Brake Repair & Wheel Rotation</a></li>
-                <li><a href="#services" className="hover:text-[#f4581f] transition-interactive">Brake Clearing & Resurfacing</a></li>
-                <li><a href="#services" className="hover:text-[#f4581f] transition-interactive">Clutch Repair & Overhaul</a></li>
-                <li><a href="#services" className="hover:text-[#f4581f] transition-interactive">Underchassis & EPS Repair</a></li>
-                <li><a href="#services" className="hover:text-[#f4581f] transition-interactive">OBD-II Scan & ECU Repair</a></li>
-                <li><a href="#services" className="hover:text-[#f4581f] transition-interactive">Auto Electrical & Wiring</a></li>
-                <li><a href="#services" className="hover:text-[#f4581f] transition-interactive">Painting & Body Repair</a></li>
+              <ul className="motix-footer-services-list">
+                <li><a href="#services" className="motix-footer-service-link">Engine Overhaul & Tune Up</a></li>
+                <li><a href="#services" className="motix-footer-service-link">Change Oil & Heavy PMS</a></li>
+                <li><a href="#services" className="motix-footer-service-link">Brake Repair & Wheel Rotation</a></li>
+                <li><a href="#services" className="motix-footer-service-link">Brake Clearing & Resurfacing</a></li>
+                <li><a href="#services" className="motix-footer-service-link">Clutch Repair & Overhaul</a></li>
+                <li><a href="#services" className="motix-footer-service-link">Underchassis & EPS Repair</a></li>
+                <li><a href="#services" className="motix-footer-service-link">OBD-II Scan & ECU Repair</a></li>
+                <li><a href="#services" className="motix-footer-service-link">Auto Electrical & Wiring</a></li>
+                <li><a href="#services" className="motix-footer-service-link">Painting & Body Repair</a></li>
               </ul>
             </div>
 
             {/* Col 3: Popular Philippine Vehicles */}
             <div>
-              <h3 className="font-extrabold text-white text-xs uppercase tracking-wider mb-3">
+              <h3 className="motix-footer-heading">
                 Sasakyang Kinukumpuni
               </h3>
-              <p className="text-slate-400 text-xs leading-relaxed mb-2">
+              <p className="motix-footer-vehicles-desc">
                 Specialized sa popular passenger and commercial fleet models:
               </p>
-              <div className="flex flex-wrap gap-1.5 text-[10px] font-bold text-slate-300">
-                <span className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700">Toyota Vios / Fortuner / Innova</span>
-                <span className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700">Mitsubishi Mirage / Montero / Xpander</span>
-                <span className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700">Honda City / CR-V / Civic</span>
-                <span className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700">Nissan Navara / Terra</span>
-                <span className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700">Isuzu D-Max / mu-X</span>
-                <span className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700">Suzuki Ertiga / Dzire</span>
+              <div className="motix-footer-tags-wrapper">
+                <span className="motix-footer-vehicle-tag">Toyota Vios / Fortuner / Innova</span>
+                <span className="motix-footer-vehicle-tag">Mitsubishi Mirage / Montero / Xpander</span>
+                <span className="motix-footer-vehicle-tag">Honda City / CR-V / Civic</span>
+                <span className="motix-footer-vehicle-tag">Nissan Navara / Terra</span>
+                <span className="motix-footer-vehicle-tag">Isuzu D-Max / mu-X</span>
+                <span className="motix-footer-vehicle-tag">Suzuki Ertiga / Dzire</span>
               </div>
             </div>
 
             {/* Col 4: Contact & Hours */}
             <div>
-              <h3 className="font-extrabold text-white text-xs uppercase tracking-wider mb-3">
+              <h3 className="motix-footer-heading">
                 Makipag-ugnayan
               </h3>
-              <div className="space-y-2 text-slate-400 text-xs">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <Phone className="w-3.5 h-3.5 text-[#f4581f] shrink-0" aria-hidden="true" />
-                  <div className="inline-flex items-center gap-1">
-                    <a href="tel:09063598012" className="hover:text-white font-bold text-slate-300 transition-interactive">
+              <div className="motix-footer-contact-stack">
+                <div className="motix-footer-phone-row">
+                  <Phone className="motix-footer-info-icon" aria-hidden="true" />
+                  <div className="motix-footer-phone-item">
+                    <a href="tel:09063598012" className="motix-footer-phone-link">
                       0906 359 8012
                     </a>
                     <CopyPhoneNumberButton
@@ -181,9 +181,9 @@ export default function Home() {
                       accessibleLabel="Copy 0906-359-8012 footer contact"
                     />
                   </div>
-                  <span className="text-slate-600">/</span>
-                  <div className="inline-flex items-center gap-1">
-                    <a href="tel:09332610344" className="hover:text-white font-bold text-slate-300 transition-interactive">
+                  <span className="motix-footer-phone-separator">/</span>
+                  <div className="motix-footer-phone-item">
+                    <a href="tel:09332610344" className="motix-footer-phone-link">
                       0933 261 0344
                     </a>
                     <CopyPhoneNumberButton
@@ -194,16 +194,16 @@ export default function Home() {
                     />
                   </div>
                 </div>
-                <p className="flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-[#f4581f]" aria-hidden="true" />
+                <p className="motix-footer-info-row">
+                  <Clock className="motix-footer-info-icon" aria-hidden="true" />
                   <span>Lunes–Sabado: 8:00 AM – 5:00 PM</span>
                 </p>
-                <p className="flex items-start gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-[#f4581f] shrink-0 mt-0.5" aria-hidden="true" />
+                <p className="motix-footer-info-row-start">
+                  <MapPin className="motix-footer-info-icon mt-0.5" aria-hidden="true" />
                   <span>Service Road, Metro Manila (Accessible via SLEX / NLEX)</span>
                 </p>
-                <div className="pt-2">
-                  <span className="inline-block text-[10px] font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-800 px-2 py-0.5 rounded">
+                <div className="motix-footer-payment-wrapper">
+                  <span className="motix-footer-payment-badge">
                     💳 GCash · Maya · Bank Transfer · Cash
                   </span>
                 </div>
@@ -212,14 +212,14 @@ export default function Home() {
           </div>
 
           {/* Copyright & Bottom Bar */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-slate-500 text-[11px]">
-            <p>© {new Date().getFullYear()} Mel Gives Car Solution. All rights reserved. Built for Filipino drivers.</p>
-            <div className="flex items-center gap-4">
-              <Link href="/dashboard" className="hover:text-[#f4581f] transition-interactive">
+          <div className="motix-footer-bottom-bar">
+            <p className="motix-footer-copyright">© {new Date().getFullYear()} Mel Gives Car Solution. All rights reserved. Built for Filipino drivers.</p>
+            <div className="motix-footer-bottom-links">
+              <Link href="/dashboard" className="motix-footer-bottom-link">
                 Mechanic Portal Login
               </Link>
-              <span>·</span>
-              <a href="#main-content" className="hover:text-[#f4581f] transition-interactive">
+              <span className="motix-footer-bottom-dot">·</span>
+              <a href="#main-content" className="motix-footer-bottom-link">
                 Bumalik sa Taas ↑
               </a>
             </div>

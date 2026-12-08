@@ -226,6 +226,41 @@ All interactive components, animated surfaces, and scroll motions must adhere to
 
 ---
 
+### 2.6 Modular Semantic CSS & Tailwind CSS v4 `@apply` Conventions (Jasmin & Jeanelle)
+To maintain clean, readable JSX templates and reusable, semantic styling across the application, all UI components must avoid unwieldy inline Tailwind utility strings in favor of semantic class names (`.motix-*`) backed by modular partial stylesheets:
+
+1. **Directory Structure & Import Hierarchy**:
+   ```text
+   src/
+   ├── app/
+   │   └── globals.css             # Root entrypoint with @import "tailwindcss"; & modular imports
+   └── styles/
+       ├── tokens.css              # @theme tokens, :root CSS variables & @utility transition tokens
+       └── components/             # Domain-scoped partial stylesheets (@layer components)
+           ├── layout-footer.css
+           ├── topbar-header.css
+           ├── hero.css
+           ├── social-proof.css
+           ├── services.css
+           ├── pillars-testimonials.css
+           └── location-faq.css
+   ```
+
+2. **Tailwind v4 Native Import Graph & Circular Reference Prevention**:
+   - `globals.css` imports `tailwindcss` and partial stylesheets directly using native CSS `@import`.
+   - **Strict Rule on `@reference`**: Do **NOT** add `@reference "../../app/globals.css"` inside partial stylesheets that are already imported by `globals.css`. In Tailwind CSS v4, imported files participate in the same compilation graph. Adding an `@reference` back to the root entry point causes circular recursion resulting in `EMFILE: too many open files`.
+
+3. **Custom Utilities in `@apply`**:
+   - Any custom class invoked inside an `@apply` directive (e.g., `@apply transition-interactive;`) must be defined as `@utility <name> { ... }` in `tokens.css` before the component partials are loaded. Standard plain CSS classes cannot be consumed by `@apply`.
+
+4. **Selector Marker Handling (`group`)**:
+   - `group` is a parent selector marker, not an `@apply`-able utility class. Never write `@apply group;` (causes `Cannot apply unknown utility class group`). Keep `group` directly on the JSX element.
+
+5. **Component Scoping with `@layer components`**:
+   - All semantic class definitions in `src/styles/components/*.css` must be wrapped within `@layer components { ... }` to ensure proper Tailwind cascade ordering and override behavior.
+
+---
+
 ## 3. Step-by-Step Handoff & Verification Lifecycle
 
 ```

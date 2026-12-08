@@ -1,0 +1,163 @@
+@layer components {
+  /* ==========================================================================
+     FAQ Section (FaqSection)
+     ========================================================================== */
+  .motix-faq-section {
+    @apply py-14 bg-white border-t border-gray-200 scroll-mt-24;
+  }
+
+  .motix-faq-container {
+    @apply max-w-4xl mx-auto px-4 sm:px-6;
+  }
+
+  .motix-faq-header {
+    @apply text-center max-w-2xl mx-auto mb-10;
+  }
+
+  .motix-faq-badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fff3ed] text-[#f4581f] text-xs font-bold mb-2 border border-[#fed5c2];
+  }
+
+  .motix-faq-title {
+    @apply text-2xl sm:text-3xl font-black text-slate-950 tracking-tight;
+  }
+
+  .motix-faq-subtitle {
+    @apply text-xs sm:text-sm text-slate-600 mt-2 font-medium;
+  }
+
+  .motix-faq-list {
+    @apply space-y-3;
+  }
+
+  .motix-faq-item {
+    @apply border-2 border-slate-200 rounded-2xl overflow-hidden transition-surface bg-white hover:border-[#fed5c2];
+  }
+
+  .motix-faq-trigger {
+    @apply w-full flex items-center justify-between p-4 sm:p-5 text-left font-extrabold text-sm sm:text-base text-slate-900 hover:text-[#f4581f] transition-interactive cursor-pointer;
+  }
+
+  .motix-faq-question {
+    @apply pr-4;
+  }
+
+  .motix-faq-icon-box {
+    @apply p-1.5 rounded-lg bg-[#fff3ed] text-[#f4581f] shrink-0 transition-accordion;
+  }
+
+  .motix-faq-icon-box-open {
+    @apply rotate-180 bg-[#f4581f] text-white;
+  }
+
+  .motix-faq-answer {
+    @apply px-5 pb-5 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 bg-slate-50/50;
+  }
+
+  /* ==========================================================================
+     Workshop Location Section (WorkshopLocationSection)
+     ========================================================================== */
+  .motix-location-section {
+    @apply py-14 bg-gradient-to-b from-white via-orange-50/20 to-[#f5f5f5] border-t border-gray-200;
+  }
+
+  .motix-location-container {
+    @apply max-w-6xl mx-auto px-4 sm:px-6;
+  }
+
+  .motix-location-card {
+    @apply bg-white rounded-3xl border-2 border-slate-200 p-6 sm:p-8 lg:p-10 shadow-lg flex flex-col lg:flex-row items-stretch justify-between gap-8;
+  }
+
+  .motix-location-details {
+    @apply flex-1 flex flex-col justify-between;
+  }
+
+  .motix-location-badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fff3ed] text-[#f4581f] text-xs font-bold mb-3 border border-[#fed5c2];
+  }
+
+  .motix-location-title {
+    @apply text-2xl sm:text-3xl font-black text-slate-950 tracking-tight;
+  }
+
+  .motix-location-subtitle {
+    @apply text-xs sm:text-sm text-slate-600 mt-2 font-medium leading-relaxed;
+  }
+
+  .motix-location-info-stack {
+    @apply mt-6 space-y-4;
+  }
+
+  .motix-location-info-item {
+    @apply flex items-start gap-3 text-xs sm:text-sm;
+  }
+
+  .motix-location-info-icon {
+    @apply p-2 rounded-xl bg-[#fff3ed] text-[#f4581f] shrink-0 border border-[#fed5c2];
+  }
+
+  .motix-location-info-icon-emerald {
+    @apply p-2 rounded-xl bg-emerald-50 text-emerald-700 shrink-0 border border-emerald-200;
+  }
+
+  .motix-location-info-label {
+    @apply block text-slate-900 font-extrabold;
+  }
+
+  .motix-location-info-body {
+    @apply text-slate-600 block mt-0.5;
+  }
+
+  .motix-location-info-note {
+    @apply text-[11px] font-bold text-[#f4581f];
+  }
+
+  .motix-location-info-subtext {
+    @apply text-[11px] text-slate-500 font-medium;
+  }
+
+  .motix-location-phone-group {
+    @apply flex flex-wrap items-center gap-3 mt-1;
+  }
+
+  .motix-location-phone-item {
+    @apply inline-flex items-center gap-1.5;
+  }
+
+  .motix-location-phone-link {
+    @apply font-black text-emerald-800 hover:text-emerald-950 underline text-sm;
+  }
+
+  .motix-location-reassurance {
+    @apply mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-slate-900 font-bold;
+  }
+
+  .motix-location-quick-card {
+    @apply w-full lg:w-80 bg-[#fff3ed] border-2 border-[#fed5c2] rounded-2xl p-6 flex flex-col justify-between;
+  }
+
+  .motix-location-quick-badge {
+    @apply text-[11px] font-extrabold uppercase tracking-wider text-[#f4581f];
+  }
+
+  .motix-location-quick-title {
+    @apply text-lg font-black text-slate-950 mt-1;
+  }
+
+  .motix-location-quick-desc {
+    @apply text-xs text-slate-600 mt-2 leading-relaxed;
+  }
+
+  .motix-location-quick-actions {
+    @apply mt-6 space-y-2.5;
+  }
+
+  .motix-location-call-btn {
+    @apply w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-extrabold text-xs shadow-md transition-interactive hover:scale-[1.01] active:scale-[0.99];
+  }
+
+  .motix-location-book-btn {
+    @apply w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#f4581f] hover:bg-[#dc450e] active:bg-[#c43c0c] text-white font-extrabold text-xs shadow-md transition-interactive hover:scale-[1.01] active:scale-[0.99];
+  }
+}

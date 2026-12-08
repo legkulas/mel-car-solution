@@ -50,53 +50,53 @@ export default function WhyChooseUs() {
     <section
       id="why-us"
       aria-labelledby="why-choose-us-heading"
-      className="py-14 bg-white border-t border-gray-200"
+      className="motix-why-section"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+      <div className="motix-why-container">
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <span className="text-xs font-extrabold uppercase tracking-widest text-[#f4581f] bg-[#fff3ed] px-3 py-1 rounded-full border border-[#fed5c2]">
+        <div className="motix-why-header">
+          <span className="motix-why-badge">
             Bakit Kami Pinagkakatiwalaan
           </span>
           <h2
             id="why-choose-us-heading"
-            className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-950 tracking-tight mt-3"
+            className="motix-why-title"
           >
             Alagang Maaasahan sa Bawat Byahe
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 mt-2 font-medium">
+          <p className="motix-why-subtitle">
             Apat na haligi ng tapat, mabilis, at de-kalidad na serbisyo para sa iyong pamilya at sasakyan.
           </p>
         </div>
 
         {/* 4 Pillars Grid Inspired by Reference Sheets 3 & 4 */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="motix-why-grid">
           {PILLARS.map((pillar, idx) => (
             <ScrollReveal
               key={idx}
               delayMs={idx * 90}
               animation="fade-up"
-              className="bg-white rounded-2xl border-2 border-slate-200 hover:border-[#f4581f] hover:shadow-lg transition-surface hover:-translate-y-0.5 p-6 flex flex-col justify-between group"
+              className="motix-pillar-card group"
             >
               <div>
-                <div className="w-12 h-12 rounded-xl bg-[#fff3ed] border border-[#fed5c2] flex items-center justify-center mb-4 group-hover:scale-105 transition-interactive">
+                <div className="motix-pillar-icon-box">
                   {pillar.icon}
                 </div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#f4581f] bg-[#fff3ed] px-2 py-0.5 rounded-md inline-block mb-1 border border-[#fed5c2]">
+                <span className="motix-pillar-badge">
                   {pillar.badge}
                 </span>
-                <h3 className="font-extrabold text-slate-900 text-base leading-snug">
+                <h3 className="motix-pillar-title">
                   {pillar.title}
                 </h3>
-                <p className="text-xs text-slate-600 mt-2 leading-relaxed">
+                <p className="motix-pillar-desc">
                   {pillar.description}
                 </p>
               </div>
 
-              <div className="mt-5 pt-3 border-t border-slate-100 space-y-1.5">
+              <div className="motix-pillar-checklist">
                 {pillar.checklist.map((item, i) => (
-                  <div key={i} className="flex items-center gap-1.5 text-[11px] text-slate-700 font-medium">
-                    <Check className="w-3.5 h-3.5 text-[#f4581f] shrink-0" aria-hidden="true" />
+                  <div key={i} className="motix-pillar-check-item">
+                    <Check className="motix-pillar-check-icon" aria-hidden="true" />
                     <span>{item}</span>
                   </div>
                 ))}

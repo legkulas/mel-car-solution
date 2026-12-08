@@ -107,53 +107,53 @@ export default function MotixServicesSection({ onSelectService }: MotixServicesS
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="py-16 sm:py-24 bg-white border-b border-gray-200 scroll-mt-24"
+      className="motix-services-section"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+      <div className="motix-services-container">
         {/* Split Grid Inspired by MOTIX */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <div className="motix-services-grid">
 
           {/* Left Column: Heading & Subtitle (Sticky on Desktop) */}
-          <ScrollReveal animation="slide-left" className="lg:col-span-4 lg:sticky lg:top-28 space-y-4">
+          <ScrollReveal animation="slide-left" className="motix-services-aside">
             <h2
               id="services-heading"
-              className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-950 tracking-tight leading-tight"
+              className="motix-services-heading"
             >
               Our Services
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 font-medium leading-relaxed">
+            <p className="motix-services-desc">
               Our mechanics quickly diagnose and fix engine, brake, and suspension issues using proper tools. Guaranteed 1-car, 1-bay reservation!
             </p>
 
-            <div className="pt-4 space-y-3">
+            <div className="motix-services-aside-actions">
               <a
                 href="#booking-wizard"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#f4581f] hover:bg-[#dc450e] active:bg-[#c43c0c] text-white font-extrabold text-xs sm:text-sm shadow-md shadow-[#f4581f]/20 transition-interactive hover:scale-[1.02] active:scale-[0.98]"
+                className="motix-services-reserve-btn"
               >
                 <Calendar className="w-4 h-4" aria-hidden="true" />
                 <span>Reserve a Service Bay</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
 
-              <div className="text-xs text-slate-500 font-semibold flex flex-wrap items-center gap-2">
-                <div className="inline-flex items-center gap-1.5">
+              <div className="motix-services-contact-row">
+                <div className="motix-services-contact-item">
                   <Phone className="w-3.5 h-3.5 text-[#f4581f] shrink-0" aria-hidden="true" />
                   <span>Tanong bago mag-book?</span>
                 </div>
-                <div className="inline-flex items-center gap-1.5">
+                <div className="motix-services-contact-item">
                   <a
                     href="tel:09063598012"
-                    className="text-[#f4581f] font-bold underline hover:text-[#dc450e] transition-interactive"
+                    className="motix-services-phone-link"
                   >
                     0906-359-8012
                   </a>
                   <CopyPhoneNumberButton phoneNumber="0906-359-8012" variant="badge" />
                 </div>
-                <span className="text-slate-400">/</span>
-                <div className="inline-flex items-center gap-1.5">
+                <span className="text-slate-400 select-none">/</span>
+                <div className="motix-services-contact-item">
                   <a
                     href="tel:09332610344"
-                    className="text-[#f4581f] font-bold underline hover:text-[#dc450e] transition-interactive"
+                    className="motix-services-phone-link"
                   >
                     0933-261-0344
                   </a>
@@ -163,11 +163,11 @@ export default function MotixServicesSection({ onSelectService }: MotixServicesS
             </div>
 
             {/* Complete Services Offered Pill Cloud */}
-            <div className="pt-3 border-t border-gray-100">
-              <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-900 block mb-2">
+            <div className="motix-services-cloud-box">
+              <span className="motix-services-cloud-label">
                 Services Offered / Kumpletong Serbisyo:
               </span>
-              <div className="flex flex-wrap gap-1.5 text-[11px] font-bold text-slate-700">
+              <div className="motix-services-cloud-pills">
                 {[
                   'Engine Overhaul',
                   'Change Oil',
@@ -186,7 +186,7 @@ export default function MotixServicesSection({ onSelectService }: MotixServicesS
                 ].map((svc) => (
                   <span
                     key={svc}
-                    className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-800 border border-slate-200"
+                    className="motix-services-cloud-pill"
                   >
                     ✓ {svc}
                   </span>
@@ -196,54 +196,54 @@ export default function MotixServicesSection({ onSelectService }: MotixServicesS
           </ScrollReveal>
 
           {/* Right Column: Stacked Horizontal Service Cards with Photos */}
-          <div className="lg:col-span-8 divide-y divide-gray-200">
+          <div className="motix-services-cards-list">
             {MOTIX_DISPLAY_SERVICES.map((item, index) => (
               <ScrollReveal
                 key={item.id}
                 delayMs={index * 70}
                 animation="fade-up"
                 as="article"
-                className="py-6 sm:py-8 first:pt-0 last:pb-0 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 group hover:bg-slate-50/70 p-3 sm:p-4 rounded-2xl transition-surface hover:shadow-xs"
+                className="motix-service-card group"
               >
                 {/* Text Content */}
-                <div className="flex-1 space-y-1.5">
-                  <span className="text-xs font-black uppercase tracking-wider text-[#f4581f] block">
+                <div className="motix-service-card-body">
+                  <span className="motix-service-card-category">
                     {item.category}
                   </span>
-                  <h3 className="text-lg sm:text-xl font-black text-slate-950 group-hover:text-[#f4581f] transition-interactive">
+                  <h3 className="motix-service-card-title">
                     {item.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-md">
+                  <p className="motix-service-card-desc">
                     {item.description}
                   </p>
 
-                  <div className="pt-2 flex items-center gap-4">
-                    <span className="text-sm font-black text-slate-900">
+                  <div className="motix-service-card-meta">
+                    <span className="motix-service-card-price">
                       ₱{item.priceInPhp.toLocaleString('en-PH')}
                     </span>
-                    <span className="text-xs text-slate-400">·</span>
-                    <span className="text-xs text-slate-500 font-medium">
+                    <span className="motix-service-card-separator">·</span>
+                    <span className="motix-service-card-duration">
                       ⏱️ {item.durationMins} mins
                     </span>
-                    <span className="text-xs text-slate-400">·</span>
+                    <span className="motix-service-card-separator">·</span>
                     <button
                       type="button"
                       onClick={() => handleServiceClick(item.id)}
-                      className="text-xs font-extrabold text-[#f4581f] hover:text-[#dc450e] underline flex items-center gap-1 cursor-pointer transition-interactive"
+                      className="motix-service-card-book-btn"
                     >
                       <span>Book This Bay</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-interactive" />
+                      <ArrowRight className="motix-service-card-book-icon" />
                     </button>
                   </div>
                 </div>
 
                 {/* Right Image Thumbnail Matching MOTIX */}
-                <div className="relative w-full sm:w-44 h-36 sm:h-28 rounded-xl overflow-hidden shrink-0 border border-gray-200 shadow-2xs group-hover:shadow-md transition-surface">
+                <div className="motix-service-card-thumbnail">
                   <Image
                     src={item.imageUrl}
                     alt={item.title}
                     fill
-                    className="object-cover group-hover:scale-105 transition-surface"
+                    className="motix-service-card-img"
                   />
                 </div>
               </ScrollReveal>
