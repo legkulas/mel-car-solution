@@ -9,86 +9,191 @@
 
 import React from 'react';
 import { AutomotiveService } from '@/types/booking';
-import { Wrench, Disc, Cpu, Gauge, RefreshCw, Droplets, Check } from 'lucide-react';
+import {
+  Wrench,
+  Disc,
+  Cpu,
+  Gauge,
+  RefreshCw,
+  Droplets,
+  Check,
+  Zap,
+  Activity,
+  Paintbrush,
+  Cog,
+  ShieldAlert,
+  Car,
+  Settings,
+} from 'lucide-react';
 
 export const CATALOG_AUTOMOTIVE_SERVICES: AutomotiveService[] = [
   {
-    id: 'service-synthetic-oil-change',
-    name: 'Comprehensive PMS & Full Synthetic Oil Change',
+    id: 'service-engine-overhaul',
+    name: 'Engine Overhaul (Top & General Overhaul)',
     description:
-      'Formulated for severe stop-and-go city idling (EDSA/C5). Includes 4L–5L synthetic motor oil, OEM oil filter, 30-point flood/underchassis safety audit, and essential fluid top-offs.',
-    durationInMinutes: 60,
-    estimatedPriceInPhp: 3200,
-    estimatedPriceInDollars: 58,
+      'Complete teardown, cylinder head gasket, piston ring replacement, valve seating, and precision block rebuild for engines with severe blow-by or oil consumption.',
+    durationInMinutes: 120,
+    estimatedPriceInPhp: 16500,
     isActive: true,
-    categoryTag: 'Stop-and-Go Traffic Essential',
-    idealForContext: 'Daily commuters, Grab/taxi vehicles, city hatchbacks & MPVs',
+    categoryTag: 'Engine Overhaul',
+    idealForContext: 'Excessive white/blue smoke, low compression, oil burning, high mileage',
+    mileageInterval: '100,000+ km or when needed',
+  },
+  {
+    id: 'service-change-oil',
+    name: 'Change Oil & Filter (Regular / Synthetic)',
+    description:
+      'Engine flush, fresh high-grade motor oil, genuine OEM filter replacement, and 30-point fluid & safety audit for extreme city crawling traffic.',
+    durationInMinutes: 45,
+    estimatedPriceInPhp: 2200,
+    isActive: true,
+    categoryTag: 'Change Oil',
+    idealForContext: 'Daily commuters, Grab/taxi vehicles, city hatchbacks, sedans & MPVs',
     mileageInterval: 'Every 5,000–10,000 km',
   },
   {
-    id: 'service-brake-pad-replacement',
-    name: 'Heavy-Traffic Brake Service & Ceramic Pad Replacement',
+    id: 'service-tune-up',
+    name: 'Engine Tune Up & Spark Plugs Service',
     description:
-      'Critical for bumper-to-bumper city traffic and steep highway ramps. Includes rotor thickness measurement, caliper pin lubrication, brake fluid test, and ceramic pad installation.',
-    durationInMinutes: 90,
-    estimatedPriceInPhp: 2850,
-    estimatedPriceInDollars: 52,
-    isActive: true,
-    categoryTag: 'Brakes & Mountain Byahe Ready',
-    idealForContext: 'Squeaking brakes, pedal pulsation, provincial trips to Baguio/Tagaytay',
-    mileageInterval: 'Every 20,000–30,000 km',
-  },
-  {
-    id: 'service-flood-underchassis-check',
-    name: 'Tag-Ulan & Flood Water Underchassis Inspection',
-    description:
-      'Specialized post-flood or rainy season checkup. Full inspection of steering rack boots, suspension bushings, ball joints, wheel bearing seals, and exhaust rust protection.',
+      'Spark plug replacement or cleaning, throttle body servicing, fuel injector cleaner, MAF/MAP sensor cleaning, and electronic idle calibration.',
     durationInMinutes: 60,
-    estimatedPriceInPhp: 1450,
-    estimatedPriceInDollars: 26,
+    estimatedPriceInPhp: 1850,
     isActive: true,
-    categoryTag: 'Monsoon & Flood Defense',
-    idealForContext: 'Vehicles driven through floodwater, pothole-heavy routes, rainy season',
-    mileageInterval: 'Post-flood or twice a year',
+    categoryTag: 'Tune Up',
+    idealForContext: 'Rough idling, hard starting, sluggish throttle response, high fuel consumption',
+    mileageInterval: 'Every 15,000–20,000 km',
   },
   {
-    id: 'service-engine-diagnostics',
-    name: 'Computer Diagnostics & High-Heat Aircon Inspection',
+    id: 'service-heavy-pms',
+    name: 'Heavy PMS (Comprehensive Milestone Service)',
     description:
-      '35°C+ tropical heat diagnostics. OBD-II sensor scanner review, alternator charging test, 12V battery health, cabin AC vent cooling pressure, and radiator fan motor check.',
-    durationInMinutes: 60,
-    estimatedPriceInPhp: 1800,
-    estimatedPriceInDollars: 33,
+      'Major periodic maintenance: complete fluids flush (brake, coolant, gear oil), all filters, belts inspection, spark plugs, and underchassis retorque.',
+    durationInMinutes: 120,
+    estimatedPriceInPhp: 5200,
     isActive: true,
-    categoryTag: 'Iwas-Tirik & Cooling Check',
-    idealForContext: 'Check engine light, weak air conditioning, battery warning lights',
-    mileageInterval: 'When warning lights appear or before summer',
-  },
-  {
-    id: 'service-fluid-flush-exchange',
-    name: 'Radiator Coolant & ATF / CVT Transmission Flush',
-    description:
-      'Prevents engine overheating and transmission slippage in brutal midday traffic jams. Complete pressurized coolant exchange and fresh transmission fluid refresh.',
-    durationInMinutes: 90,
-    estimatedPriceInPhp: 3950,
-    estimatedPriceInDollars: 72,
-    isActive: true,
-    categoryTag: 'Overheating & Gearbox Defense',
-    idealForContext: 'Automatic & CVT transmissions over 40,000 km, crawling traffic',
+    categoryTag: 'Heavy PMS',
+    idealForContext: 'Vehicles reaching 40,000 / 80,000 / 100,000 km or preparing for long trips',
     mileageInterval: 'Every 40,000 km or 2 years',
   },
   {
-    id: 'service-tire-rotation-balance',
-    name: 'Camber Alignment, Wheel Balancing & Tire Rotation',
+    id: 'service-clutch-repair',
+    name: 'Clutch System Repair & Overhaul',
     description:
-      'Corrects steering drift caused by street potholes, concrete ruts, and road work. Electronic wheel balancing, tire rotation, and tire pressure calibration.',
-    durationInMinutes: 45,
-    estimatedPriceInPhp: 1200,
-    estimatedPriceInDollars: 22,
+      'Clutch disc, pressure plate, and release bearing replacement. Flywheel resurfacing, clutch master/secondary slave cylinder overhaul, and hydraulic bleeding.',
+    durationInMinutes: 90,
+    estimatedPriceInPhp: 3800,
     isActive: true,
-    categoryTag: 'Pothole & Rough Road Realignment',
-    idealForContext: 'Steering vibration at 80 km/h on expressways, uneven tire wear',
-    mileageInterval: 'Every 10,000 km',
+    categoryTag: 'Clutch Repair',
+    idealForContext: 'Slipping clutch, hard gear shifting, high pedal biting point, uphill drag',
+    mileageInterval: 'When clutch slips or every 60,000 km',
+  },
+  {
+    id: 'service-brake-repair-rotation',
+    name: 'Brake Repair & Wheel Rotation',
+    description:
+      'Brake pad & shoe replacement, caliper slider pin lubrication, brake fluid bleeding, computerized wheel balancing, and 4-wheel rotation.',
+    durationInMinutes: 60,
+    estimatedPriceInPhp: 2400,
+    isActive: true,
+    categoryTag: 'Brake & Wheel Rotation',
+    idealForContext: 'Squeaking brakes, pedal pulsation, uneven tire wear, expressway vibrations',
+    mileageInterval: 'Every 10,000–15,000 km',
+  },
+  {
+    id: 'service-brake-clearing',
+    name: 'Brake Clearing & Rotor Resurfacing',
+    description:
+      'Precision rotor disc refacing/resurfacing to eliminate brake shudder, squealing noises, uneven rotor grooves, and brake dust clearing.',
+    durationInMinutes: 45,
+    estimatedPriceInPhp: 1450,
+    isActive: true,
+    categoryTag: 'Brake Clearing',
+    idealForContext: 'Steering wheel shake when braking at speed, glazed or grooved rotors',
+    mileageInterval: 'Every 20,000–30,000 km',
+  },
+  {
+    id: 'service-engine-diagnose',
+    name: 'Engine Diagnostics & Troubleshooting',
+    description:
+      'In-depth diagnosis for engine knocking, hesitation, misfires, vacuum leaks, cylinder compression test, and overheating root-cause investigation.',
+    durationInMinutes: 60,
+    estimatedPriceInPhp: 1500,
+    isActive: true,
+    categoryTag: 'Engine Diagnose',
+    idealForContext: 'Check engine light on, abnormal engine noises, sudden loss of power',
+    mileageInterval: 'Upon symptom appearance',
+  },
+  {
+    id: 'service-electrical',
+    name: 'Auto Electrical & Wiring System Repair',
+    description:
+      'Alternator charging diagnostics, starter motor rebuild, phantom parasitic battery drain troubleshooting, headlight/tail light wiring, and fuse relays.',
+    durationInMinutes: 60,
+    estimatedPriceInPhp: 1750,
+    isActive: true,
+    categoryTag: 'Electrical',
+    idealForContext: 'Battery discharge overnight, weak cranking, dim headlights, blown fuses',
+    mileageInterval: 'When electrical issues occur',
+  },
+  {
+    id: 'service-underchassis',
+    name: 'Underchassis Repair & Suspension Overhaul',
+    description:
+      'Replacement of worn ball joints, tie rod ends, rack ends, suspension bushings, stabilizer links, and shock absorbers for high-pothole city roads.',
+    durationInMinutes: 90,
+    estimatedPriceInPhp: 3200,
+    isActive: true,
+    categoryTag: 'Under Chassis',
+    idealForContext: 'Kalampag on humps and potholes, steering play, loose suspension feel',
+    mileageInterval: 'Post-flood or every 30,000 km',
+  },
+  {
+    id: 'service-eps-repair',
+    name: 'EPS (Electronic Power Steering) Repair',
+    description:
+      'EPS motor troubleshooting, torque sensor calibration, steering column noise reduction, EPS warning light troubleshooting, and electric rack repairs.',
+    durationInMinutes: 90,
+    estimatedPriceInPhp: 4200,
+    isActive: true,
+    categoryTag: 'EPS Repair',
+    idealForContext: 'Heavy steering wheel, EPS dashboard light on, clicking steering sound',
+    mileageInterval: 'When steering feels heavy or erratic',
+  },
+  {
+    id: 'service-scan',
+    name: 'OBD-II Computer Scanning & Reset',
+    description:
+      'Digital scanner readout of Check Engine, ABS, SRS airbag, and AT/CVT fault codes, freeze-frame inspection, fault reset, and live sensor graphing.',
+    durationInMinutes: 30,
+    estimatedPriceInPhp: 750,
+    isActive: true,
+    categoryTag: 'Computer Scan',
+    idealForContext: 'Active dashboard warning light, pre-purchase vehicle health check',
+    mileageInterval: 'On-demand or before long road trips',
+  },
+  {
+    id: 'service-ecu-repair',
+    name: 'ECU / ECM Engine Computer Repair',
+    description:
+      'Advanced circuit board diagnostics, burnt driver transistor repair, capacitor refresh, flood water corrosion restoration, and engine computer testing.',
+    durationInMinutes: 120,
+    estimatedPriceInPhp: 6500,
+    isActive: true,
+    categoryTag: 'ECU Repair',
+    idealForContext: 'No spark, no injector pulse, communication error with scanner, water-damaged ECU',
+    mileageInterval: 'When ECU faults are diagnosed',
+  },
+  {
+    id: 'service-painting-body',
+    name: 'Painting & Collision Body Repair',
+    description:
+      'Dent pulling (PDR & panel beating), scratch & collision repair, anti-rust primer coat, polyurethane oven-baked automotive painting, and mirror buffing.',
+    durationInMinutes: 120,
+    estimatedPriceInPhp: 3500,
+    isActive: true,
+    categoryTag: 'Paint & Body Repair',
+    idealForContext: 'Scratches, bumper dents, paint oxidation, collision damage, panel repainting',
+    mileageInterval: 'As needed per body panel',
   },
 ];
 
@@ -104,16 +209,34 @@ export default function ServiceSelector({
   function renderServiceCategoryIcon(serviceIdentifier: string) {
     const iconBaseClasses = 'w-5 h-5 shrink-0';
     switch (serviceIdentifier) {
-      case 'service-brake-pad-replacement':
-        return <Disc className={`${iconBaseClasses} text-amber-600`} aria-hidden="true" />;
-      case 'service-flood-underchassis-check':
-        return <Droplets className={`${iconBaseClasses} text-sky-600`} aria-hidden="true" />;
-      case 'service-engine-diagnostics':
-        return <Cpu className={`${iconBaseClasses} text-indigo-600`} aria-hidden="true" />;
-      case 'service-tire-rotation-balance':
-        return <Gauge className={`${iconBaseClasses} text-emerald-600`} aria-hidden="true" />;
-      case 'service-fluid-flush-exchange':
-        return <RefreshCw className={`${iconBaseClasses} text-teal-600`} aria-hidden="true" />;
+      case 'service-engine-overhaul':
+        return <Settings className={`${iconBaseClasses} text-[#f4581f]`} aria-hidden="true" />;
+      case 'service-change-oil':
+        return <Droplets className={`${iconBaseClasses} text-amber-600`} aria-hidden="true" />;
+      case 'service-tune-up':
+        return <Activity className={`${iconBaseClasses} text-sky-600`} aria-hidden="true" />;
+      case 'service-heavy-pms':
+        return <ShieldAlert className={`${iconBaseClasses} text-emerald-600`} aria-hidden="true" />;
+      case 'service-clutch-repair':
+        return <Cog className={`${iconBaseClasses} text-slate-700`} aria-hidden="true" />;
+      case 'service-brake-repair-rotation':
+        return <Disc className={`${iconBaseClasses} text-red-600`} aria-hidden="true" />;
+      case 'service-brake-clearing':
+        return <RefreshCw className={`${iconBaseClasses} text-orange-600`} aria-hidden="true" />;
+      case 'service-engine-diagnose':
+        return <Activity className={`${iconBaseClasses} text-indigo-600`} aria-hidden="true" />;
+      case 'service-electrical':
+        return <Zap className={`${iconBaseClasses} text-amber-500`} aria-hidden="true" />;
+      case 'service-underchassis':
+        return <Car className={`${iconBaseClasses} text-teal-600`} aria-hidden="true" />;
+      case 'service-eps-repair':
+        return <Gauge className={`${iconBaseClasses} text-violet-600`} aria-hidden="true" />;
+      case 'service-scan':
+        return <Cpu className={`${iconBaseClasses} text-blue-600`} aria-hidden="true" />;
+      case 'service-ecu-repair':
+        return <Cpu className={`${iconBaseClasses} text-purple-600`} aria-hidden="true" />;
+      case 'service-painting-body':
+        return <Paintbrush className={`${iconBaseClasses} text-pink-600`} aria-hidden="true" />;
       default:
         return <Wrench className={`${iconBaseClasses} text-[#f4581f]`} aria-hidden="true" />;
     }

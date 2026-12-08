@@ -68,17 +68,17 @@ export default function WorkshopLocationSection() {
                     <strong className="block text-slate-900 font-extrabold">Hotline & Customer Support</strong>
                     <div className="flex items-center gap-3 mt-1">
                       <a
-                        href="tel:09178882277"
+                        href="tel:09063598012"
                         className="font-black text-emerald-800 hover:text-emerald-950 underline text-sm"
                       >
-                        0917 888 2277
+                        0906 359 8012
                       </a>
                       <span className="text-slate-400">·</span>
                       <a
-                        href="tel:09205553311"
+                        href="tel:09332610344"
                         className="font-black text-emerald-800 hover:text-emerald-950 underline text-sm"
                       >
-                        0920 555 3311
+                        0933 261 0344
                       </a>
                     </div>
                   </div>
@@ -109,7 +109,7 @@ export default function WorkshopLocationSection() {
 
             <div className="mt-6 space-y-2.5">
               <a
-                href="tel:09178882277"
+                href="tel:09063598012"
                 className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-extrabold text-xs shadow-md transition-interactive hover:scale-[1.01] active:scale-[0.99]"
               >
                 <Phone className="w-4 h-4" aria-hidden="true" />

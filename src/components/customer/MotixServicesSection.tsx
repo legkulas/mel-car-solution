@@ -22,48 +22,70 @@ interface ServiceDisplayItem {
 
 const MOTIX_DISPLAY_SERVICES: ServiceDisplayItem[] = [
   {
-    id: 'service-engine-diagnostics',
-    category: 'Car • SUV • Engine',
-    title: 'Engine Diagnostics & Computer OBD-II Scan',
+    id: 'service-engine-overhaul',
+    category: 'Major Engine • Overhaul',
+    title: 'Engine Overhaul & General Rebuild',
     description:
-      'We inspect the engine for power loss causes, check-engine lights, and sensor faults. Proper OBD-II diagnosis prevents expensive roadside breakdowns.',
-    priceInPhp: 1800,
-    durationMins: 60,
+      'Complete teardown, cylinder head gasket, piston ring replacement, valve seating, and precision block rebuild for engines with severe oil burning or power loss.',
+    priceInPhp: 16500,
+    durationMins: 120,
     imageUrl:
       'https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&w=600&q=80',
   },
   {
-    id: 'service-brake-pad-replacement',
-    category: 'Car • Brakes • Safety',
-    title: 'Heavy-Traffic Brake Repair & Ceramic Pads',
-    description:
-      'If brakes feel weak, noisy, or vibrating in stop-and-go traffic, we inspect rotors, lubricate slider pins, and replace pads to restore full stopping power.',
-    priceInPhp: 2850,
-    durationMins: 90,
-    imageUrl:
-      'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=600&q=80',
-  },
-  {
-    id: 'service-synthetic-oil-change',
+    id: 'service-change-oil',
     category: 'Maintenance • Oil & Filter',
-    title: 'Comprehensive PMS & Synthetic Oil Change',
+    title: 'Change Oil & 30-Point Safety PMS',
     description:
-      'Engineered for extreme city idling (EDSA/C5). Includes 4L–5L synthetic motor oil, OEM oil filter, 30-point safety audit, and essential fluid top-offs.',
-    priceInPhp: 3200,
-    durationMins: 60,
+      'Engine flush, fresh high-grade synthetic/regular motor oil, genuine OEM filter replacement, fluid top-offs, and 30-point safety audit.',
+    priceInPhp: 2200,
+    durationMins: 45,
     imageUrl:
       'https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=600&q=80',
   },
   {
-    id: 'service-flood-underchassis-check',
-    category: 'Tag-Ulan • Flood Defense',
-    title: 'Tag-Ulan & Flood Water Underchassis Inspection',
+    id: 'service-brake-repair-rotation',
+    category: 'Brakes • Tires • Safety',
+    title: 'Brake Repair & Wheel Rotation',
     description:
-      'Post-flood checkup. Full inspection of steering rack boots, suspension bushings, ball joints, wheel bearing seals, and underbody anti-rust protection.',
-    priceInPhp: 1450,
+      'Pad & shoe replacement, caliper lubrication, fluid bleeding, computerized wheel balancing, and 4-wheel rotation for safe stopping power.',
+    priceInPhp: 2400,
     durationMins: 60,
     imageUrl:
+      'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=600&q=80',
+  },
+  {
+    id: 'service-underchassis',
+    category: 'Suspension • Steering',
+    title: 'Underchassis Repair & Kalampag Elimination',
+    description:
+      'Replacement of tie rod ends, ball joints, rack ends, suspension bushings, stabilizer links, and shock absorbers for high-pothole city roads.',
+    priceInPhp: 3200,
+    durationMins: 90,
+    imageUrl:
       'https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?auto=format&fit=crop&w=600&q=80',
+  },
+  {
+    id: 'service-scan',
+    category: 'Diagnostics • OBD-II Scan',
+    title: 'OBD-II Computer Scan & Sensor Diagnostics',
+    description:
+      'Digital scanner readout of Check Engine, ABS, SRS airbag, and AT/CVT fault codes, freeze-frame inspection, and fault code resetting.',
+    priceInPhp: 750,
+    durationMins: 30,
+    imageUrl:
+      'https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=600&q=80',
+  },
+  {
+    id: 'service-painting-body',
+    category: 'Body Work • Paint & Collision',
+    title: 'Painting & Collision Body Repair',
+    description:
+      'Dent pulling (PDR & panel beating), scratch & collision repair, anti-rust primer coat, polyurethane oven-baked automotive painting, and mirror buffing.',
+    priceInPhp: 3500,
+    durationMins: 120,
+    imageUrl:
+      'https://images.unsplash.com/photo-1625047509168-a7026f36de04?auto=format&fit=crop&w=600&q=80',
   },
 ];
 
@@ -111,10 +133,49 @@ export default function MotixServicesSection({ onSelectService }: MotixServicesS
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
 
-              <p className="text-xs text-slate-500 font-semibold flex items-center gap-1.5">
-                <Phone className="w-3.5 h-3.5 text-[#f4581f] inline" aria-hidden="true" />
-                <span>Questions? Call 0917-888-2277</span>
+              <p className="text-xs text-slate-500 font-semibold flex flex-wrap items-center gap-1.5">
+                <Phone className="w-3.5 h-3.5 text-[#f4581f] inline shrink-0" aria-hidden="true" />
+                <span>Tanong bago mag-book?</span>
+                <a href="tel:09063598012" className="text-[#f4581f] font-bold underline hover:text-[#dc450e] transition-interactive">
+                  0906-359-8012
+                </a>
+                <span className="text-slate-400">/</span>
+                <a href="tel:09332610344" className="text-[#f4581f] font-bold underline hover:text-[#dc450e] transition-interactive">
+                  0933-261-0344
+                </a>
               </p>
+            </div>
+
+            {/* Complete Services Offered Pill Cloud */}
+            <div className="pt-3 border-t border-gray-100">
+              <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-900 block mb-2">
+                Services Offered / Kumpletong Serbisyo:
+              </span>
+              <div className="flex flex-wrap gap-1.5 text-[11px] font-bold text-slate-700">
+                {[
+                  'Engine Overhaul',
+                  'Change Oil',
+                  'Tune Up',
+                  'Heavy PMS',
+                  'Clutch Repair',
+                  'Brake Repair & Wheel Rotation',
+                  'Brake Clearing',
+                  'Engine Diagnose',
+                  'Electrical',
+                  'Under Chassis',
+                  'EPS Repair',
+                  'Scan',
+                  'ECU Repair',
+                  'Painting & Body Repair',
+                ].map((svc) => (
+                  <span
+                    key={svc}
+                    className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-800 border border-slate-200"
+                  >
+                    ✓ {svc}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
 

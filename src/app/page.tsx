@@ -118,13 +118,16 @@ export default function Home() {
               <h3 className="font-extrabold text-white text-xs uppercase tracking-wider mb-3">
                 Mga Serbisyo
               </h3>
-              <ul className="space-y-2 text-slate-400 text-xs">
-                <li><a href="#services" className="hover:text-[#f4581f] transition-interactive">Computer OBD-II Diagnostics</a></li>
-                <li><a href="#services" className="hover:text-[#f4581f] transition-interactive">Heavy-Traffic Brake Service</a></li>
-                <li><a href="#services" className="hover:text-[#f4581f] transition-interactive">Comprehensive PMS & Oil Change</a></li>
-                <li><a href="#services" className="hover:text-[#f4581f] transition-interactive">Tag-Ulan & Flood Check</a></li>
-                <li><a href="#services" className="hover:text-[#f4581f] transition-interactive">Radiator & Coolant Flush</a></li>
-                <li><a href="#services" className="hover:text-[#f4581f] transition-interactive">Camber & Alignment Tuning</a></li>
+              <ul className="space-y-1.5 text-slate-400 text-xs">
+                <li><a href="#services" className="hover:text-[#f4581f] transition-interactive">Engine Overhaul & Tune Up</a></li>
+                <li><a href="#services" className="hover:text-[#f4581f] transition-interactive">Change Oil & Heavy PMS</a></li>
+                <li><a href="#services" className="hover:text-[#f4581f] transition-interactive">Brake Repair & Wheel Rotation</a></li>
+                <li><a href="#services" className="hover:text-[#f4581f] transition-interactive">Brake Clearing & Resurfacing</a></li>
+                <li><a href="#services" className="hover:text-[#f4581f] transition-interactive">Clutch Repair & Overhaul</a></li>
+                <li><a href="#services" className="hover:text-[#f4581f] transition-interactive">Underchassis & EPS Repair</a></li>
+                <li><a href="#services" className="hover:text-[#f4581f] transition-interactive">OBD-II Scan & ECU Repair</a></li>
+                <li><a href="#services" className="hover:text-[#f4581f] transition-interactive">Auto Electrical & Wiring</a></li>
+                <li><a href="#services" className="hover:text-[#f4581f] transition-interactive">Painting & Body Repair</a></li>
               </ul>
             </div>
 
@@ -152,10 +155,16 @@ export default function Home() {
                 Makipag-ugnayan
               </h3>
               <div className="space-y-2 text-slate-400 text-xs">
-                <p className="flex items-center gap-1.5">
-                  <Phone className="w-3.5 h-3.5 text-[#f4581f]" aria-hidden="true" />
-                  <a href="tel:09178882277" className="hover:text-white font-bold text-slate-300">0917 888 2277</a>
-                </p>
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <Phone className="w-3.5 h-3.5 text-[#f4581f] shrink-0" aria-hidden="true" />
+                  <a href="tel:09063598012" className="hover:text-white font-bold text-slate-300 transition-interactive">
+                    0906 359 8012
+                  </a>
+                  <span className="text-slate-600">/</span>
+                  <a href="tel:09332610344" className="hover:text-white font-bold text-slate-300 transition-interactive">
+                    0933 261 0344
+                  </a>
+                </div>
                 <p className="flex items-center gap-1.5">
                   <Clock className="w-3.5 h-3.5 text-[#f4581f]" aria-hidden="true" />
                   <span>Lunes–Sabado: 8:00 AM – 5:00 PM</span>

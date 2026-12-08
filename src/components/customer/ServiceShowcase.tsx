@@ -17,7 +17,7 @@ interface ServiceShowcaseProps {
   onSelectService?: (service: AutomotiveService) => void;
 }
 
-type CategoryFilter = 'all' | 'pms' | 'brakes' | 'cooling' | 'underchassis';
+type CategoryFilter = 'all' | 'engine' | 'maintenance' | 'brakes' | 'chassis' | 'electronics' | 'body';
 
 interface FilterTab {
   id: CategoryFilter;
@@ -25,11 +25,13 @@ interface FilterTab {
 }
 
 const FILTER_TABS: FilterTab[] = [
-  { id: 'all', label: 'Lahat ng Serbisyo' },
-  { id: 'pms', label: 'PMS & Change Oil' },
-  { id: 'brakes', label: 'Brakes & Alignment' },
-  { id: 'cooling', label: 'Aircon & Overheating' },
-  { id: 'underchassis', label: 'Tag-Ulan & Underchassis' },
+  { id: 'all', label: 'Lahat ng Serbisyo (14)' },
+  { id: 'engine', label: 'Engine & Overhaul' },
+  { id: 'maintenance', label: 'Change Oil & Heavy PMS' },
+  { id: 'brakes', label: 'Brake Repair & Clearing' },
+  { id: 'chassis', label: 'Underchassis & EPS' },
+  { id: 'electronics', label: 'Scan, ECU & Electrical' },
+  { id: 'body', label: 'Painting & Body Repair' },
 ];
 
 export default function ServiceShowcase({ onSelectService }: ServiceShowcaseProps) {
@@ -37,10 +39,12 @@ export default function ServiceShowcase({ onSelectService }: ServiceShowcaseProp
 
   const filteredServices = CATALOG_AUTOMOTIVE_SERVICES.filter((svc) => {
     if (activeTab === 'all') return true;
-    if (activeTab === 'pms') return svc.id.includes('oil');
-    if (activeTab === 'brakes') return svc.id.includes('brake') || svc.id.includes('tire');
-    if (activeTab === 'cooling') return svc.id.includes('engine') || svc.id.includes('fluid');
-    if (activeTab === 'underchassis') return svc.id.includes('flood') || svc.id.includes('tire');
+    if (activeTab === 'engine') return svc.id.includes('engine') || svc.id.includes('tune');
+    if (activeTab === 'maintenance') return svc.id.includes('oil') || svc.id.includes('pms') || svc.id.includes('clutch');
+    if (activeTab === 'brakes') return svc.id.includes('brake');
+    if (activeTab === 'chassis') return svc.id.includes('underchassis') || svc.id.includes('eps');
+    if (activeTab === 'electronics') return svc.id.includes('scan') || svc.id.includes('ecu') || svc.id.includes('electrical');
+    if (activeTab === 'body') return svc.id.includes('painting');
     return true;
   });
 

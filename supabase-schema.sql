@@ -19,12 +19,20 @@ CREATE TABLE IF NOT EXISTS services (
 
 -- Seed Initial Services with Philippine Peso (₱) pricing & local road context
 INSERT INTO services (name, description, duration_minutes, price_estimate) VALUES
-('Comprehensive PMS & Full Synthetic Oil Change', 'Formulated for severe stop-and-go city idling (EDSA/C5). Includes 4L–5L synthetic motor oil, OEM filter, 30-point flood/underchassis safety audit, and essential fluid top-offs.', 60, 3200.00),
-('Heavy-Traffic Brake Service & Ceramic Pad Replacement', 'Critical for bumper-to-bumper city traffic and steep highway ramps. Rotor wear measurement, caliper pin lubrication, brake fluid test, and ceramic pad installation.', 90, 2850.00),
-('Tag-Ulan & Flood Water Underchassis Inspection', 'Specialized post-flood or rainy season checkup. Full inspection of steering rack boots, suspension bushings, ball joints, wheel bearing seals, and exhaust rust protection.', 60, 1450.00),
-('Computer Diagnostics & High-Heat Aircon Inspection', '35°C+ tropical heat diagnostics. OBD-II sensor scanner review, alternator charging test, 12V battery health, cabin AC vent cooling pressure, and radiator fan motor check.', 60, 1800.00),
-('Radiator Coolant & ATF / CVT Transmission Flush', 'Prevents engine overheating and transmission slippage in brutal midday traffic jams. Pressurized coolant exchange and transmission fluid refresh.', 90, 3950.00),
-('Camber Alignment, Wheel Balancing & Tire Rotation', 'Corrects steering drift caused by street potholes, concrete ruts, and road work. Electronic wheel balancing, tire rotation, and tire pressure calibration.', 45, 1200.00)
+('Engine Overhaul (Top & General Overhaul)', 'Complete teardown, cylinder head gasket, piston ring replacement, valve seating, and precision block rebuild for engines with severe blow-by or oil consumption.', 120, 16500.00),
+('Change Oil & Filter (Regular / Synthetic)', 'Engine flush, fresh high-grade motor oil, genuine OEM filter replacement, and 30-point fluid & safety audit for extreme city crawling traffic.', 45, 2200.00),
+('Engine Tune Up & Spark Plugs Service', 'Spark plug replacement or cleaning, throttle body servicing, fuel injector cleaner, MAF/MAP sensor cleaning, and electronic idle calibration.', 60, 1850.00),
+('Heavy PMS (Comprehensive Milestone Service)', 'Major periodic maintenance: complete fluids flush (brake, coolant, gear oil), all filters, belts inspection, spark plugs, and underchassis retorque.', 120, 5200.00),
+('Clutch System Repair & Overhaul', 'Clutch disc, pressure plate, and release bearing replacement. Flywheel resurfacing, clutch master/secondary slave cylinder overhaul, and hydraulic bleeding.', 90, 3800.00),
+('Brake Repair & Wheel Rotation', 'Brake pad & shoe replacement, caliper slider pin lubrication, brake fluid bleeding, computerized wheel balancing, and 4-wheel rotation.', 60, 2400.00),
+('Brake Clearing & Rotor Resurfacing', 'Precision rotor disc refacing/resurfacing to eliminate brake shudder, squealing noises, uneven rotor grooves, and brake dust clearing.', 45, 1450.00),
+('Engine Diagnostics & Troubleshooting', 'In-depth diagnosis for engine knocking, hesitation, misfires, vacuum leaks, cylinder compression test, and overheating root-cause investigation.', 60, 1500.00),
+('Auto Electrical & Wiring System Repair', 'Alternator charging diagnostics, starter motor rebuild, phantom parasitic battery drain troubleshooting, headlight/tail light wiring, and fuse relays.', 60, 1750.00),
+('Underchassis Repair & Suspension Overhaul', 'Replacement of worn ball joints, tie rod ends, rack ends, suspension bushings, stabilizer links, and shock absorbers for high-pothole city roads.', 90, 3200.00),
+('EPS (Electronic Power Steering) Repair', 'EPS motor troubleshooting, torque sensor calibration, steering column noise reduction, EPS warning light troubleshooting, and electric rack repairs.', 90, 4200.00),
+('OBD-II Computer Scanning & Reset', 'Digital scanner readout of Check Engine, ABS, SRS airbag, and AT/CVT fault codes, freeze-frame inspection, fault reset, and live sensor graphing.', 30, 750.00),
+('ECU / ECM Engine Computer Repair', 'Advanced circuit board diagnostics, burnt driver transistor repair, capacitor refresh, flood water corrosion restoration, and engine computer testing.', 120, 6500.00),
+('Painting & Collision Body Repair', 'Dent pulling (PDR & panel beating), scratch & collision repair, anti-rust primer coat, polyurethane oven-baked automotive painting, and mirror buffing.', 120, 3500.00)
 ON CONFLICT DO NOTHING;
 
 -- 2. Customers Table

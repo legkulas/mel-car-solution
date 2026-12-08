@@ -1,7 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Phone, LayoutDashboard } from 'lucide-react';
+import { Phone, LayoutDashboard } from 'lucide-react';
 
 export default function MotixHeader() {
   return (
@@ -64,15 +64,23 @@ export default function MotixHeader() {
             <span>Mechanic Login</span>
           </Link>
 
-          <a
-            href="tel:09178882277"
-            className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-lg bg-[#f4581f] hover:bg-[#dc450e] active:bg-[#c43c0c] text-white font-extrabold text-xs sm:text-sm shadow-md shadow-[#f4581f]/25 transition-interactive hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
-            aria-label="Call Mel Gives Car Solution at 0917-888-2277"
-          >
-            <Phone className="w-4 h-4 hidden xs:inline" aria-hidden="true" />
-            <span>Call Us: 0917-888-2277</span>
-            <ArrowRight className="w-4 h-4 ml-0.5" aria-hidden="true" />
-          </a>
+          <div className="flex items-center gap-2">
+            <a
+              href="tel:09063598012"
+              className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-lg bg-[#f4581f] hover:bg-[#dc450e] active:bg-[#c43c0c] text-white font-extrabold text-xs sm:text-sm shadow-md shadow-[#f4581f]/25 transition-interactive hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+              aria-label="Call Mel Gives Car Solution at 0906-359-8012"
+            >
+              <Phone className="w-3.5 h-3.5 hidden xs:inline" aria-hidden="true" />
+              <span>0906-359-8012</span>
+            </a>
+            <a
+              href="tel:09332610344"
+              className="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 sm:py-2.5 rounded-lg border-2 border-[#f4581f] text-[#f4581f] hover:bg-[#fff3ed] font-extrabold text-xs sm:text-sm transition-interactive hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+              aria-label="Call Mel Gives Car Solution at 0933-261-0344"
+            >
+              <span>0933-261-0344</span>
+            </a>
+          </div>
         </div>
       </div>
     </header>
