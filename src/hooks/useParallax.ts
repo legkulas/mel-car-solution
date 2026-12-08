@@ -25,9 +25,18 @@ interface UseParallaxOptions {
   direction?: 'up' | 'down';
 
   /**
-   * Manual disable switch.
+   * Explicitly disable the parallax effect.
+   * Default: false
    */
   disabled?: boolean;
+
+  /**
+   * Whether translation is calculated relative to the viewport center.
+   * - `false`: Uses window.scrollY from the top of the page (ideal for top Hero sections).
+   * - `true`: Uses the element's current position relative to the middle of the viewport (ideal for mid-page cards & sections).
+   * Default: false
+   */
+  relativeToViewport?: boolean;
 }
 
 /**
@@ -43,6 +52,7 @@ export function useParallax<T extends HTMLElement = HTMLDivElement>(
     maxOffset = 120,
     direction = 'down',
     disabled = false,
+    relativeToViewport = false,
   } = options;
 
   const elementRef = useRef<T>(null);
@@ -87,10 +97,18 @@ export function useParallax<T extends HTMLElement = HTMLDivElement>(
 
         // Only compute when element is visible or about to enter viewport
         if (rect.bottom >= -100 && rect.top <= viewportHeight + 100) {
-          // Distance from top of viewport to element top
-          const scrollDistance = window.scrollY;
           const directionMultiplier = direction === 'down' ? 1 : -1;
-          const rawOffset = scrollDistance * speed * directionMultiplier;
+          let rawOffset: number;
+
+          if (relativeToViewport) {
+            const elementCenterY = rect.top + rect.height / 2;
+            const viewportCenterY = viewportHeight / 2;
+            const distanceFromCenter = elementCenterY - viewportCenterY;
+            rawOffset = -distanceFromCenter * speed * directionMultiplier;
+          } else {
+            const scrollDistance = window.scrollY;
+            rawOffset = scrollDistance * speed * directionMultiplier;
+          }
 
           // Restrain within boundaries
           const clampedOffset = Math.max(-maxOffset, Math.min(maxOffset, rawOffset));
@@ -131,7 +149,7 @@ export function useParallax<T extends HTMLElement = HTMLDivElement>(
         targetElement.style.willChange = '';
       }
     };
-  }, [speed, maxOffset, direction, disabled]);
+  }, [speed, maxOffset, direction, disabled, relativeToViewport]);
 
   return elementRef;
 }

@@ -1,5 +1,6 @@
 import React from 'react';
 import { MapPin, Clock, Phone, Navigation, ShieldCheck } from 'lucide-react';
+import CopyPhoneNumberButton from './CopyPhoneNumberButton';
 
 export default function WorkshopLocationSection() {
   return (
@@ -66,20 +67,26 @@ export default function WorkshopLocationSection() {
                   </div>
                   <div>
                     <strong className="block text-slate-900 font-extrabold">Hotline & Customer Support</strong>
-                    <div className="flex items-center gap-3 mt-1">
-                      <a
-                        href="tel:09063598012"
-                        className="font-black text-emerald-800 hover:text-emerald-950 underline text-sm"
-                      >
-                        0906 359 8012
-                      </a>
+                    <div className="flex flex-wrap items-center gap-3 mt-1">
+                      <div className="inline-flex items-center gap-1.5">
+                        <a
+                          href="tel:09063598012"
+                          className="font-black text-emerald-800 hover:text-emerald-950 underline text-sm"
+                        >
+                          0906 359 8012
+                        </a>
+                        <CopyPhoneNumberButton phoneNumber="0906-359-8012" variant="badge" />
+                      </div>
                       <span className="text-slate-400">·</span>
-                      <a
-                        href="tel:09332610344"
-                        className="font-black text-emerald-800 hover:text-emerald-950 underline text-sm"
-                      >
-                        0933 261 0344
-                      </a>
+                      <div className="inline-flex items-center gap-1.5">
+                        <a
+                          href="tel:09332610344"
+                          className="font-black text-emerald-800 hover:text-emerald-950 underline text-sm"
+                        >
+                          0933 261 0344
+                        </a>
+                        <CopyPhoneNumberButton phoneNumber="0933-261-0344" variant="badge" />
+                      </div>
                     </div>
                   </div>
                 </div>

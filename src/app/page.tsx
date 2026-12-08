@@ -14,6 +14,9 @@ import WhyChooseUs from '@/components/customer/WhyChooseUs';
 import TestimonialsSection from '@/components/customer/TestimonialsSection';
 import FaqSection from '@/components/customer/FaqSection';
 import WorkshopLocationSection from '@/components/customer/WorkshopLocationSection';
+import ScrollReveal from '@/components/customer/ScrollReveal';
+import ScrollToTopButton from '@/components/customer/ScrollToTopButton';
+import CopyPhoneNumberButton from '@/components/customer/CopyPhoneNumberButton';
 import { AutomotiveService } from '@/types/booking';
 import { Phone, Clock, MapPin } from 'lucide-react';
 
@@ -38,50 +41,66 @@ export default function Home() {
         <MotixHero />
 
         {/* 4. Social Proof & Customer Satisfaction Banner (MOTIX 2-Column Sub-Hero) */}
-        <MotixCustomerProof />
+        <ScrollReveal>
+          <MotixCustomerProof />
+        </ScrollReveal>
 
         {/* 5. Supported Vehicle Brands Ticker (Toyota, Mitsubishi, Honda, Nissan, Isuzu, Hyundai, Suzuki, Ford) */}
-        <BrandTicker />
+        <ScrollReveal delayMs={100}>
+          <BrandTicker />
+        </ScrollReveal>
 
         {/* 6. "Our Services" Split 2-Column Section with Horizontal Cards & Photos (MOTIX Services Layout) */}
-        <MotixServicesSection onSelectService={handleSelectServiceFromShowcase} />
+        <ScrollReveal>
+          <MotixServicesSection onSelectService={handleSelectServiceFromShowcase} />
+        </ScrollReveal>
 
         {/* 7. Interactive 1-Car, 1-Bay Reservation Flow */}
-        <section
-          id="booking-wizard"
-          aria-label="Appointment reservation tool"
-          className="max-w-5xl mx-auto px-4 sm:px-6 w-full py-12 scroll-mt-24"
-        >
-          <div className="text-center max-w-xl mx-auto mb-6">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#f4581f] bg-[#fff3ed] px-3 py-1 rounded-full border border-[#fed5c2]">
-              Guaranteed 1-Car, 1-Bay Reservation
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-black text-slate-950 mt-2">
-              Pumili ng Araw at Oras ng Pagbisita
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 mt-1 font-medium">
-              Real-time slot lockout · Walang singitan, walang mahabang pila sa talyer
-            </p>
-          </div>
+        <ScrollReveal>
+          <section
+            id="booking-wizard"
+            aria-label="Appointment reservation tool"
+            className="max-w-5xl mx-auto px-4 sm:px-6 w-full py-12 scroll-mt-24"
+          >
+            <div className="text-center max-w-xl mx-auto mb-6">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#f4581f] bg-[#fff3ed] px-3 py-1 rounded-full border border-[#fed5c2]">
+                Guaranteed 1-Car, 1-Bay Reservation
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-black text-slate-950 mt-2">
+                Pumili ng Araw at Oras ng Pagbisita
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 mt-1 font-medium">
+                Real-time slot lockout · Walang singitan, walang mahabang pila sa talyer
+              </p>
+            </div>
 
-          <BookingWizard initialServiceId={selectedServiceId} />
-        </section>
+            <BookingWizard initialServiceId={selectedServiceId} />
+          </section>
+        </ScrollReveal>
 
         {/* 8. 4 Core Pillars: Why Choose Us */}
-        <section id="about" className="scroll-mt-24">
-          <WhyChooseUs />
-        </section>
+        <ScrollReveal>
+          <section id="about" className="scroll-mt-24">
+            <WhyChooseUs />
+          </section>
+        </ScrollReveal>
 
         {/* 9. Verified Customer Testimonials with Philippine Vehicles */}
-        <TestimonialsSection />
+        <ScrollReveal>
+          <TestimonialsSection />
+        </ScrollReveal>
 
         {/* 10. Frequently Asked Questions (FAQ Accordion) */}
-        <FaqSection />
+        <ScrollReveal>
+          <FaqSection />
+        </ScrollReveal>
 
         {/* 11. Workshop Location, Operating Hours & Directions */}
-        <section id="contact" className="scroll-mt-24">
-          <WorkshopLocationSection />
-        </section>
+        <ScrollReveal>
+          <section id="contact" className="scroll-mt-24">
+            <WorkshopLocationSection />
+          </section>
+        </ScrollReveal>
       </main>
 
       {/* 12. Footer Landmark */}
@@ -155,15 +174,31 @@ export default function Home() {
                 Makipag-ugnayan
               </h3>
               <div className="space-y-2 text-slate-400 text-xs">
-                <div className="flex items-center gap-1.5 flex-wrap">
+                <div className="flex items-center gap-2 flex-wrap">
                   <Phone className="w-3.5 h-3.5 text-[#f4581f] shrink-0" aria-hidden="true" />
-                  <a href="tel:09063598012" className="hover:text-white font-bold text-slate-300 transition-interactive">
-                    0906 359 8012
-                  </a>
+                  <div className="inline-flex items-center gap-1">
+                    <a href="tel:09063598012" className="hover:text-white font-bold text-slate-300 transition-interactive">
+                      0906 359 8012
+                    </a>
+                    <CopyPhoneNumberButton
+                      phoneNumber="0906-359-8012"
+                      variant="ghost"
+                      size="xs"
+                      accessibleLabel="Copy 0906-359-8012 footer contact"
+                    />
+                  </div>
                   <span className="text-slate-600">/</span>
-                  <a href="tel:09332610344" className="hover:text-white font-bold text-slate-300 transition-interactive">
-                    0933 261 0344
-                  </a>
+                  <div className="inline-flex items-center gap-1">
+                    <a href="tel:09332610344" className="hover:text-white font-bold text-slate-300 transition-interactive">
+                      0933 261 0344
+                    </a>
+                    <CopyPhoneNumberButton
+                      phoneNumber="0933-261-0344"
+                      variant="ghost"
+                      size="xs"
+                      accessibleLabel="Copy 0933-261-0344 footer contact"
+                    />
+                  </div>
                 </div>
                 <p className="flex items-center gap-1.5">
                   <Clock className="w-3.5 h-3.5 text-[#f4581f]" aria-hidden="true" />
@@ -197,6 +232,9 @@ export default function Home() {
           </div>
         </div>
       </footer>
+
+      {/* 13. Floating Scroll-to-Top Button */}
+      <ScrollToTopButton />
     </div>
   );
 }

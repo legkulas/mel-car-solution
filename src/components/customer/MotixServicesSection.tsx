@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { AutomotiveService } from '@/types/booking';
 import { CATALOG_AUTOMOTIVE_SERVICES } from './ServiceSelector';
 import { ArrowRight, Phone, Calendar } from 'lucide-react';
+import CopyPhoneNumberButton from './CopyPhoneNumberButton';
 
 interface MotixServicesSectionProps {
   onSelectService?: (service: AutomotiveService) => void;
@@ -133,17 +134,31 @@ export default function MotixServicesSection({ onSelectService }: MotixServicesS
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
 
-              <p className="text-xs text-slate-500 font-semibold flex flex-wrap items-center gap-1.5">
-                <Phone className="w-3.5 h-3.5 text-[#f4581f] inline shrink-0" aria-hidden="true" />
-                <span>Tanong bago mag-book?</span>
-                <a href="tel:09063598012" className="text-[#f4581f] font-bold underline hover:text-[#dc450e] transition-interactive">
-                  0906-359-8012
-                </a>
+              <div className="text-xs text-slate-500 font-semibold flex flex-wrap items-center gap-2">
+                <div className="inline-flex items-center gap-1.5">
+                  <Phone className="w-3.5 h-3.5 text-[#f4581f] shrink-0" aria-hidden="true" />
+                  <span>Tanong bago mag-book?</span>
+                </div>
+                <div className="inline-flex items-center gap-1.5">
+                  <a
+                    href="tel:09063598012"
+                    className="text-[#f4581f] font-bold underline hover:text-[#dc450e] transition-interactive"
+                  >
+                    0906-359-8012
+                  </a>
+                  <CopyPhoneNumberButton phoneNumber="0906-359-8012" variant="badge" />
+                </div>
                 <span className="text-slate-400">/</span>
-                <a href="tel:09332610344" className="text-[#f4581f] font-bold underline hover:text-[#dc450e] transition-interactive">
-                  0933-261-0344
-                </a>
-              </p>
+                <div className="inline-flex items-center gap-1.5">
+                  <a
+                    href="tel:09332610344"
+                    className="text-[#f4581f] font-bold underline hover:text-[#dc450e] transition-interactive"
+                  >
+                    0933-261-0344
+                  </a>
+                  <CopyPhoneNumberButton phoneNumber="0933-261-0344" variant="badge" />
+                </div>
+              </div>
             </div>
 
             {/* Complete Services Offered Pill Cloud */}
