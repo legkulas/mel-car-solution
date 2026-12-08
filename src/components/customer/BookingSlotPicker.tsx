@@ -150,7 +150,7 @@ export default function BookingSlotPicker({
                 aria-pressed={isSlotActiveAndSelected}
                 aria-label={`${candidateSlot.formattedDisplayLabel}: ${slotAccessibilityStatusText}`}
                 onClick={() => onSlotSelected(candidateSlot)}
-                className={`min-h-[52px] py-2.5 px-3 text-xs sm:text-sm font-bold rounded-xl border-2 transition-all duration-150 flex flex-col items-center justify-center select-none focus:outline-none focus-visible:ring-3 focus-visible:ring-[#f4581f] focus-visible:ring-offset-2 ${
+                className={`min-h-[52px] py-2.5 px-3 text-xs sm:text-sm font-bold rounded-xl border-2 transition-interactive hover:scale-[1.01] active:scale-[0.99] flex flex-col items-center justify-center select-none focus:outline-none focus-visible:ring-3 focus-visible:ring-[#f4581f] focus-visible:ring-offset-2 ${
                   !candidateSlot.isAvailableForBooking
                     ? 'bg-gray-100 border-gray-200 text-gray-400 cursor-not-allowed line-through opacity-60'
                     : isSlotActiveAndSelected

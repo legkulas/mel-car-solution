@@ -304,7 +304,7 @@ export default function BookingWizard({ initialServiceId }: BookingWizardProps =
           <button
             type="button"
             onClick={() => window.print()}
-            className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl border-2 border-gray-300 text-sm font-bold text-gray-800 hover:bg-gray-100 transition"
+            className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl border-2 border-gray-300 text-sm font-bold text-gray-800 hover:bg-gray-100 transition-interactive cursor-pointer hover:scale-[1.01] active:scale-[0.99]"
           >
             <Printer className="w-4 h-4 text-gray-600" aria-hidden="true" />
             <span>I-print ang Resibo</span>
@@ -315,7 +315,7 @@ export default function BookingWizard({ initialServiceId }: BookingWizardProps =
               setConfirmedAppointmentReferenceId(null);
               setCurrentWizardStep(1);
             }}
-            className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#f4581f] text-white text-sm font-bold hover:bg-[#dc450e] active:bg-[#c43c0c] transition shadow-md shadow-[#f4581f]/20"
+            className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#f4581f] text-white text-sm font-bold hover:bg-[#dc450e] active:bg-[#c43c0c] transition-interactive shadow-md shadow-[#f4581f]/20 cursor-pointer hover:scale-[1.01] active:scale-[0.99]"
           >
             <RotateCcw className="w-4 h-4" aria-hidden="true" />
             <span>Magpa-schedule ng Ibang Kotse</span>
@@ -452,7 +452,7 @@ export default function BookingWizard({ initialServiceId }: BookingWizardProps =
                         setSelectedCalendarDateIso(calendarDate.dateIsoString);
                         setChosenAppointmentTimeSlot(null);
                       }}
-                      className={`flex flex-col items-center py-2.5 px-3.5 rounded-2xl border-2 text-xs min-w-[76px] transition shrink-0 select-none focus:outline-none focus-visible:ring-3 focus-visible:ring-[#f4581f] focus-visible:ring-offset-2 ${
+                      className={`flex flex-col items-center py-2.5 px-3.5 rounded-2xl border-2 text-xs min-w-[76px] transition-interactive cursor-pointer hover:scale-[1.02] active:scale-[0.98] shrink-0 select-none focus:outline-none focus-visible:ring-3 focus-visible:ring-[#f4581f] focus-visible:ring-offset-2 ${
                         isDateSelected
                           ? 'bg-[#f4581f] border-[#f4581f] text-white font-bold shadow-md shadow-[#f4581f]/25'
                           : 'bg-white border-gray-200 text-gray-800 hover:border-[#f4581f]'
@@ -583,7 +583,7 @@ export default function BookingWizard({ initialServiceId }: BookingWizardProps =
             type="button"
             onClick={handleReturnToPreviousStep}
             disabled={isSubmittingAppointment}
-            className="flex items-center gap-1 px-4 py-2.5 text-sm font-bold text-gray-700 hover:text-gray-900 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-400"
+            className="flex items-center gap-1 px-4 py-2.5 text-sm font-bold text-gray-700 hover:text-gray-900 transition-interactive cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-400"
           >
             <ChevronLeft className="w-4 h-4" aria-hidden="true" />
             <span>Bumalik / Back</span>
@@ -596,7 +596,7 @@ export default function BookingWizard({ initialServiceId }: BookingWizardProps =
           <button
             type="button"
             onClick={handleAdvanceToNextStep}
-            className="flex items-center gap-1.5 px-6 py-3 rounded-xl bg-[#f4581f] text-white text-sm font-bold hover:bg-[#dc450e] active:bg-[#c43c0c] transition shadow-sm shadow-[#f4581f]/20 focus:outline-none focus-visible:ring-3 focus-visible:ring-[#f4581f] focus-visible:ring-offset-2"
+            className="flex items-center gap-1.5 px-6 py-3 rounded-xl bg-[#f4581f] text-white text-sm font-bold hover:bg-[#dc450e] active:bg-[#c43c0c] transition-interactive shadow-sm shadow-[#f4581f]/20 hover:scale-[1.01] active:scale-[0.99] cursor-pointer focus:outline-none focus-visible:ring-3 focus-visible:ring-[#f4581f] focus-visible:ring-offset-2"
           >
             <span>Magpatuloy / Next</span>
             <ChevronRight className="w-4 h-4" aria-hidden="true" />
@@ -606,7 +606,7 @@ export default function BookingWizard({ initialServiceId }: BookingWizardProps =
             type="button"
             onClick={handleFinalBookingSubmission}
             disabled={isSubmittingAppointment}
-            className="flex items-center gap-2 px-6 py-3 rounded-xl bg-[#f4581f] text-white text-sm font-bold hover:bg-[#dc450e] active:bg-[#c43c0c] transition shadow-md shadow-[#f4581f]/25 disabled:opacity-50 focus:outline-none focus-visible:ring-3 focus-visible:ring-[#f4581f] focus-visible:ring-offset-2"
+            className="flex items-center gap-2 px-6 py-3 rounded-xl bg-[#f4581f] text-white text-sm font-bold hover:bg-[#dc450e] active:bg-[#c43c0c] transition-interactive shadow-md shadow-[#f4581f]/25 disabled:opacity-50 hover:scale-[1.01] active:scale-[0.99] cursor-pointer focus:outline-none focus-visible:ring-3 focus-visible:ring-[#f4581f] focus-visible:ring-offset-2"
           >
             {isSubmittingAppointment ? (
               <>

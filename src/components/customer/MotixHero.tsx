@@ -1,24 +1,38 @@
+'use client';
+
 import React from 'react';
 import Image from 'next/image';
 import { ArrowRight, Star, ShieldCheck, Calendar } from 'lucide-react';
+import { useParallax } from '@/hooks/useParallax';
 
 export default function MotixHero() {
+  const parallaxBgRef = useParallax<HTMLDivElement>({
+    speed: 0.22,
+    maxOffset: 90,
+    direction: 'down',
+  });
+
   return (
     <section
       aria-labelledby="hero-heading"
       className="relative min-h-[580px] sm:min-h-[640px] flex items-center bg-slate-950 text-white overflow-hidden"
     >
-      {/* Background Hero Image of Mechanic Under Hoist with Work Lamp */}
-      <div className="absolute inset-0 z-0">
-        <Image
-          src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1800&q=85"
-          alt="Professional automotive technician inspecting vehicle underchassis on hydraulic hoist"
-          fill
-          priority
-          className="object-cover object-center"
-        />
-        {/* Dark High-Contrast Gradient Overlay Inspired by MOTIX */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/80 to-black/40" />
+      {/* Background Hero Image with GPU Parallax */}
+      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+        <div
+          ref={parallaxBgRef}
+          className="absolute -inset-y-16 inset-x-0 will-change-transform scale-110"
+        >
+          <Image
+            src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1800&q=85"
+            alt="Professional automotive technician inspecting vehicle underchassis on hydraulic hoist"
+            fill
+            priority
+            className="object-cover object-center"
+          />
+          {/* Dark High-Contrast Gradient Overlay Inspired by MOTIX */}
+          <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/80 to-black/40" />
+        </div>
       </div>
 
       {/* Hero Content Container */}
@@ -37,11 +51,11 @@ export default function MotixHero() {
             Our certified mechanics quickly diagnose and fix engine, brake, and flood issues using proper tools. Guaranteed 1-car, 1-bay reservation—<strong>walang singitan, walang mahabang pila</strong>.
           </p>
 
-          {/* Dual CTAs Matching MOTIX Layout */}
+          {/* Dual CTAs Matching MOTIX Layout with Unified Transitions */}
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <a
               href="#booking-wizard"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#f4581f] hover:bg-[#dc450e] active:bg-[#c43c0c] text-white font-extrabold text-sm shadow-lg shadow-[#f4581f]/30 transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#f4581f] hover:bg-[#dc450e] active:bg-[#c43c0c] text-white font-extrabold text-sm shadow-lg shadow-[#f4581f]/30 transition-interactive cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
             >
               <Calendar className="w-4 h-4" aria-hidden="true" />
               <span>Mag-book ng Bay Slot</span>
@@ -50,7 +64,7 @@ export default function MotixHero() {
 
             <a
               href="#services"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-black/40 hover:bg-black/60 text-white border-2 border-white/80 hover:border-white font-extrabold text-sm transition backdrop-blur-xs cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-black/40 hover:bg-black/60 text-white border-2 border-white/80 hover:border-white font-extrabold text-sm transition-interactive backdrop-blur-xs cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
             >
               <span>Get a Quote / Presyo</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />

@@ -203,6 +203,27 @@ CREATE TABLE appointments (
 );
 ```
 
+### 2.5 UI Transition & Motion Standards (Jasmin & Jennifer)
+All interactive components, animated surfaces, and scroll motions must adhere to a unified motion design system. Ad-hoc per-element timings (e.g. uncoordinated `duration-150` or `duration-300`) are strictly prohibited.
+
+1. **Shared Motion Token Matrix**:
+   | Token / Class | Duration | Timing Easing Curve | Animated CSS Properties | Applicable Component Types |
+   | :--- | :--- | :--- | :--- | :--- |
+   | `.transition-interactive` | `180ms` | `cubic-bezier(0.16, 1, 0.3, 1)` | `background-color`, `border-color`, `color`, `box-shadow`, `transform` | All buttons (primary, secondary, icon), navigation links, calendar date chips, time slot selector pills |
+   | `.transition-surface` | `240ms` | `cubic-bezier(0.16, 1, 0.3, 1)` | `border-color`, `box-shadow`, `transform`, `background-color` | Service cards, feature pillar cards, testimonial cards, brand ticker badges |
+   | `.transition-accordion` | `220ms` | `cubic-bezier(0.4, 0, 0.2, 1)` | `transform`, `opacity` | FAQ disclosure buttons, accordion chevrons, collapse wrappers |
+   | `prefers-reduced-motion` | `0.01ms` | `linear` | All properties | Global accessibility reset for users requesting reduced motion in their OS |
+
+2. **Parallax Motion Standards**:
+   - Parallax effects must remain subtle (`speedFactor <= 0.35`) and strictly GPU-composited (`transform: translate3d(...)` with `will-change: transform`).
+   - Parallax media containers must enforce `overflow-hidden` with scale compensation (e.g. `scale-110` / `scale-115`) to prevent unpainted boundary gaps during vertical scroll.
+   - Parallax movement must be immediately disabled when `prefers-reduced-motion: reduce` evaluates to true.
+
+3. **Navigation Scroll & Header Offset**:
+   - `scroll-behavior: smooth` must be declared on `html`.
+   - `scroll-padding-top` (set to `5.5rem` / `88px`) must be declared on `html` to account for the sticky header (`h-18` / `h-20`).
+   - Every target section anchor (`#services`, `#booking-wizard`, `#about`, `#reviews`, `#faq`, `#contact`) must declare `scroll-mt-24` (96px) to guarantee clean, unclipped heading presentation.
+
 ---
 
 ## 3. Step-by-Step Handoff & Verification Lifecycle

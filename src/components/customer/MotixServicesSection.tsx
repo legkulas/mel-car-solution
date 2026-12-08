@@ -83,7 +83,7 @@ export default function MotixServicesSection({ onSelectService }: MotixServicesS
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="py-16 sm:py-24 bg-white border-b border-gray-200"
+      className="py-16 sm:py-24 bg-white border-b border-gray-200 scroll-mt-24"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Split Grid Inspired by MOTIX */}
@@ -104,7 +104,7 @@ export default function MotixServicesSection({ onSelectService }: MotixServicesS
             <div className="pt-4 space-y-3">
               <a
                 href="#booking-wizard"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#f4581f] hover:bg-[#dc450e] text-white font-extrabold text-xs sm:text-sm shadow-md shadow-[#f4581f]/20 transition"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#f4581f] hover:bg-[#dc450e] active:bg-[#c43c0c] text-white font-extrabold text-xs sm:text-sm shadow-md shadow-[#f4581f]/20 transition-interactive hover:scale-[1.02] active:scale-[0.98]"
               >
                 <Calendar className="w-4 h-4" aria-hidden="true" />
                 <span>Reserve a Service Bay</span>
@@ -123,14 +123,14 @@ export default function MotixServicesSection({ onSelectService }: MotixServicesS
             {MOTIX_DISPLAY_SERVICES.map((item) => (
               <article
                 key={item.id}
-                className="py-6 sm:py-8 first:pt-0 last:pb-0 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 group hover:bg-slate-50/70 p-3 sm:p-4 rounded-2xl transition-all"
+                className="py-6 sm:py-8 first:pt-0 last:pb-0 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 group hover:bg-slate-50/70 p-3 sm:p-4 rounded-2xl transition-surface hover:shadow-xs"
               >
                 {/* Text Content */}
                 <div className="flex-1 space-y-1.5">
                   <span className="text-xs font-black uppercase tracking-wider text-[#f4581f] block">
                     {item.category}
                   </span>
-                  <h3 className="text-lg sm:text-xl font-black text-slate-950 group-hover:text-[#f4581f] transition-colors">
+                  <h3 className="text-lg sm:text-xl font-black text-slate-950 group-hover:text-[#f4581f] transition-interactive">
                     {item.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-md">
@@ -149,21 +149,21 @@ export default function MotixServicesSection({ onSelectService }: MotixServicesS
                     <button
                       type="button"
                       onClick={() => handleServiceClick(item.id)}
-                      className="text-xs font-extrabold text-[#f4581f] hover:text-[#dc450e] underline flex items-center gap-1 cursor-pointer"
+                      className="text-xs font-extrabold text-[#f4581f] hover:text-[#dc450e] underline flex items-center gap-1 cursor-pointer transition-interactive"
                     >
                       <span>Book This Bay</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-interactive" />
                     </button>
                   </div>
                 </div>
 
                 {/* Right Image Thumbnail Matching MOTIX */}
-                <div className="relative w-full sm:w-44 h-36 sm:h-28 rounded-xl overflow-hidden shrink-0 border border-gray-200 shadow-2xs group-hover:shadow-md transition-shadow">
+                <div className="relative w-full sm:w-44 h-36 sm:h-28 rounded-xl overflow-hidden shrink-0 border border-gray-200 shadow-2xs group-hover:shadow-md transition-surface">
                   <Image
                     src={item.imageUrl}
                     alt={item.title}
                     fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-300"
+                    className="object-cover group-hover:scale-105 transition-surface"
                   />
                 </div>
               </article>

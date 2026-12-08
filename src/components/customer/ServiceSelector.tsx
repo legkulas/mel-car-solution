@@ -150,7 +150,7 @@ export default function ServiceSelector({
                   onServiceSelectionChange(automotiveService);
                 }
               }}
-              className={`cursor-pointer text-left p-4.5 rounded-2xl border-2 transition-all duration-150 flex flex-col justify-between relative select-none focus:outline-none focus-visible:ring-3 focus-visible:ring-[#f4581f] focus-visible:ring-offset-2 ${
+              className={`cursor-pointer text-left p-4.5 rounded-2xl border-2 transition-surface hover:-translate-y-0.5 flex flex-col justify-between relative select-none focus:outline-none focus-visible:ring-3 focus-visible:ring-[#f4581f] focus-visible:ring-offset-2 ${
                 isServiceSelected
                   ? 'border-[#f4581f] bg-[#fff3ed]/60 shadow-sm ring-1 ring-[#f4581f]'
                   : 'border-gray-200 bg-white hover:border-[#fed5c2] hover:shadow-xs'

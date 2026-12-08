@@ -52,7 +52,7 @@ export default function FaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-section-heading"
-      className="py-14 bg-white border-t border-gray-200"
+      className="py-14 bg-white border-t border-gray-200 scroll-mt-24"
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         {/* Section Header */}
@@ -82,7 +82,7 @@ export default function FaqSection() {
             return (
               <div
                 key={index}
-                className="border-2 border-slate-200 rounded-2xl overflow-hidden transition-all duration-200 bg-white hover:border-[#fed5c2]"
+                className="border-2 border-slate-200 rounded-2xl overflow-hidden transition-surface bg-white hover:border-[#fed5c2]"
               >
                 <button
                   id={buttonId}
@@ -90,11 +90,11 @@ export default function FaqSection() {
                   onClick={() => toggleAccordion(index)}
                   aria-expanded={isOpen}
                   aria-controls={contentId}
-                  className="w-full flex items-center justify-between p-4 sm:p-5 text-left font-extrabold text-sm sm:text-base text-slate-900 hover:text-[#f4581f] transition-colors cursor-pointer"
+                  className="w-full flex items-center justify-between p-4 sm:p-5 text-left font-extrabold text-sm sm:text-base text-slate-900 hover:text-[#f4581f] transition-interactive cursor-pointer"
                 >
                   <span className="pr-4">{item.question}</span>
                   <div
-                    className={`p-1.5 rounded-lg bg-[#fff3ed] text-[#f4581f] shrink-0 transition-transform duration-200 ${
+                    className={`p-1.5 rounded-lg bg-[#fff3ed] text-[#f4581f] shrink-0 transition-accordion ${
                       isOpen ? 'rotate-180 bg-[#f4581f] text-white' : ''
                     }`}
                   >

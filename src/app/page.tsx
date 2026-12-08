@@ -33,7 +33,7 @@ export default function Home() {
       <MotixHeader />
 
       {/* Main Content Landmarks */}
-      <main id="main-content" role="main" className="flex-1">
+      <main id="main-content" role="main" className="flex-1 scroll-mt-24">
         {/* 3. Hero Section (MOTIX Hero with dark workshop photo, dual CTAs, & Trustpilot/Google badges) */}
         <MotixHero />
 
@@ -68,7 +68,7 @@ export default function Home() {
         </section>
 
         {/* 8. 4 Core Pillars: Why Choose Us */}
-        <section id="about">
+        <section id="about" className="scroll-mt-24">
           <WhyChooseUs />
         </section>
 
@@ -79,7 +79,7 @@ export default function Home() {
         <FaqSection />
 
         {/* 11. Workshop Location, Operating Hours & Directions */}
-        <section id="contact">
+        <section id="contact" className="scroll-mt-24">
           <WorkshopLocationSection />
         </section>
       </main>
@@ -119,12 +119,12 @@ export default function Home() {
                 Mga Serbisyo
               </h3>
               <ul className="space-y-2 text-slate-400 text-xs">
-                <li><a href="#services" className="hover:text-[#f4581f] transition-colors">Computer OBD-II Diagnostics</a></li>
-                <li><a href="#services" className="hover:text-[#f4581f] transition-colors">Heavy-Traffic Brake Service</a></li>
-                <li><a href="#services" className="hover:text-[#f4581f] transition-colors">Comprehensive PMS & Oil Change</a></li>
-                <li><a href="#services" className="hover:text-[#f4581f] transition-colors">Tag-Ulan & Flood Check</a></li>
-                <li><a href="#services" className="hover:text-[#f4581f] transition-colors">Radiator & Coolant Flush</a></li>
-                <li><a href="#services" className="hover:text-[#f4581f] transition-colors">Camber & Alignment Tuning</a></li>
+                <li><a href="#services" className="hover:text-[#f4581f] transition-interactive">Computer OBD-II Diagnostics</a></li>
+                <li><a href="#services" className="hover:text-[#f4581f] transition-interactive">Heavy-Traffic Brake Service</a></li>
+                <li><a href="#services" className="hover:text-[#f4581f] transition-interactive">Comprehensive PMS & Oil Change</a></li>
+                <li><a href="#services" className="hover:text-[#f4581f] transition-interactive">Tag-Ulan & Flood Check</a></li>
+                <li><a href="#services" className="hover:text-[#f4581f] transition-interactive">Radiator & Coolant Flush</a></li>
+                <li><a href="#services" className="hover:text-[#f4581f] transition-interactive">Camber & Alignment Tuning</a></li>
               </ul>
             </div>
 
@@ -177,11 +177,11 @@ export default function Home() {
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-slate-500 text-[11px]">
             <p>© {new Date().getFullYear()} Mel Gives Car Solution. All rights reserved. Built for Filipino drivers.</p>
             <div className="flex items-center gap-4">
-              <Link href="/dashboard" className="hover:text-[#f4581f] transition-colors">
+              <Link href="/dashboard" className="hover:text-[#f4581f] transition-interactive">
                 Mechanic Portal Login
               </Link>
               <span>·</span>
-              <a href="#main-content" className="hover:text-[#f4581f] transition-colors">
+              <a href="#main-content" className="hover:text-[#f4581f] transition-interactive">
                 Bumalik sa Taas ↑
               </a>
             </div>

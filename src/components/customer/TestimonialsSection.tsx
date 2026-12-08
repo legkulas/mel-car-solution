@@ -54,7 +54,7 @@ export default function TestimonialsSection() {
     <section
       id="reviews"
       aria-labelledby="testimonials-heading"
-      className="py-14 bg-gradient-to-b from-[#f5f5f5] via-slate-50 to-white border-t border-gray-200"
+      className="py-14 bg-gradient-to-b from-[#f5f5f5] via-slate-50 to-white border-t border-gray-200 scroll-mt-24"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Section Header */}
@@ -79,7 +79,7 @@ export default function TestimonialsSection() {
           {TESTIMONIALS.map((review, idx) => (
             <article
               key={idx}
-              className="bg-white rounded-2xl border-2 border-slate-200 hover:border-[#f4581f] p-6 shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between"
+              className="bg-white rounded-2xl border-2 border-slate-200 hover:border-[#f4581f] p-6 shadow-xs hover:shadow-md transition-surface hover:-translate-y-0.5 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">

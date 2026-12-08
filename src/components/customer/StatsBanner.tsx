@@ -46,7 +46,7 @@ export default function StatsBanner() {
           {STATS.map((stat, idx) => (
             <div
               key={idx}
-              className="bg-white rounded-2xl p-4 sm:p-5 border-2 border-orange-100 shadow-xs hover:border-[#f4581f] hover:shadow-md transition-all duration-200 flex flex-col justify-between"
+              className="bg-white rounded-2xl p-4 sm:p-5 border-2 border-orange-100 shadow-xs hover:border-[#f4581f] hover:shadow-md transition-surface hover:-translate-y-0.5 flex flex-col justify-between"
             >
               <div className="flex items-center justify-between mb-3">
                 <span className="p-2 rounded-xl bg-[#fff3ed] border border-[#fed5c2]">

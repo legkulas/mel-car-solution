@@ -89,7 +89,7 @@ export default function ServiceShowcase({ onSelectService }: ServiceShowcaseProp
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveTab(tab.id)}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer ${
+                className={`px-4 py-2 rounded-xl text-xs font-bold transition-interactive hover:scale-[1.02] active:scale-[0.98] cursor-pointer ${
                   isActive
                     ? 'bg-[#f4581f] text-white shadow-md shadow-[#f4581f]/20'
                     : 'bg-white text-slate-700 border border-slate-200 hover:border-[#f4581f] hover:bg-[#fff3ed]'
@@ -106,7 +106,7 @@ export default function ServiceShowcase({ onSelectService }: ServiceShowcaseProp
           {filteredServices.map((service) => (
             <article
               key={service.id}
-              className="bg-white rounded-2xl border-2 border-slate-200 hover:border-[#f4581f] hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden group"
+              className="bg-white rounded-2xl border-2 border-slate-200 hover:border-[#f4581f] hover:shadow-xl transition-surface hover:-translate-y-0.5 flex flex-col justify-between overflow-hidden group"
             >
               {/* Card Top Accent / Price Banner */}
               <div className="p-5 sm:p-6 pb-4">
@@ -120,7 +120,7 @@ export default function ServiceShowcase({ onSelectService }: ServiceShowcaseProp
                   </span>
                 </div>
 
-                <h3 className="font-black text-slate-900 text-lg group-hover:text-[#f4581f] transition-colors line-clamp-2">
+                <h3 className="font-black text-slate-900 text-lg group-hover:text-[#f4581f] transition-interactive line-clamp-2">
                   {service.name}
                 </h3>
 
@@ -166,12 +166,12 @@ export default function ServiceShowcase({ onSelectService }: ServiceShowcaseProp
                 <button
                   type="button"
                   onClick={() => handleChooseService(service)}
-                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-extrabold text-xs sm:text-sm bg-[#f4581f] hover:bg-[#dc450e] active:bg-[#c43c0c] text-white shadow-md shadow-[#f4581f]/20 transition-all duration-150 cursor-pointer"
+                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-extrabold text-xs sm:text-sm bg-[#f4581f] hover:bg-[#dc450e] active:bg-[#c43c0c] text-white shadow-md shadow-[#f4581f]/20 transition-interactive hover:scale-[1.01] active:scale-[0.99] cursor-pointer"
                   aria-label={`Piliin ang ${service.name} at pumunta sa appointment booking`}
                 >
                   <Calendar className="w-4 h-4" aria-hidden="true" />
                   <span>Piliin at Mag-book ng Bay</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-interactive" aria-hidden="true" />
                 </button>
               </div>
             </article>

@@ -170,7 +170,7 @@ export default function VehicleForm({
                     manufacturerMake: popularMake,
                   })
                 }
-                className={`px-2.5 py-1 text-xs rounded-lg border font-semibold transition ${
+                className={`px-2.5 py-1 text-xs rounded-lg border font-semibold transition-interactive hover:scale-[1.02] active:scale-[0.98] ${
                   customerVehicleDetails.manufacturerMake.toLowerCase() ===
                   popularMake.toLowerCase()
                     ? 'bg-[#f4581f] border-[#f4581f] text-white'

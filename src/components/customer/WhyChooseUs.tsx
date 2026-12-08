@@ -73,10 +73,10 @@ export default function WhyChooseUs() {
           {PILLARS.map((pillar, idx) => (
             <div
               key={idx}
-              className="bg-white rounded-2xl border-2 border-slate-200 hover:border-[#f4581f] hover:shadow-lg transition-all duration-200 p-6 flex flex-col justify-between group"
+              className="bg-white rounded-2xl border-2 border-slate-200 hover:border-[#f4581f] hover:shadow-lg transition-surface hover:-translate-y-0.5 p-6 flex flex-col justify-between group"
             >
               <div>
-                <div className="w-12 h-12 rounded-xl bg-[#fff3ed] border border-[#fed5c2] flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+                <div className="w-12 h-12 rounded-xl bg-[#fff3ed] border border-[#fed5c2] flex items-center justify-center mb-4 group-hover:scale-105 transition-interactive">
                   {pillar.icon}
                 </div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#f4581f] bg-[#fff3ed] px-2 py-0.5 rounded-md inline-block mb-1 border border-[#fed5c2]">

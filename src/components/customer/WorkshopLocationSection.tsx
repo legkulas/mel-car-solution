@@ -110,14 +110,14 @@ export default function WorkshopLocationSection() {
             <div className="mt-6 space-y-2.5">
               <a
                 href="tel:09178882277"
-                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-md transition"
+                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-extrabold text-xs shadow-md transition-interactive hover:scale-[1.01] active:scale-[0.99]"
               >
                 <Phone className="w-4 h-4" aria-hidden="true" />
                 <span>Tumawag sa Mekaniko</span>
               </a>
               <a
                 href="#booking-wizard"
-                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#f4581f] hover:bg-[#dc450e] text-white font-extrabold text-xs shadow-md transition"
+                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#f4581f] hover:bg-[#dc450e] active:bg-[#c43c0c] text-white font-extrabold text-xs shadow-md transition-interactive hover:scale-[1.01] active:scale-[0.99]"
               >
                 <span>Mag-book ng Bay Slot</span>
               </a>

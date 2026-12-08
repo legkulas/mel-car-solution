@@ -11,7 +11,7 @@ export default function MotixTopBar() {
         <span>Need quick automotive help or roadside advice?</span>
         <a
           href="tel:09178882277"
-          className="font-extrabold underline hover:text-orange-100 inline-flex items-center gap-1 transition-colors"
+          className="font-extrabold underline hover:text-orange-100 inline-flex items-center gap-1 transition-interactive"
         >
           <Phone className="w-3 h-3 inline" aria-hidden="true" />
           <span>Call us: 0917-888-2277</span>
