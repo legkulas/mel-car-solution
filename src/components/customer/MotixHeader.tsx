@@ -1,0 +1,80 @@
+import React from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowRight, Phone, LayoutDashboard } from 'lucide-react';
+
+export default function MotixHeader() {
+  return (
+    <header
+      role="banner"
+      className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-2xs"
+    >
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-18 sm:h-20 flex items-center justify-between">
+        {/* Brand & Logo (Strict Guardrail: Logo preserved intact) */}
+        <Link href="/" className="flex items-center gap-3 group">
+          <div className="relative w-11 h-11 rounded-xl overflow-hidden border-2 border-gray-200 bg-black shrink-0 shadow-xs group-hover:border-red-500 transition-colors">
+            <Image
+              src="/logo.jpg"
+              alt="Mel Gives Car Solution official logo"
+              fill
+              className="object-cover"
+              priority
+            />
+          </div>
+          <div>
+            <span className="font-black text-slate-950 tracking-tight text-base sm:text-lg block leading-tight group-hover:text-red-600 transition-colors uppercase">
+              Mel Gives Car Solution
+            </span>
+            <span className="text-[11px] font-bold text-slate-500 hidden sm:block">
+              Talyer & Maintenance Hub · Metro Manila
+            </span>
+          </div>
+        </Link>
+
+        {/* Center Nav Links Inspired by MOTIX */}
+        <nav
+          aria-label="Main navigation"
+          className="hidden md:flex items-center gap-8 text-sm font-bold text-slate-700"
+        >
+          <a href="#services" className="hover:text-red-600 transition-colors">
+            Services
+          </a>
+          <a href="#about" className="hover:text-red-600 transition-colors">
+            About Us
+          </a>
+          <a href="#reviews" className="hover:text-red-600 transition-colors">
+            Reviews
+          </a>
+          <a href="#faq" className="hover:text-red-600 transition-colors">
+            FAQ
+          </a>
+          <a href="#contact" className="hover:text-red-600 transition-colors">
+            Contact
+          </a>
+        </nav>
+
+        {/* Right CTA Actions */}
+        <div className="flex items-center gap-3">
+          <Link
+            href="/dashboard"
+            className="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 font-bold text-xs transition"
+            aria-label="Mechanic portal login"
+          >
+            <LayoutDashboard className="w-3.5 h-3.5 text-slate-500" aria-hidden="true" />
+            <span>Mechanic Login</span>
+          </Link>
+
+          <a
+            href="tel:09178882277"
+            className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-lg bg-red-600 hover:bg-red-700 active:bg-red-800 text-white font-extrabold text-xs sm:text-sm shadow-md shadow-red-500/20 transition-all cursor-pointer"
+            aria-label="Call Mel Gives Car Solution at 0917-888-2277"
+          >
+            <Phone className="w-4 h-4 hidden xs:inline" aria-hidden="true" />
+            <span>Call Us: 0917-888-2277</span>
+            <ArrowRight className="w-4 h-4 ml-0.5" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </header>
+  );
+}

@@ -1,0 +1,98 @@
+import React from 'react';
+import Image from 'next/image';
+import { ArrowRight, Star, ShieldCheck, Calendar } from 'lucide-react';
+
+export default function MotixHero() {
+  return (
+    <section
+      aria-labelledby="hero-heading"
+      className="relative min-h-[580px] sm:min-h-[640px] flex items-center bg-slate-950 text-white overflow-hidden"
+    >
+      {/* Background Hero Image of Mechanic Under Hoist with Work Lamp */}
+      <div className="absolute inset-0 z-0">
+        <Image
+          src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1800&q=85"
+          alt="Professional automotive technician inspecting vehicle underchassis on hydraulic hoist"
+          fill
+          priority
+          className="object-cover object-center"
+        />
+        {/* Dark High-Contrast Gradient Overlay Inspired by MOTIX */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/80 to-black/40" />
+      </div>
+
+      {/* Hero Content Container */}
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 w-full">
+        <div className="max-w-2xl space-y-6">
+          {/* Main Title */}
+          <h1
+            id="hero-heading"
+            className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.12]"
+          >
+            Your Local Auto Repair Workshop
+          </h1>
+
+          {/* Subtitle */}
+          <p className="text-sm sm:text-base md:text-lg text-slate-200 font-medium leading-relaxed max-w-xl">
+            Our certified mechanics quickly diagnose and fix engine, brake, and flood issues using proper tools. Guaranteed 1-car, 1-bay reservation—<strong>walang singitan, walang mahabang pila</strong>.
+          </p>
+
+          {/* Dual CTAs Matching MOTIX Layout */}
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            <a
+              href="#booking-wizard"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-red-600 hover:bg-red-700 active:bg-red-800 text-white font-extrabold text-sm shadow-lg shadow-red-600/30 transition-all cursor-pointer"
+            >
+              <Calendar className="w-4 h-4" aria-hidden="true" />
+              <span>Mag-book ng Bay Slot</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </a>
+
+            <a
+              href="#services"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-black/40 hover:bg-black/60 text-white border-2 border-white/80 hover:border-white font-extrabold text-sm transition backdrop-blur-xs cursor-pointer"
+            >
+              <span>Get a Quote / Presyo</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </a>
+          </div>
+
+          {/* Dual Trust Badges Inspired by MOTIX (Trustpilot & Google / Slot Guarantee) */}
+          <div className="pt-6 border-t border-white/20 flex flex-wrap items-center gap-6 sm:gap-10 text-xs">
+            {/* Trustpilot / Customer Trust Badge */}
+            <div className="space-y-1">
+              <div className="flex items-center gap-1.5 font-black text-white text-sm">
+                <span className="text-emerald-400 text-base">★</span>
+                <span>Trustpilot</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <div className="flex text-amber-400" aria-hidden="true">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-3.5 h-3.5 fill-amber-400" />
+                  ))}
+                </div>
+                <span className="font-bold text-slate-300 text-[11px]">4.9 out of 5</span>
+              </div>
+            </div>
+
+            {/* Google / Concurrency Bay Guarantee Badge */}
+            <div className="space-y-1">
+              <div className="flex items-center gap-1.5 font-black text-white text-sm">
+                <ShieldCheck className="w-4 h-4 text-blue-400" aria-hidden="true" />
+                <span>Google Verified Reviews</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <div className="flex text-amber-400" aria-hidden="true">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-3.5 h-3.5 fill-amber-400" />
+                  ))}
+                </div>
+                <span className="font-bold text-slate-300 text-[11px]">4.9 out of 5 (1,800+ Drivers)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
