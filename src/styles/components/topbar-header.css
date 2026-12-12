@@ -1,180 +1,407 @@
 @layer components {
   /* ==========================================================================
-     Top Announcement Bar (MotixTopBar)
+     Top Announcement Bar (MelTopBar)
      ========================================================================== */
-  .motix-topbar-aside {
-    @apply bg-[#f4581f] text-white text-xs font-semibold py-2 px-4 text-center border-b border-[#dc450e] tracking-wide;
+  .mel-topbar-aside {
+    @apply text-xs font-semibold py-2 px-4 text-center tracking-wide border-b transition-colors;
+    background-color: var(--topbar-bg);
+    color: var(--topbar-text);
+    border-bottom-color: var(--topbar-border);
   }
 
-  .motix-topbar-container {
-    @apply max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1;
+  .mel-topbar-container {
+    @apply max-w-6xl mx-auto flex flex-wrap items-center justify-end gap-x-3 gap-y-1;
   }
 
-  .motix-topbar-label {
-    @apply font-semibold text-white;
+  .mel-topbar-label {
+    @apply font-semibold;
+    color: var(--topbar-text);
   }
 
-  .motix-topbar-phone-group {
+  .mel-topbar-phone-group {
     @apply inline-flex items-center gap-2;
   }
 
-  .motix-topbar-phone-item {
+  .mel-topbar-phone-item {
     @apply inline-flex items-center gap-1;
   }
 
-  .motix-topbar-phone-icon {
-    @apply w-3 h-3 inline text-white shrink-0;
+  .mel-topbar-phone-icon {
+    @apply w-3.5 h-3.5 inline shrink-0 opacity-90;
+    filter: brightness(0) invert(1);
+  }
+  [data-theme="theme-light"] .mel-topbar-phone-icon {
+    filter: none;
+    opacity: 0.85;
   }
 
-  .motix-topbar-phone-link {
-    @apply font-extrabold underline hover:text-orange-100 transition-interactive;
+  .mel-topbar-phone-link {
+    @apply font-extrabold no-underline transition-interactive;
+    color: var(--topbar-text);
+  }
+  .mel-topbar-phone-link:hover {
+    opacity: 0.85;
   }
 
-  .motix-topbar-separator {
-    @apply text-orange-200 select-none;
+  .mel-topbar-separator {
+    @apply select-none opacity-40;
+    color: var(--topbar-text);
   }
 
   /* ==========================================================================
-     Main Navigation Header (MotixHeader)
+     Main Navigation Header (MelHeader)
      ========================================================================== */
-  .motix-header-banner {
-    @apply sticky top-0 z-40 transition-surface;
+  .mel-header-banner {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    width: 100%;
+    transition-property: background-color, border-color, box-shadow;
+    transition-duration: var(--duration-default, 800ms);
+    transition-timing-function: var(--ease-default, cubic-bezier(0.16, 1, 0.3, 1));
   }
 
-  .motix-header-banner-scrolled {
-    @apply bg-white/98 backdrop-blur-lg border-b border-orange-200/70 shadow-md py-0;
+  .mel-header-banner-scrolled {
+    @apply border-b py-0;
+    background-color: var(--header-bg-scrolled);
+    border-bottom-color: var(--header-border);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.08), 0 2px 6px -1px rgba(0, 0, 0, 0.04);
   }
 
-  .motix-header-banner-normal {
-    @apply bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-2xs py-1;
+  .mel-header-banner-normal {
+    @apply border-b py-1;
+    background-color: var(--header-bg);
+    border-bottom-color: var(--header-border);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
   }
 
-  .motix-header-container {
+  .mel-header-container {
     @apply max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between transition-surface;
   }
 
-  .motix-header-container-scrolled {
+  .mel-header-container-scrolled {
     @apply h-16 sm:h-18;
   }
 
-  .motix-header-container-normal {
+  .mel-header-container-normal {
     @apply h-18 sm:h-20;
   }
 
-  .motix-header-brand-link {
+  .mel-header-brand-link {
     @apply flex items-center gap-3;
   }
 
-  .motix-header-logo-frame {
-    @apply relative w-11 h-11 rounded-xl overflow-hidden border-2 border-gray-200 bg-black shrink-0 shadow-xs group-hover:border-[#f4581f] transition-interactive;
+  .mel-header-logo-frame {
+    @apply relative w-11 h-11 rounded-xl overflow-hidden border-2 shrink-0 shadow-xs transition-interactive;
+    border-color: var(--border);
+    background-color: var(--surface);
+    transform: scale(1);
+    will-change: transform;
+  }
+  .mel-header-logo-frame:hover {
+    border-color: var(--primary);
+    transform: scale(1.05);
   }
 
-  .motix-header-brand-block {
+  .mel-header-brand-block {
     @apply flex flex-col justify-center;
   }
 
-  .motix-header-brand-title {
-    @apply font-black text-slate-950 tracking-tight text-base sm:text-lg block leading-tight group-hover:text-[#f4581f] transition-interactive uppercase;
+  .mel-header-brand-title {
+    @apply font-black tracking-tight text-base sm:text-lg block leading-tight transition-interactive uppercase;
+    color: var(--header-text);
+  }
+  .mel-header-brand-title:hover {
+    color: var(--primary);
   }
 
-  .motix-header-brand-subtitle {
-    @apply text-[11px] font-bold text-slate-500 hidden sm:block;
+  .mel-header-brand-subtitle {
+    @apply text-[11px] font-bold hidden sm:block;
+    color: var(--muted-foreground);
   }
 
-  .motix-header-nav {
-    @apply hidden md:flex items-center gap-8 text-sm font-bold text-slate-700;
+  .mel-header-nav {
+    @apply hidden md:flex items-center gap-8 text-sm font-bold;
+    color: var(--header-text);
   }
 
-  .motix-header-nav-link {
-    @apply hover:text-[#f4581f] transition-interactive cursor-pointer select-none;
+  .mel-header-nav-link {
+    @apply inline-flex items-center gap-1.5 transition-interactive cursor-pointer select-none;
+  }
+  .mel-header-nav-link:hover {
+    color: var(--primary);
   }
 
-  .motix-header-actions {
-    @apply flex items-center gap-3;
+  .mel-header-nav-icon {
+    @apply w-4 h-4 shrink-0 transition-interactive;
   }
 
-  .motix-header-mechanic-btn {
-    @apply hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 font-bold text-xs transition-interactive;
-  }
-
-  .motix-header-phone-cluster {
-    @apply flex items-center gap-2;
-  }
-
-  .motix-header-call-btn {
-    @apply inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-lg bg-[#f4581f] hover:bg-[#dc450e] active:bg-[#c43c0c] text-white font-extrabold text-xs sm:text-sm shadow-md shadow-[#f4581f]/25 transition-interactive hover:scale-[1.02] active:scale-[0.98] cursor-pointer;
+  .mel-header-actions {
+    @apply flex items-center gap-4 sm:gap-6;
   }
 
   /* ==========================================================================
      Top Scroll Progress Bar (ScrollProgressBar)
      ========================================================================== */
-  .motix-scroll-progress-track {
-    @apply fixed top-0 left-0 right-0 z-50 h-[3px] pointer-events-none bg-black/5;
+  .mel-scroll-progress-track {
+    @apply fixed top-0 left-0 right-0 z-55 h-[3px] pointer-events-none bg-black/5;
   }
 
-  .motix-scroll-progress-bar {
-    @apply h-full bg-gradient-to-r from-[#f4581f] via-[#ff7c42] to-[#dc450e] origin-left will-change-transform shadow-xs shadow-[#f4581f];
+  .mel-scroll-progress-bar {
+    @apply h-full origin-left will-change-transform shadow-xs;
+    background: linear-gradient(to right, var(--primary), var(--primary-hover));
   }
 
   /* ==========================================================================
      Scroll to Top Button (ScrollToTopButton)
      ========================================================================== */
-  .motix-scroll-top-btn {
-    @apply fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-[#f4581f] hover:bg-[#dc450e] active:bg-[#c43c0c] text-white shadow-xl shadow-[#f4581f]/35 flex items-center justify-center cursor-pointer transition-interactive focus:outline-none focus-visible:ring-3 focus-visible:ring-[#f4581f] focus-visible:ring-offset-2;
+  .mel-scroll-top-btn {
+    @apply fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full shadow-xl flex items-center justify-center cursor-pointer transition-interactive;
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    transform: translateY(0) scale(1);
+    will-change: transform;
+  }
+  .mel-scroll-top-btn:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px) scale(1.08);
+  }
+  .mel-scroll-top-btn:active {
+    transform: translateY(0) scale(0.96);
+  }
+  .mel-scroll-top-btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--primary);
   }
 
-  .motix-scroll-top-btn-visible {
-    @apply opacity-100 translate-y-0 scale-100 pointer-events-auto hover:scale-110 active:scale-95;
+  .mel-scroll-top-btn-visible {
+    @apply opacity-100 pointer-events-auto;
   }
 
-  .motix-scroll-top-btn-hidden {
-    @apply opacity-0 translate-y-4 scale-75 pointer-events-none;
+  .mel-scroll-top-btn-hidden {
+    @apply opacity-0 pointer-events-none;
+    transform: translateY(16px) scale(0.75);
   }
 
-  .motix-scroll-top-icon {
-    @apply w-5 h-5 group-hover:-translate-y-0.5 transition-interactive;
+  .mel-scroll-top-icon {
+    @apply w-5 h-5 transition-interactive;
+    transform: translateY(0);
+    will-change: transform;
+  }
+  .mel-scroll-top-btn:hover .mel-scroll-top-icon {
+    transform: translateY(-2px);
   }
 
   /* ==========================================================================
      Copy Phone Number Button (CopyPhoneNumberButton)
      ========================================================================== */
-  .motix-copy-badge-btn {
-    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold transition-interactive cursor-pointer select-none border focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f4581f];
+  .mel-copy-badge-btn {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 min-h-9 sm:min-h-0 rounded-md text-[10px] font-bold transition-interactive cursor-pointer select-none border touch-manipulation;
+    transform: translateY(0) scale(1);
+    will-change: transform;
+  }
+  .mel-copy-badge-btn:hover {
+    transform: translateY(-1px) scale(1.03);
+  }
+  .mel-copy-badge-btn:active {
+    transform: translateY(0) scale(0.97);
+  }
+  .mel-copy-badge-btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--primary);
   }
 
-  .motix-copy-badge-btn-active {
-    @apply bg-emerald-600 text-white border-emerald-700 shadow-2xs;
+  .mel-copy-badge-btn-active {
+    @apply shadow-2xs;
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+    border-color: var(--border);
   }
 
-  .motix-copy-badge-btn-inactive {
-    @apply bg-[#fff3ed] text-[#f4581f] border-[#fed5c2] hover:bg-[#f4581f] hover:text-white;
+  .mel-copy-badge-btn-inactive {
+    @apply transition-interactive;
+    background-color: var(--badge-bg);
+    color: var(--badge-text);
+    border-color: var(--badge-border);
+  }
+  .mel-copy-badge-btn-inactive:hover {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    border-color: var(--primary);
   }
 
-  .motix-copy-icon-btn {
-    @apply relative inline-flex items-center justify-center rounded-md transition-interactive cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f4581f];
+  .mel-copy-icon-btn {
+    @apply relative inline-flex items-center justify-center rounded-md transition-interactive cursor-pointer select-none touch-manipulation;
+  }
+  .mel-copy-icon-btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--primary);
   }
 
-  .motix-copy-icon-xs {
+  .mel-copy-icon-xs {
     @apply p-1 w-6 h-6;
   }
 
-  .motix-copy-icon-sm {
+  .mel-copy-icon-sm {
     @apply p-1.5 w-7 h-7;
   }
 
-  .motix-copy-icon-btn-active {
-    @apply bg-emerald-600 text-white shadow-2xs scale-105;
+  .mel-copy-icon-btn-active {
+    @apply shadow-2xs scale-105;
+    background-color: var(--accent);
+    color: var(--accent-foreground);
   }
 
-  .motix-copy-icon-btn-ghost {
+  .mel-copy-icon-btn-ghost {
     @apply text-white/80 hover:text-white hover:bg-white/20;
   }
 
-  .motix-copy-icon-btn-default {
-    @apply text-slate-500 hover:text-[#f4581f] hover:bg-[#fff3ed];
+  .mel-copy-icon-btn-default {
+    @apply transition-interactive;
+    color: var(--muted-foreground);
+  }
+  .mel-copy-icon-btn-default:hover {
+    color: var(--primary);
+    background-color: var(--surface-alt);
   }
 
-  .motix-copy-toast-badge {
-    @apply absolute -top-7 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded bg-emerald-700 text-white text-[9px] font-black uppercase tracking-wider shadow-md pointer-events-none whitespace-nowrap;
+  .mel-copy-toast-badge {
+    @apply absolute -top-7 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider shadow-md pointer-events-none whitespace-nowrap;
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  /* ==========================================================================
+     Navigation Theme Selector (ThemeSelector)
+     ========================================================================== */
+  .mel-theme-selector {
+    @apply relative shrink-0;
+  }
+
+  .mel-theme-selector-trigger {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-2 min-h-10 rounded-xl border-2 text-xs font-bold transition-interactive cursor-pointer shadow-2xs select-none touch-manipulation;
+    background-color: var(--surface);
+    border-color: var(--border);
+    color: var(--foreground);
+  }
+  .mel-theme-selector-trigger:hover {
+    border-color: var(--primary);
+  }
+  .mel-theme-selector-trigger:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--primary);
+  }
+
+  .mel-theme-selector-trigger-icon {
+    @apply flex items-center justify-center shrink-0;
+  }
+
+  .mel-theme-selector-swatches {
+    @apply flex items-center shrink-0;
+  }
+
+  .mel-theme-selector-label {
+    @apply text-xs font-bold tracking-tight;
+    color: var(--foreground);
+  }
+
+  .mel-theme-selector-menu {
+    @apply absolute right-0 top-full mt-2 w-72 sm:w-80 rounded-2xl border-2 shadow-xl p-1.5 z-50 flex flex-col gap-1 opacity-0 invisible pointer-events-none;
+    background-color: var(--surface);
+    border-color: var(--border);
+    color: var(--foreground);
+    transform: translateY(-8px) scale(0.96);
+    transition: opacity var(--duration-default, 800ms) var(--ease-default, cubic-bezier(0.16, 1, 0.3, 1)),
+      transform var(--duration-default, 800ms) var(--ease-default, cubic-bezier(0.16, 1, 0.3, 1)),
+      visibility var(--duration-default, 800ms) var(--ease-default, cubic-bezier(0.16, 1, 0.3, 1));
+  }
+
+  .mel-theme-selector-menu-open {
+    @apply opacity-100 visible pointer-events-auto;
+    transform: translateY(0) scale(1);
+  }
+
+  .mel-theme-selector-menu-header {
+    @apply px-3 py-2 border-b flex items-center justify-between;
+    border-bottom-color: var(--border);
+  }
+
+  .mel-theme-selector-list {
+    @apply space-y-1 py-1;
+  }
+
+  .mel-theme-selector-item {
+    @apply w-full px-3 py-2.5 rounded-xl flex items-center justify-between gap-2 cursor-pointer transition-interactive select-none border border-transparent min-h-11;
+    color: var(--foreground);
+  }
+  .mel-theme-selector-item:hover {
+    background-color: var(--surface-hover);
+    border-color: var(--border);
+  }
+  .mel-theme-selector-item:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--primary);
+  }
+
+  .mel-theme-selector-item-active {
+    background-color: var(--surface-alt);
+    border-color: var(--border);
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  }
+
+  .mel-theme-selector-item-content {
+    @apply flex items-center gap-2.5 min-w-0;
+  }
+
+  .mel-theme-selector-chips {
+    @apply flex items-center -space-x-1 shrink-0 p-1 rounded-md border;
+    background-color: var(--surface);
+    border-color: var(--border);
+  }
+
+  .mel-theme-selector-chip {
+    @apply w-3 h-3 rounded-full shrink-0;
+    box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.25);
+  }
+
+  .mel-theme-selector-info {
+    @apply min-w-0 text-left;
+  }
+
+  .mel-theme-selector-item-title-row {
+    @apply flex items-center gap-1.5;
+  }
+
+  .mel-theme-selector-item-name {
+    @apply text-xs font-bold truncate block;
+    color: var(--foreground);
+  }
+
+  .mel-theme-selector-item-badge {
+    @apply text-[10px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded border;
+    background-color: var(--badge-bg);
+    color: var(--badge-text);
+    border-color: var(--badge-border);
+  }
+
+  .mel-theme-selector-item-desc {
+    @apply text-[10px] line-clamp-1 block;
+    color: var(--muted-foreground);
+  }
+
+  .mel-theme-selector-check {
+    @apply w-5 h-5 rounded-full flex items-center justify-center shrink-0 shadow-2xs ml-2;
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  .mel-theme-selector-menu-footer {
+    @apply px-3 py-2 border-t text-center;
+    border-top-color: var(--border);
   }
 }

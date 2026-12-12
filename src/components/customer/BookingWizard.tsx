@@ -11,7 +11,7 @@
  * Conforms to W3C specifications for multi-step forms, landmarks, and live status messaging.
  */
 
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import Image from 'next/image';
 import {
   AutomotiveService,
@@ -37,20 +37,60 @@ import {
   RotateCcw,
   Banknote,
   MapPin,
+  CalendarDays,
+  Info,
 } from 'lucide-react';
 
-interface SelectableCalendarDate {
-  dateIsoString: string;
-  weekdayAbbreviated: string;
-  monthAndDayFormatted: string;
+/**
+ * Safely formats a Date object into a YYYY-MM-DD local timezone string.
+ * Avoids ISO UTC day-shift anomalies across midnight in UTC+8 (Philippines).
+ */
+function toLocalIsoDateString(date: Date): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
 }
+
+const MONTH_NAMES = [
+  { en: 'January', fil: 'Enero' },
+  { en: 'February', fil: 'Pebrero' },
+  { en: 'March', fil: 'Marso' },
+  { en: 'April', fil: 'Abril' },
+  { en: 'May', fil: 'Mayo' },
+  { en: 'June', fil: 'Hunyo' },
+  { en: 'July', fil: 'Hulyo' },
+  { en: 'August', fil: 'Agosto' },
+  { en: 'September', fil: 'Setyembre' },
+  { en: 'October', fil: 'Oktubre' },
+  { en: 'November', fil: 'Nobyembre' },
+  { en: 'December', fil: 'Disyembre' },
+];
+
+const WEEKDAY_NAMES = [
+  { short: 'Lin', en: 'Sun', full: 'Linggo (Sunday)' },
+  { short: 'Lun', en: 'Mon', full: 'Lunes (Monday)' },
+  { short: 'Mar', en: 'Tue', full: 'Martes (Tuesday)' },
+  { short: 'Miy', en: 'Wed', full: 'Miyerkules (Wednesday)' },
+  { short: 'Huw', en: 'Thu', full: 'Huwebes (Thursday)' },
+  { short: 'Biy', en: 'Fri', full: 'Biyernes (Friday)' },
+  { short: 'Sab', en: 'Sat', full: 'Sabado (Saturday)' },
+];
 
 export interface BookingWizardProps {
   initialServiceId?: string;
+  initialStep?: number;
+  onClose?: () => void;
+  isModal?: boolean;
 }
 
-export default function BookingWizard({ initialServiceId }: BookingWizardProps = {}) {
-  const [currentWizardStep, setCurrentWizardStep] = useState<number>(1);
+export default function BookingWizard({
+  initialServiceId,
+  initialStep = 1,
+  onClose,
+  isModal = false,
+}: BookingWizardProps = {}) {
+  const [currentWizardStep, setCurrentWizardStep] = useState<number>(initialStep);
   const [
     selectedAutomotiveService,
     setSelectedAutomotiveService,
@@ -59,25 +99,42 @@ export default function BookingWizard({ initialServiceId }: BookingWizardProps =
       const match = CATALOG_AUTOMOTIVE_SERVICES.find((s) => s.id === initialServiceId);
       if (match) return match;
     }
-    return CATALOG_AUTOMOTIVE_SERVICES[0];
+    const heavyPmsMatch = CATALOG_AUTOMOTIVE_SERVICES.find((s) => s.id === 'service-heavy-pms');
+    return heavyPmsMatch || CATALOG_AUTOMOTIVE_SERVICES[0];
   });
 
   const [prevInitialServiceId, setPrevInitialServiceId] = useState<string | undefined>(initialServiceId);
+  const [prevInitialStep, setPrevInitialStep] = useState<number | undefined>(initialStep);
 
-  if (initialServiceId !== prevInitialServiceId) {
-    setPrevInitialServiceId(initialServiceId);
-    if (initialServiceId) {
-      const match = CATALOG_AUTOMOTIVE_SERVICES.find((s) => s.id === initialServiceId);
-      if (match) {
-        setSelectedAutomotiveService(match);
-      }
-    }
-  }
+  // Today date reference at 00:00:00 local time
+  const todayDateObj = useMemo(() => {
+    const d = new Date();
+    d.setHours(0, 0, 0, 0);
+    return d;
+  }, []);
 
-  // Today in YYYY-MM-DD
-  const defaultCurrentDateString = new Date().toISOString().split('T')[0];
+  // 1-Year maximum reservation boundary (365 days out)
+  const maxSelectableDateObj = useMemo(() => {
+    const d = new Date(todayDateObj);
+    d.setDate(d.getDate() + 365);
+    return d;
+  }, [todayDateObj]);
+
+  const todayIsoString = useMemo(
+    () => toLocalIsoDateString(todayDateObj),
+    [todayDateObj]
+  );
+
   const [selectedCalendarDateIso, setSelectedCalendarDateIso] =
-    useState<string>(defaultCurrentDateString);
+    useState<string>(() => toLocalIsoDateString(new Date()));
+
+  // Calendar View month & year (Google Calendar interactive navigation)
+  const [calendarViewYear, setCalendarViewYear] = useState<number>(() =>
+    new Date().getFullYear()
+  );
+  const [calendarViewMonth, setCalendarViewMonth] = useState<number>(() =>
+    new Date().getMonth()
+  );
   const [
     chosenAppointmentTimeSlot,
     setChosenAppointmentTimeSlot,
@@ -113,29 +170,186 @@ export default function BookingWizard({ initialServiceId }: BookingWizardProps =
     setConfirmedAppointmentReferenceId,
   ] = useState<string | null>(null);
 
-  // Generate the next 7 business dates
-  const selectableCalendarDates: SelectableCalendarDate[] = Array.from(
-    { length: 7 },
-    (_, dayOffsetIndex) => {
-      const prospectiveDate = new Date();
-      prospectiveDate.setDate(prospectiveDate.getDate() + dayOffsetIndex);
+  // Synchronize internal state when props change across trigger invocations
+  if (initialServiceId !== prevInitialServiceId || initialStep !== prevInitialStep) {
+    setPrevInitialServiceId(initialServiceId);
+    setPrevInitialStep(initialStep);
+    if (initialServiceId) {
+      const match = CATALOG_AUTOMOTIVE_SERVICES.find((s) => s.id === initialServiceId);
+      if (match) {
+        setSelectedAutomotiveService(match);
+      }
+    } else {
+      const heavyPmsMatch = CATALOG_AUTOMOTIVE_SERVICES.find((s) => s.id === 'service-heavy-pms');
+      setSelectedAutomotiveService(heavyPmsMatch || CATALOG_AUTOMOTIVE_SERVICES[0]);
+    }
+    if (initialStep !== undefined) {
+      setCurrentWizardStep(initialStep);
+    }
+    setBookingValidationErrorMessage(null);
+    setConfirmedAppointmentReferenceId(null);
+  }
 
-      const dateIsoString = prospectiveDate.toISOString().split('T')[0];
-      const weekdayAbbreviated = prospectiveDate.toLocaleDateString('en-US', {
-        weekday: 'short',
-      });
-      const monthAndDayFormatted = prospectiveDate.toLocaleDateString('en-US', {
-        month: 'short',
-        day: 'numeric',
-      });
+  // Calendar month boundary navigation guards
+  const canNavigateToPrevMonth =
+    calendarViewYear > todayDateObj.getFullYear() ||
+    (calendarViewYear === todayDateObj.getFullYear() &&
+      calendarViewMonth > todayDateObj.getMonth());
+
+  const canNavigateToNextMonth =
+    calendarViewYear < maxSelectableDateObj.getFullYear() ||
+    (calendarViewYear === maxSelectableDateObj.getFullYear() &&
+      calendarViewMonth < maxSelectableDateObj.getMonth());
+
+  const handlePrevMonth = () => {
+    if (!canNavigateToPrevMonth) return;
+    if (calendarViewMonth === 0) {
+      setCalendarViewYear((prev) => prev - 1);
+      setCalendarViewMonth(11);
+    } else {
+      setCalendarViewMonth((prev) => prev - 1);
+    }
+  };
+
+  const handleNextMonth = () => {
+    if (!canNavigateToNextMonth) return;
+    if (calendarViewMonth === 11) {
+      setCalendarViewYear((prev) => prev + 1);
+      setCalendarViewMonth(0);
+    } else {
+      setCalendarViewMonth((prev) => prev + 1);
+    }
+  };
+
+  const handleJumpToToday = () => {
+    const now = new Date();
+    setCalendarViewYear(now.getFullYear());
+    setCalendarViewMonth(now.getMonth());
+    setSelectedCalendarDateIso(toLocalIsoDateString(now));
+    setChosenAppointmentTimeSlot(null);
+  };
+
+  const handleSelectDate = (dateIso: string) => {
+    setSelectedCalendarDateIso(dateIso);
+    setChosenAppointmentTimeSlot(null);
+  };
+
+  const handleQuickChipSelect = (offsetDays: number) => {
+    const target = new Date(todayDateObj);
+    target.setDate(target.getDate() + offsetDays);
+    setCalendarViewYear(target.getFullYear());
+    setCalendarViewMonth(target.getMonth());
+    setSelectedCalendarDateIso(toLocalIsoDateString(target));
+    setChosenAppointmentTimeSlot(null);
+  };
+
+  // Quick 1-tap booking shortcuts
+  const quickDateChips = useMemo(() => {
+    const dayOfWeek = todayDateObj.getDay();
+    const daysUntilSaturday = dayOfWeek === 6 ? 7 : 6 - dayOfWeek;
+
+    const candidateChips = [
+      { label: 'Ngayon (Today)', offsetDays: 0 },
+      { label: 'Bukas (Tomorrow)', offsetDays: 1 },
+      { label: 'Sa Sabado (Sat)', offsetDays: daysUntilSaturday },
+      { label: '+1 Linggo (Next Wk)', offsetDays: 7 },
+      { label: '+1 Buwan (+30 Days)', offsetDays: 30 },
+    ];
+
+    return candidateChips.filter(
+      (chip, idx, self) =>
+        idx === self.findIndex((c) => c.offsetDays === chip.offsetDays)
+    );
+  }, [todayDateObj]);
+
+  // Google Calendar 7xN Day Grid generator for the active month view
+  const calendarDaysInGrid = useMemo(() => {
+    const firstDayOfWeek = new Date(
+      calendarViewYear,
+      calendarViewMonth,
+      1
+    ).getDay();
+    const totalDaysInMonth = new Date(
+      calendarViewYear,
+      calendarViewMonth + 1,
+      0
+    ).getDate();
+
+    const blankLeadingCells = Array.from({ length: firstDayOfWeek }, (_, idx) => ({
+      key: `blank-${idx}`,
+      dayNumber: null,
+      isoString: '',
+      isPast: false,
+      isBeyondMax: false,
+      isToday: false,
+      isSelected: false,
+      isDisabled: true,
+    }));
+
+    const dateCells = Array.from({ length: totalDaysInMonth }, (_, idx) => {
+      const dayNumber = idx + 1;
+      const dateInstance = new Date(
+        calendarViewYear,
+        calendarViewMonth,
+        dayNumber
+      );
+      dateInstance.setHours(0, 0, 0, 0);
+      const isoString = toLocalIsoDateString(dateInstance);
+      const isPast = dateInstance.getTime() < todayDateObj.getTime();
+      const isBeyondMax = dateInstance.getTime() > maxSelectableDateObj.getTime();
+      const isToday = isoString === todayIsoString;
+      const isSelected = isoString === selectedCalendarDateIso;
+      const isDisabled = isPast || isBeyondMax;
 
       return {
-        dateIsoString,
-        weekdayAbbreviated,
-        monthAndDayFormatted,
+        key: isoString,
+        dayNumber,
+        isoString,
+        isPast,
+        isBeyondMax,
+        isToday,
+        isSelected,
+        isDisabled,
       };
+    });
+
+    return [...blankLeadingCells, ...dateCells];
+  }, [
+    calendarViewYear,
+    calendarViewMonth,
+    selectedCalendarDateIso,
+    todayDateObj,
+    maxSelectableDateObj,
+    todayIsoString,
+  ]);
+
+  const daysDifferenceFromToday = useMemo(() => {
+    try {
+      const [y, m, d] = selectedCalendarDateIso.split('-').map(Number);
+      const selected = new Date(y, m - 1, d);
+      selected.setHours(0, 0, 0, 0);
+      return Math.round(
+        (selected.getTime() - todayDateObj.getTime()) / (1000 * 60 * 60 * 24)
+      );
+    } catch {
+      return 0;
     }
-  );
+  }, [selectedCalendarDateIso, todayDateObj]);
+
+  const formattedSelectedDateDisplay = useMemo(() => {
+    try {
+      const [y, m, d] = selectedCalendarDateIso.split('-').map(Number);
+      const selected = new Date(y, m - 1, d);
+      return selected.toLocaleDateString('en-PH', {
+        weekday: 'long',
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric',
+      });
+    } catch {
+      return selectedCalendarDateIso;
+    }
+  }, [selectedCalendarDateIso]);
 
   const handleAdvanceToNextStep = () => {
     setBookingValidationErrorMessage(null);
@@ -153,21 +367,17 @@ export default function BookingWizard({ initialServiceId }: BookingWizardProps =
     if (currentWizardStep === 3) {
       if (
         !customerContactDetails.customerFullName.trim() ||
-        !customerContactDetails.customerPhoneNumber.trim() ||
-        !customerContactDetails.customerEmailAddress.trim()
+        !customerContactDetails.customerPhoneNumber.trim()
       ) {
         setBookingValidationErrorMessage(
-          'Pakikompleto ang Pangalan, Mobile Number, at Email para sa resibo at paalala.'
+          'Pakikompleto ang Pangalan at Mobile Number para sa kumpirmasyon at SMS paalala.'
         );
         return;
       }
 
-      if (
-        !customerVehicleDetails.manufacturerMake.trim() ||
-        !customerVehicleDetails.modelName.trim()
-      ) {
+      if (!customerVehicleDetails.manufacturerMake.trim()) {
         setBookingValidationErrorMessage(
-          'Pakilagay ang Brand/Make at Model ng iyong sasakyan (e.g. Toyota Vios, Mitsubishi Montero).'
+          'Pakilagay ang Brand/Make ng iyong sasakyan (e.g. Toyota, Mitsubishi, Honda).'
         );
         return;
       }
@@ -215,10 +425,10 @@ export default function BookingWizard({ initialServiceId }: BookingWizardProps =
     return (
       <section
         aria-labelledby="booking-confirmation-heading"
-        className="max-w-xl mx-auto bg-white rounded-3xl p-6 sm:p-8 border-2 border-emerald-500/30 shadow-xl text-center space-y-5"
+        className="max-w-xl mx-auto mel-booking-confirmed-card shadow-xl"
       >
         <div
-          className="w-16 h-16 mx-auto bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center border-2 border-emerald-200"
+          className="mel-booking-confirmed-icon-box"
           aria-hidden="true"
         >
           <CheckCircle2 className="w-10 h-10" />
@@ -226,85 +436,89 @@ export default function BookingWizard({ initialServiceId }: BookingWizardProps =
 
         <div>
           <span className="text-xs uppercase font-extrabold tracking-wider text-emerald-800 bg-emerald-100 px-3.5 py-1 rounded-full border border-emerald-300">
-            Naka-Reserve na ang Inyong Bay · Confirmed
+            Naka-Reserve na ang Garahe · Confirmed
           </span>
           <h2
             id="booking-confirmation-heading"
-            className="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-3 tracking-tight"
+            className="mel-booking-confirmed-title mt-3"
           >
             Confirmed ang Inyong Appointment!
           </h2>
-          <p className="text-sm text-gray-600 mt-1.5 leading-relaxed">
-            Ipinadala na ang confirmation receipt, map directions, at paalala sa{' '}
+          <p className="mel-booking-confirmed-subtitle">
+            Ipinadala na ang confirmation details at paalala via SMS sa{' '}
             <strong className="text-gray-900 font-bold">
-              {customerContactDetails.customerEmailAddress}
+              {customerContactDetails.customerPhoneNumber}
             </strong>.
           </p>
         </div>
 
         {/* Appointment Summary Card */}
-        <div className="bg-slate-50 rounded-2xl p-5 text-left space-y-3 text-sm border-2 border-slate-200">
-          <div className="flex justify-between items-start gap-3">
-            <span className="text-gray-600 font-medium text-xs">Serbisyo / Service</span>
-            <span className="font-bold text-gray-900 text-right">
+        <div className="mel-booking-confirmed-details">
+          <div className="mel-booking-confirmed-row">
+            <span className="mel-booking-confirmed-label">Serbisyo / Service</span>
+            <span className="mel-booking-confirmed-value text-right">
               {selectedAutomotiveService?.name}
             </span>
           </div>
 
-          <div className="flex justify-between items-center">
-            <span className="text-gray-600 font-medium text-xs">Petsa at Oras / Schedule</span>
-            <span className="font-bold text-gray-900">
-              {selectedCalendarDateIso} ({chosenAppointmentTimeSlot?.formattedDisplayLabel})
+          <div className="mel-booking-confirmed-row">
+            <span className="mel-booking-confirmed-label">Petsa at Oras / Schedule</span>
+            <span className="mel-booking-confirmed-value">
+              {formattedSelectedDateDisplay} ({chosenAppointmentTimeSlot?.formattedDisplayLabel})
             </span>
           </div>
 
-          <div className="flex justify-between items-center">
-            <span className="text-gray-600 font-medium text-xs">Sasakyan / Vehicle</span>
-            <span className="font-bold text-gray-900">
-              {customerVehicleDetails.modelYear}{' '}
-              {customerVehicleDetails.manufacturerMake}{' '}
-              {customerVehicleDetails.modelName}
+          <div className="mel-booking-confirmed-row">
+            <span className="mel-booking-confirmed-label">Sasakyan / Vehicle</span>
+            <span className="mel-booking-confirmed-value">
+              {[
+                customerVehicleDetails.modelYear,
+                customerVehicleDetails.manufacturerMake,
+                customerVehicleDetails.modelName,
+              ]
+                .filter(Boolean)
+                .join(' ')}
               {customerVehicleDetails.licensePlateNumber && (
-                <span className="ml-1 text-slate-700 bg-slate-200 px-1.5 py-0.5 rounded text-xs font-mono">
+                <span className="mel-review-plate-badge ml-1.5">
                   {customerVehicleDetails.licensePlateNumber}
                 </span>
               )}
             </span>
           </div>
 
-          <div className="flex justify-between items-center">
-            <span className="text-gray-600 font-medium text-xs">Tinatayang Bayarin / Estimated</span>
-            <span className="font-extrabold text-[#f4581f] text-base">
+          <div className="mel-booking-confirmed-row">
+            <span className="mel-booking-confirmed-label">Tinatayang Bayarin / Estimated</span>
+            <span className="mel-booking-confirmed-price">
               ₱{selectedAutomotiveService?.estimatedPriceInPhp.toLocaleString('en-PH')}
             </span>
           </div>
 
-          <div className="flex justify-between items-center border-t border-gray-300 pt-3 text-xs">
-            <span className="text-gray-600 font-semibold">Booking Reference Code</span>
-            <span className="font-mono font-extrabold text-[#f4581f] text-sm bg-[#fff3ed] px-2 py-0.5 rounded border border-[#fed5c2]">
+          <div className="mel-booking-confirmed-row-border">
+            <span className="mel-booking-confirmed-label font-semibold">Booking Reference Code</span>
+            <span className="mel-booking-confirmed-code">
               {confirmedAppointmentReferenceId}
             </span>
           </div>
         </div>
 
         {/* Local Driver Reminders */}
-        <div className="bg-[#fff3ed] border border-[#fed5c2] rounded-2xl p-4 text-left text-xs text-[#333235] space-y-1.5">
-          <p className="font-bold flex items-center gap-1.5 text-[#333235]">
-            <MapPin className="w-4 h-4 text-[#f4581f] shrink-0" aria-hidden="true" />
+        <div className="mel-booking-confirmed-reminders">
+          <p className="mel-booking-confirmed-reminders-title">
+            <MapPin className="w-4 h-4 text-[#CE7F20] shrink-0" aria-hidden="true" />
             Paalala para sa araw ng inyong appointment:
           </p>
-          <ul className="list-disc pl-5 space-y-1 text-[#333235]/90 leading-relaxed">
-            <li>Dumating 10–15 minuto bago ang inyong oras upang maipasok agad sa naka-reserve na bay.</li>
+          <ul className="mel-booking-confirmed-reminders-list">
+            <li>Dumating 10–15 minuto bago ang inyong oras upang maipasok agad sa garahe.</li>
             <li>Ipakita lamang ang Booking Code o sabihin ang inyong pangalan sa front desk.</li>
             <li>Bayad sa talyer pagkatapos ng gawa: Tumatanggap ng <strong>GCash, Maya, Debit/Credit Card, at Cash</strong>.</li>
           </ul>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-3 pt-2">
+        <div className="mel-booking-confirmed-actions">
           <button
             type="button"
             onClick={() => window.print()}
-            className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl border-2 border-gray-300 text-sm font-bold text-gray-800 hover:bg-gray-100 transition-interactive cursor-pointer hover:scale-[1.01] active:scale-[0.99]"
+            className="mel-booking-btn-print"
           >
             <Printer className="w-4 h-4 text-gray-600" aria-hidden="true" />
             <span>I-print ang Resibo</span>
@@ -315,11 +529,20 @@ export default function BookingWizard({ initialServiceId }: BookingWizardProps =
               setConfirmedAppointmentReferenceId(null);
               setCurrentWizardStep(1);
             }}
-            className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#f4581f] text-white text-sm font-bold hover:bg-[#dc450e] active:bg-[#c43c0c] transition-interactive shadow-md shadow-[#f4581f]/20 cursor-pointer hover:scale-[1.01] active:scale-[0.99]"
+            className="mel-booking-btn-reset"
           >
             <RotateCcw className="w-4 h-4" aria-hidden="true" />
             <span>Magpa-schedule ng Ibang Kotse</span>
           </button>
+          {onClose && (
+            <button
+              type="button"
+              onClick={onClose}
+              className="mel-booking-btn-close"
+            >
+              <span>Isara (Done)</span>
+            </button>
+          )}
         </div>
       </section>
     );
@@ -333,33 +556,34 @@ export default function BookingWizard({ initialServiceId }: BookingWizardProps =
   ];
 
   return (
-    <div id="booking-wizard-card" className="max-w-2xl mx-auto bg-white rounded-3xl border-2 border-gray-200/90 shadow-xl overflow-hidden">
+    <div id="booking-wizard-card" className="mel-wizard-card">
       {/* Header Landmark */}
-      <header className="px-5 sm:px-6 py-5 bg-gradient-to-b from-slate-50 to-white border-b-2 border-gray-100">
-        <div className="flex items-center justify-between mb-4">
-          <div className="flex items-center gap-3">
-            <div className="relative w-12 h-12 rounded-xl overflow-hidden shadow-sm border border-gray-300 bg-black shrink-0">
+      <header className="mel-wizard-card-header">
+        <div className="mel-wizard-card-header-top">
+          <div className="mel-wizard-brand">
+            <div className="mel-wizard-logo">
               <Image
                 src="/logo.jpg"
                 alt="Mel Gives Car Solution shop emblem"
                 fill
+                sizes="48px"
                 className="object-cover"
                 priority
               />
             </div>
             <div>
-              <h2 className="font-extrabold text-gray-900 text-lg sm:text-xl leading-tight">
+              <h2 className="mel-wizard-card-title">
                 Mel Gives Car Solution
               </h2>
-              <p className="text-xs text-gray-600 font-medium flex items-center gap-1">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#f4581f]" aria-hidden="true" />
-                <span>Alagang Mekaniko · Dedicated 1-Car, 1-Bay Reservation</span>
+              <p className="mel-wizard-card-subtitle">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#607938]" aria-hidden="true" />
+                <span>Alagang Mekaniko · Pribadong 1-Car Garahe</span>
               </p>
             </div>
           </div>
 
           <div className="text-right">
-            <span className="text-xs font-bold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200">
+            <span className="mel-wizard-step-badge">
               Hakbang {currentWizardStep} / 4
             </span>
           </div>
@@ -376,18 +600,20 @@ export default function BookingWizard({ initialServiceId }: BookingWizardProps =
               return (
                 <li key={stepTitle} className="space-y-1">
                   <div
-                    className={`h-2 rounded-full transition-all duration-300 ${
-                      isCompletedStep || isCurrentStep ? 'bg-[#f4581f]' : 'bg-gray-200'
+                    className={`mel-wizard-progress-bar ${
+                      isCompletedStep || isCurrentStep
+                        ? 'mel-wizard-progress-bar-active'
+                        : 'mel-wizard-progress-bar-inactive'
                     }`}
                     aria-hidden="true"
                   />
                   <span
-                    className={`text-[10px] sm:text-xs block truncate font-semibold ${
+                    className={`mel-wizard-step-label ${
                       isCurrentStep
-                        ? 'text-[#f4581f] font-extrabold'
+                        ? 'mel-wizard-step-label-active'
                         : isCompletedStep
-                        ? 'text-gray-800'
-                        : 'text-gray-400'
+                        ? 'mel-wizard-step-label-completed'
+                        : 'mel-wizard-step-label-pending'
                     }`}
                   >
                     {stepTitle}
@@ -400,11 +626,11 @@ export default function BookingWizard({ initialServiceId }: BookingWizardProps =
       </header>
 
       {/* Main Form Body */}
-      <div className="p-5 sm:p-6">
+      <div className="mel-wizard-body">
         {bookingValidationErrorMessage && (
           <div
             role="alert"
-            className="mb-4 flex items-center gap-2 p-3 text-sm text-red-800 bg-red-50 border-2 border-red-300 rounded-xl font-medium"
+            className="mel-wizard-alert"
           >
             <AlertTriangle className="w-4 h-4 shrink-0 text-red-600" aria-hidden="true" />
             <span>{bookingValidationErrorMessage}</span>
@@ -425,48 +651,181 @@ export default function BookingWizard({ initialServiceId }: BookingWizardProps =
         {currentWizardStep === 2 && (
           <div className="space-y-5">
             <fieldset className="border-0 p-0 m-0">
-              <legend className="text-sm font-bold text-gray-900 mb-1 flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-[#f4581f]" aria-hidden="true" />
-                <span>Hakbang 2: Choose an Appointment Date / Piliin ang Araw</span>
+              <legend className="text-sm font-bold text-[#533416] mb-1 flex items-center gap-2">
+                <Calendar className="w-4 h-4 text-[#CE7F20]" aria-hidden="true" />
+                <span>Hakbang 2: Choose an Appointment Date / Piliin ang Araw (Up to 1 Year Ahead)</span>
               </legend>
               <p className="text-xs text-gray-600 mb-3">
-                Select your preferred day. Booked slots are strictly locked to prevent waiting or long queues.
+                Pumili ng araw mula ngayon hanggang sa susunod na 365 na araw. Naka-lock ang oras upang matiyak na walang singitan sa talyer.
               </p>
 
-              <div
-                role="group"
-                aria-label="Upcoming calendar dates"
-                className="flex gap-2 overflow-x-auto pb-2 scrollbar-none"
-              >
-                {selectableCalendarDates.map((calendarDate) => {
-                  const isDateSelected =
-                    selectedCalendarDateIso === calendarDate.dateIsoString;
+              {/* Google Calendar-Style 1-Year Date Picker */}
+              <div className="mel-calendar-container" aria-label="Appointment date selector">
+                {/* Quick Date Shortcut Chips */}
+                <div
+                  role="group"
+                  aria-label="Quick date options"
+                  className="mel-calendar-quick-chips"
+                >
+                  <span className="text-xs font-bold text-(--muted-foreground) shrink-0 flex items-center gap-1 mr-1">
+                    <CalendarDays className="w-3.5 h-3.5 text-[#CE7F20]" aria-hidden="true" />
+                    <span>Quick:</span>
+                  </span>
+                  {quickDateChips.map((chip) => {
+                    const chipTarget = new Date(todayDateObj);
+                    chipTarget.setDate(chipTarget.getDate() + chip.offsetDays);
+                    const chipIso = toLocalIsoDateString(chipTarget);
+                    const isChipActive = selectedCalendarDateIso === chipIso;
 
-                  return (
+                    return (
+                      <button
+                        key={chip.label}
+                        type="button"
+                        aria-pressed={isChipActive}
+                        onClick={() => handleQuickChipSelect(chip.offsetDays)}
+                        className={`mel-calendar-chip-btn ${
+                          isChipActive
+                            ? 'mel-calendar-chip-btn-active'
+                            : 'mel-calendar-chip-btn-inactive'
+                        }`}
+                      >
+                        <span>{chip.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Calendar Month & Navigation Header */}
+                <div className="mel-calendar-header">
+                  <div className="flex items-baseline gap-2">
+                    <h4 className="text-sm sm:text-base font-extrabold text-(--foreground)">
+                      {MONTH_NAMES[calendarViewMonth].en} {calendarViewYear}
+                    </h4>
+                    <span className="text-xs font-semibold text-(--muted-foreground)">
+                      ({MONTH_NAMES[calendarViewMonth].fil})
+                    </span>
+                  </div>
+
+                  <div className="mel-calendar-nav-group">
                     <button
-                      key={calendarDate.dateIsoString}
                       type="button"
-                      aria-pressed={isDateSelected}
-                      aria-label={`${calendarDate.weekdayAbbreviated}, ${calendarDate.monthAndDayFormatted}`}
-                      onClick={() => {
-                        setSelectedCalendarDateIso(calendarDate.dateIsoString);
-                        setChosenAppointmentTimeSlot(null);
-                      }}
-                      className={`flex flex-col items-center py-2.5 px-3.5 rounded-2xl border-2 text-xs min-w-[76px] transition-interactive cursor-pointer hover:scale-[1.02] active:scale-[0.98] shrink-0 select-none focus:outline-none focus-visible:ring-3 focus-visible:ring-[#f4581f] focus-visible:ring-offset-2 ${
-                        isDateSelected
-                          ? 'bg-[#f4581f] border-[#f4581f] text-white font-bold shadow-md shadow-[#f4581f]/25'
-                          : 'bg-white border-gray-200 text-gray-800 hover:border-[#f4581f]'
-                      }`}
+                      onClick={handleJumpToToday}
+                      className="mel-calendar-today-btn"
+                      title="Tumalon pabalik sa kasalukuyang buwan at araw"
                     >
-                      <span className="uppercase text-[11px] font-semibold opacity-90">
-                        {calendarDate.weekdayAbbreviated}
-                      </span>
-                      <span className="text-sm font-extrabold mt-0.5">
-                        {calendarDate.monthAndDayFormatted}
-                      </span>
+                      Ngayon (Today)
                     </button>
-                  );
-                })}
+                    <button
+                      type="button"
+                      onClick={handlePrevMonth}
+                      disabled={!canNavigateToPrevMonth}
+                      aria-label="Nakaraang buwan (Previous month)"
+                      className="mel-calendar-nav-btn"
+                    >
+                      <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleNextMonth}
+                      disabled={!canNavigateToNextMonth}
+                      aria-label="Susunod na buwan (Next month)"
+                      className="mel-calendar-nav-btn"
+                    >
+                      <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Weekday Labels Header */}
+                <div className="mel-calendar-weekdays" role="row">
+                  {WEEKDAY_NAMES.map((weekday) => (
+                    <div
+                      key={weekday.en}
+                      role="columnheader"
+                      aria-label={weekday.full}
+                      className="mel-calendar-weekday"
+                    >
+                      <span className="sm:hidden">{weekday.en.slice(0, 2)}</span>
+                      <span className="hidden sm:inline">{weekday.short} / {weekday.en}</span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Days Grid */}
+                <div
+                  role="grid"
+                  aria-label={`${MONTH_NAMES[calendarViewMonth].en} ${calendarViewYear} calendar`}
+                  className="mel-calendar-grid"
+                >
+                  {calendarDaysInGrid.map((cell) => {
+                    if (cell.dayNumber === null) {
+                      return (
+                        <div
+                          key={cell.key}
+                          className="mel-calendar-day-blank"
+                          aria-hidden="true"
+                        />
+                      );
+                    }
+
+                    return (
+                      <button
+                        key={cell.key}
+                        type="button"
+                        disabled={cell.isDisabled}
+                        aria-label={`${cell.dayNumber} ${MONTH_NAMES[calendarViewMonth].en} ${calendarViewYear}`}
+                        aria-pressed={cell.isSelected}
+                        aria-disabled={cell.isDisabled}
+                        onClick={() => handleSelectDate(cell.isoString)}
+                        className={`mel-calendar-day-btn ${
+                          cell.isSelected
+                            ? 'mel-calendar-day-selected'
+                            : cell.isDisabled
+                            ? 'mel-calendar-day-disabled'
+                            : 'mel-calendar-day-default'
+                        } ${cell.isToday ? 'mel-calendar-day-today' : ''}`}
+                      >
+                        <span className="mel-calendar-day-number">{cell.dayNumber}</span>
+                        {cell.isToday && (
+                          <span className="mel-calendar-day-today-badge">
+                            Ngayon
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Selected Date Summary & Horizon Notice */}
+                <div className="mel-calendar-selected-summary">
+                  <div className="flex items-center gap-2">
+                    <Calendar className="w-4 h-4 text-[#CE7F20] shrink-0" aria-hidden="true" />
+                    <span className="font-semibold text-(--foreground)">
+                      Napiling Petsa: <strong className="font-extrabold text-(--foreground)">{formattedSelectedDateDisplay}</strong>
+                    </span>
+                  </div>
+                  {daysDifferenceFromToday > 0 && (
+                    <span className="text-[11px] font-bold text-(--muted-foreground)">
+                      {daysDifferenceFromToday === 1
+                        ? 'Bukas (Tomorrow)'
+                        : `${daysDifferenceFromToday} araw mula ngayon (${Math.round(daysDifferenceFromToday / 30)} buwan)`}
+                    </span>
+                  )}
+                </div>
+
+                {daysDifferenceFromToday > 60 && (
+                  <div className="mel-calendar-advance-notice">
+                    <Info className="w-4 h-4 text-[#CE7F20] shrink-0 mt-0.5" aria-hidden="true" />
+                    <div>
+                      <p className="font-bold text-xs text-(--foreground)">
+                        Advance Reservation ({daysDifferenceFromToday} araw bago ang gawa)
+                      </p>
+                      <p className="text-[11px] text-(--muted-foreground) mt-0.5 leading-relaxed">
+                        Naka-reserve na ang garahe bay para sa iyong kotse. Magpapadala kami ng SMS paalala at re-verification ng kailangang piyesa 48 oras bago ang inyong takdang araw.
+                      </p>
+                    </div>
+                  </div>
+                )}
               </div>
             </fieldset>
 
@@ -501,73 +860,77 @@ export default function BookingWizard({ initialServiceId }: BookingWizardProps =
         {/* STEP 4: Review and Confirmation */}
         {currentWizardStep === 4 && (
           <div className="space-y-4">
-            <div>
-              <h3 className="text-sm font-bold text-gray-900 uppercase tracking-wide">
+            <div className="mel-review-header">
+              <h3 className="mel-review-title">
                 Hakbang 4: Review Your Booking Details / Kumpirmahin ang Reserbasyon
               </h3>
-              <p className="text-xs text-gray-600 mt-0.5">
-                Pakisuri ang mga detalye bago i-confirm ang inyong bay slot.
+              <p className="mel-review-subtitle">
+                Pakisuri ang mga detalye bago i-confirm ang inyong reservation sa garahe.
               </p>
             </div>
 
-            <div className="bg-slate-50 border-2 border-slate-200 rounded-2xl p-5 space-y-3.5 text-sm">
-              <div className="flex justify-between items-start gap-3 pb-2.5 border-b border-gray-200">
-                <span className="text-gray-600 font-semibold text-xs">Serbisyo / Service</span>
-                <span className="font-bold text-gray-900 text-right">
+            <div className="mel-review-card">
+              <div className="mel-review-row-top">
+                <span className="mel-review-label">Serbisyo / Service</span>
+                <span className="mel-review-value text-right">
                   {selectedAutomotiveService?.name}
                 </span>
               </div>
 
-              <div className="flex justify-between items-center pb-2.5 border-b border-gray-200">
-                <span className="text-gray-600 font-semibold text-xs">Araw at Oras / Window</span>
-                <span className="font-bold text-gray-900">
-                  {selectedCalendarDateIso} ({chosenAppointmentTimeSlot?.formattedDisplayLabel})
+              <div className="mel-review-row">
+                <span className="mel-review-label">Araw at Oras / Window</span>
+                <span className="mel-review-value">
+                  {formattedSelectedDateDisplay} ({chosenAppointmentTimeSlot?.formattedDisplayLabel})
                 </span>
               </div>
 
-              <div className="flex justify-between items-center pb-2.5 border-b border-gray-200">
-                <span className="text-gray-600 font-semibold text-xs">Sasakyan / Vehicle</span>
-                <span className="font-bold text-gray-900">
-                  {customerVehicleDetails.modelYear}{' '}
-                  {customerVehicleDetails.manufacturerMake}{' '}
-                  {customerVehicleDetails.modelName}{' '}
-                  {customerVehicleDetails.licensePlateNumber ? (
-                    <span className="ml-1 text-slate-700 bg-slate-200 px-1.5 py-0.5 rounded text-xs font-mono">
+              <div className="mel-review-row">
+                <span className="mel-review-label">Sasakyan / Vehicle</span>
+                <span className="mel-review-value">
+                  {[
+                    customerVehicleDetails.modelYear,
+                    customerVehicleDetails.manufacturerMake,
+                    customerVehicleDetails.modelName,
+                  ]
+                    .filter(Boolean)
+                    .join(' ')}
+                  {customerVehicleDetails.licensePlateNumber && (
+                    <span className="mel-review-plate-badge ml-1.5">
                       {customerVehicleDetails.licensePlateNumber}
                     </span>
-                  ) : ''}
+                  )}
                 </span>
               </div>
 
               {customerVehicleDetails.currentOdometerKm && (
-                <div className="flex justify-between items-center pb-2.5 border-b border-gray-200">
-                  <span className="text-gray-600 font-semibold text-xs">Odometer Mileage</span>
-                  <span className="font-bold text-gray-900">
+                <div className="mel-review-row">
+                  <span className="mel-review-label">Odometer Mileage</span>
+                  <span className="mel-review-value">
                     {customerVehicleDetails.currentOdometerKm.toLocaleString()} km
                   </span>
                 </div>
               )}
 
-              <div className="flex justify-between items-center pb-2.5 border-b border-gray-200">
-                <span className="text-gray-600 font-semibold text-xs">May-ari / Customer</span>
-                <span className="font-bold text-gray-900">
+              <div className="mel-review-row">
+                <span className="mel-review-label">May-ari / Customer</span>
+                <span className="mel-review-value">
                   {customerContactDetails.customerFullName} · {customerContactDetails.customerPhoneNumber}
                 </span>
               </div>
 
-              <div className="flex justify-between items-center pt-1 text-base">
-                <span className="font-bold text-gray-800">Tinatayang Halaga / Estimated Total</span>
-                <span className="font-extrabold text-[#f4581f] text-lg">
+              <div className="mel-review-total-row">
+                <span className="mel-review-total-label">Tinatayang Halaga / Estimated Total</span>
+                <span className="mel-review-total-value">
                   ~₱{selectedAutomotiveService?.estimatedPriceInPhp.toLocaleString('en-PH')}
                 </span>
               </div>
             </div>
 
-            <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-start gap-2.5 text-xs text-emerald-950">
-              <Banknote className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
+            <div className="mel-review-notice">
+              <Banknote className="w-4 h-4 text-[#607938] shrink-0 mt-0.5" aria-hidden="true" />
               <div>
-                <p className="font-bold text-emerald-900">Walang Advance Payment o Credit Card na Kailangan</p>
-                <p className="text-emerald-800 mt-0.5 leading-relaxed">
+                <p className="mel-review-notice-title">Walang Advance Payment o Credit Card na Kailangan</p>
+                <p className="mel-review-notice-text">
                   Bayad sa shop pagkatapos masuri at ma-test drive ang inyong sasakyan. Tumatanggap kami ng <strong>GCash, Maya, Debit/Credit Card, at Cash</strong>.
                 </p>
               </div>
@@ -577,13 +940,13 @@ export default function BookingWizard({ initialServiceId }: BookingWizardProps =
       </div>
 
       {/* Navigation Footer Controls */}
-      <footer className="px-5 sm:px-6 py-4 bg-slate-50 border-t-2 border-gray-100 flex items-center justify-between">
+      <footer className="mel-wizard-footer">
         {currentWizardStep > 1 ? (
           <button
             type="button"
             onClick={handleReturnToPreviousStep}
             disabled={isSubmittingAppointment}
-            className="flex items-center gap-1 px-4 py-2.5 text-sm font-bold text-gray-700 hover:text-gray-900 transition-interactive cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-400"
+            className="mel-wizard-back-btn"
           >
             <ChevronLeft className="w-4 h-4" aria-hidden="true" />
             <span>Bumalik / Back</span>
@@ -596,7 +959,7 @@ export default function BookingWizard({ initialServiceId }: BookingWizardProps =
           <button
             type="button"
             onClick={handleAdvanceToNextStep}
-            className="flex items-center gap-1.5 px-6 py-3 rounded-xl bg-[#f4581f] text-white text-sm font-bold hover:bg-[#dc450e] active:bg-[#c43c0c] transition-interactive shadow-sm shadow-[#f4581f]/20 hover:scale-[1.01] active:scale-[0.99] cursor-pointer focus:outline-none focus-visible:ring-3 focus-visible:ring-[#f4581f] focus-visible:ring-offset-2"
+            className="mel-wizard-next-btn"
           >
             <span>Magpatuloy / Next</span>
             <ChevronRight className="w-4 h-4" aria-hidden="true" />
@@ -606,12 +969,12 @@ export default function BookingWizard({ initialServiceId }: BookingWizardProps =
             type="button"
             onClick={handleFinalBookingSubmission}
             disabled={isSubmittingAppointment}
-            className="flex items-center gap-2 px-6 py-3 rounded-xl bg-[#f4581f] text-white text-sm font-bold hover:bg-[#dc450e] active:bg-[#c43c0c] transition-interactive shadow-md shadow-[#f4581f]/25 disabled:opacity-50 hover:scale-[1.01] active:scale-[0.99] cursor-pointer focus:outline-none focus-visible:ring-3 focus-visible:ring-[#f4581f] focus-visible:ring-offset-2"
+            className="mel-wizard-submit-btn"
           >
             {isSubmittingAppointment ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
-                <span>Nire-reserve ang Inyong Bay...</span>
+                <span>Nire-reserve ang Garahe...</span>
               </>
             ) : (
               <span>I-confirm ang Appointment</span>

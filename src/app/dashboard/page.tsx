@@ -12,13 +12,13 @@ import Link from 'next/link';
 import Image from 'next/image';
 import {
   Clock,
-  Phone,
   CheckCircle,
   PlayCircle,
   XCircle,
   ChevronLeft,
 } from 'lucide-react';
 import { AppointmentLifecycleStatus } from '@/types/booking';
+import ThemeSelector from '@/components/customer/ThemeSelector';
 
 interface DashboardAppointmentItem {
   appointmentId: string;
@@ -37,7 +37,7 @@ const INITIAL_SCHEDULED_APPOINTMENTS: DashboardAppointmentItem[] = [
     appointmentId: 'appt-001',
     formattedTimeWindow: '08:00 AM - 09:00 AM',
     customerFullName: 'Mark Reyes',
-    customerPhoneNumber: '0917 234 8901',
+    customerPhoneNumber: '+63 917 234 8901',
     vehicleDescription: '2021 Toyota Vios 1.3 XLE',
     vehicleLicensePlate: 'NDB 1234',
     requestedServiceName: 'Comprehensive PMS & Full Synthetic Oil Change',
@@ -48,7 +48,7 @@ const INITIAL_SCHEDULED_APPOINTMENTS: DashboardAppointmentItem[] = [
     appointmentId: 'appt-002',
     formattedTimeWindow: '09:00 AM - 10:30 AM',
     customerFullName: 'Grace Santos',
-    customerPhoneNumber: '0918 890 1234',
+    customerPhoneNumber: '+63 918 890 1234',
     vehicleDescription: '2022 Mitsubishi Montero Sport',
     vehicleLicensePlate: 'NAA 5678',
     requestedServiceName: 'Heavy-Traffic Brake Service & Ceramic Pad Replacement',
@@ -60,7 +60,7 @@ const INITIAL_SCHEDULED_APPOINTMENTS: DashboardAppointmentItem[] = [
     appointmentId: 'appt-003',
     formattedTimeWindow: '11:00 AM - 12:00 PM',
     customerFullName: 'Carlo Mendoza',
-    customerPhoneNumber: '0922 456 7890',
+    customerPhoneNumber: '+63 922 456 7890',
     vehicleDescription: '2019 Toyota Innova 2.8 Diesel',
     vehicleLicensePlate: 'NCT 9901',
     requestedServiceName: 'Tag-Ulan & Flood Water Underchassis Inspection',
@@ -72,7 +72,7 @@ const INITIAL_SCHEDULED_APPOINTMENTS: DashboardAppointmentItem[] = [
     appointmentId: 'appt-004',
     formattedTimeWindow: '01:00 PM - 02:00 PM',
     customerFullName: 'Lorna Del Rosario',
-    customerPhoneNumber: '0919 789 0123',
+    customerPhoneNumber: '+63 919 789 0123',
     vehicleDescription: '2020 Honda City RS',
     vehicleLicensePlate: 'NDX 8888',
     requestedServiceName: 'Computer Diagnostics & High-Heat Aircon Inspection',
@@ -116,28 +116,28 @@ export default function MechanicDashboard() {
     switch (status) {
       case 'completed':
         return (
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <span className="mel-dashboard-badge mel-dashboard-badge-completed">
             <CheckCircle className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Completed</span>
           </span>
         );
       case 'in_progress':
         return (
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+          <span className="mel-dashboard-badge mel-dashboard-badge-in-progress">
             <PlayCircle className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Active In Bay</span>
           </span>
         );
       case 'cancelled':
         return (
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-red-50 text-red-700 border border-red-200">
+          <span className="mel-dashboard-badge mel-dashboard-badge-cancelled">
             <XCircle className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Cancelled</span>
           </span>
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
+          <span className="mel-dashboard-badge mel-dashboard-badge-confirmed">
             <Clock className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Confirmed Slot</span>
           </span>
@@ -153,38 +153,40 @@ export default function MechanicDashboard() {
   });
 
   return (
-    <div className="min-h-screen bg-slate-50 text-gray-900 font-sans pb-12">
+    <div className="mel-dashboard-root">
       {/* Dashboard Header Banner */}
-      <header role="banner" className="sticky top-0 z-30 bg-white border-b border-gray-200">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-3">
+      <header role="banner" className="mel-dashboard-header">
+        <div className="mel-dashboard-header-inner">
+          <div className="mel-dashboard-brand-wrap">
             <Link
               href="/"
-              className="p-2 rounded-xl border border-gray-200 hover:bg-gray-50 text-gray-600 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              className="mel-dashboard-back-btn"
               aria-label="Navigate back to Customer Booking View"
             >
               <ChevronLeft className="w-5 h-5" aria-hidden="true" />
             </Link>
 
-            <div className="relative w-8 h-8 rounded-lg overflow-hidden border border-gray-200 bg-black shrink-0">
+            <div className="mel-dashboard-logo-box">
               <Image
                 src="/logo.jpg"
                 alt="Mel Gives Car Solution emblem"
                 fill
+                sizes="40px"
                 className="object-cover"
               />
             </div>
 
             <div>
-              <h1 className="font-bold text-gray-900 text-sm sm:text-base leading-tight">
+              <h1 className="mel-dashboard-title">
                 Mel&apos;s Workshop Dashboard
               </h1>
-              <p className="text-[11px] text-gray-500">Bay Schedule & Queue Control</p>
+              <p className="mel-dashboard-subtitle">Bay Schedule & Queue Control</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200 px-3 py-1 rounded-full">
+          <div className="mel-dashboard-header-actions">
+            <ThemeSelector />
+            <span className="mel-dashboard-date-badge hidden sm:inline-flex" suppressHydrationWarning>
               Today: {currentDateDisplayString}
             </span>
           </div>
@@ -192,24 +194,24 @@ export default function MechanicDashboard() {
       </header>
 
       {/* Main Content Area */}
-      <main id="main-content" role="main" className="max-w-5xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
+      <main id="main-content" role="main" className="mel-dashboard-main">
         {/* Daily Bay Metrics Section */}
         <section aria-labelledby="daily-metrics-heading">
           <h2 id="daily-metrics-heading" className="sr-only">
             Daily Service Bay Metrics
           </h2>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-2xs">
-              <span className="text-xs text-gray-500 font-medium">Total Booked</span>
-              <p className="text-2xl font-bold text-gray-900 mt-1">
+          <div className="mel-dashboard-metrics-grid">
+            <div className="mel-dashboard-metric-card">
+              <span className="mel-dashboard-metric-label">Total Booked</span>
+              <p className="mel-dashboard-metric-value">
                 {scheduledAppointments.length}
               </p>
             </div>
 
-            <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-2xs">
-              <span className="text-xs text-emerald-600 font-medium">Completed</span>
-              <p className="text-2xl font-bold text-emerald-600 mt-1">
+            <div className="mel-dashboard-metric-card">
+              <span className="mel-dashboard-metric-label text-emerald-600">Completed</span>
+              <p className="mel-dashboard-metric-value text-emerald-600">
                 {
                   scheduledAppointments.filter(
                     (item) => item.currentStatus === 'completed'
@@ -218,9 +220,9 @@ export default function MechanicDashboard() {
               </p>
             </div>
 
-            <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-2xs">
-              <span className="text-xs text-blue-600 font-medium">Active in Bay</span>
-              <p className="text-2xl font-bold text-blue-600 mt-1">
+            <div className="mel-dashboard-metric-card">
+              <span className="mel-dashboard-metric-label text-[#CE7F20]">Active in Bay</span>
+              <p className="mel-dashboard-metric-value text-[#CE7F20]">
                 {
                   scheduledAppointments.filter(
                     (item) => item.currentStatus === 'in_progress'
@@ -229,9 +231,9 @@ export default function MechanicDashboard() {
               </p>
             </div>
 
-            <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-2xs">
-              <span className="text-xs text-amber-600 font-medium">Upcoming Queue</span>
-              <p className="text-2xl font-bold text-amber-600 mt-1">
+            <div className="mel-dashboard-metric-card">
+              <span className="mel-dashboard-metric-label text-amber-600">Upcoming Queue</span>
+              <p className="mel-dashboard-metric-value text-amber-600">
                 {
                   scheduledAppointments.filter(
                     (item) => item.currentStatus === 'confirmed'
@@ -243,11 +245,11 @@ export default function MechanicDashboard() {
         </section>
 
         {/* Toolbar & Filter Tabs */}
-        <section aria-label="Appointment queue filters" className="flex items-center justify-between gap-3 flex-wrap">
+        <section aria-label="Appointment queue filters" className="mel-dashboard-toolbar">
           <div
             role="tablist"
             aria-label="Filter appointments by workflow status"
-            className="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-gray-200 text-xs"
+            className="mel-dashboard-tablist"
           >
             {(['all', 'confirmed', 'in_progress', 'completed'] as const).map(
               (filterTabIdentifier) => {
@@ -261,10 +263,10 @@ export default function MechanicDashboard() {
                     type="button"
                     aria-selected={isTabActive}
                     onClick={() => setActiveFilterTab(filterTabIdentifier)}
-                    className={`px-3 py-1.5 rounded-lg font-medium capitalize transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+                    className={`mel-dashboard-tab ${
                       isTabActive
-                        ? 'bg-blue-600 text-white shadow-2xs'
-                        : 'text-gray-600 hover:text-gray-900'
+                        ? 'mel-dashboard-tab-active'
+                        : 'mel-dashboard-tab-inactive'
                     }`}
                   >
                     {tabDisplayLabel}
@@ -281,7 +283,7 @@ export default function MechanicDashboard() {
                 'To reserve a bay blackout interval, insert a row in the blocked_slots database table or use the blackout dialogue.'
               )
             }
-            className="text-xs font-semibold px-3.5 py-2 bg-gray-900 text-white rounded-xl hover:bg-gray-800 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900"
+            className="mel-dashboard-blockout-btn"
           >
             + Block Out Bay Time
           </button>
@@ -289,14 +291,14 @@ export default function MechanicDashboard() {
 
         {/* Chronological Daily Agenda */}
         <section aria-labelledby="daily-agenda-heading" className="space-y-3">
-          <h2 id="daily-agenda-heading" className="text-sm font-semibold text-gray-700 uppercase tracking-wider">
+          <h2 id="daily-agenda-heading" className="mel-dashboard-section-heading">
             Today&apos;s Bay Schedule
           </h2>
 
           {filteredAppointmentsList.length === 0 ? (
             <div
               role="status"
-              className="text-center py-12 bg-white rounded-2xl border border-gray-200 text-gray-500 text-sm"
+              className="mel-dashboard-empty-state"
             >
               No appointments found matching this status filter.
             </div>
@@ -308,14 +310,14 @@ export default function MechanicDashboard() {
                 <article
                   key={appointmentItem.appointmentId}
                   aria-labelledby={appointmentHeadingId}
-                  className="bg-white p-5 rounded-2xl border border-gray-200 shadow-2xs space-y-4 hover:border-gray-300 transition"
+                  className="mel-dashboard-appointment-card"
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-100 pb-3">
-                    <div className="flex items-center gap-2">
-                      <Clock className="w-4 h-4 text-blue-600 shrink-0" aria-hidden="true" />
+                  <div className="mel-dashboard-card-top">
+                    <div className="mel-dashboard-time-badge">
+                      <Clock className="w-4 h-4 text-[#CE7F20] shrink-0" aria-hidden="true" />
                       <h3
                         id={appointmentHeadingId}
-                        className="font-bold text-gray-900 text-sm sm:text-base"
+                        className="mel-dashboard-time-text"
                       >
                         {appointmentItem.formattedTimeWindow}
                       </h3>
@@ -323,55 +325,62 @@ export default function MechanicDashboard() {
                     <div>{renderStatusBadge(appointmentItem.currentStatus)}</div>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                  <div className="mel-dashboard-detail-grid">
                     <div>
-                      <span className="text-xs font-semibold text-gray-400 block uppercase">
+                      <span className="mel-dashboard-detail-label">
                         Customer
                       </span>
-                      <p className="font-bold text-gray-900 mt-0.5">
+                      <p className="mel-dashboard-detail-value">
                         {appointmentItem.customerFullName}
                       </p>
                       <a
                         href={`tel:${appointmentItem.customerPhoneNumber}`}
                         aria-label={`Call customer ${appointmentItem.customerFullName} at ${appointmentItem.customerPhoneNumber}`}
-                        className="inline-flex items-center gap-1.5 text-xs text-blue-600 hover:underline mt-1 font-medium focus:outline-none focus-visible:ring-1 focus-visible:ring-blue-600"
+                        className="mel-dashboard-phone-link"
                       >
-                        <Phone className="w-3.5 h-3.5" aria-hidden="true" />
+                        <Image
+                          src="/smartphone.svg"
+                          alt=""
+                          width={14}
+                          height={14}
+                          className="mel-dashboard-phone-icon"
+                          aria-hidden="true"
+                        />
                         <span>{appointmentItem.customerPhoneNumber}</span>
                       </a>
                     </div>
 
                     <div>
-                      <span className="text-xs font-semibold text-gray-400 block uppercase">
+                      <span className="mel-dashboard-detail-label">
                         Vehicle Specification
                       </span>
-                      <p className="font-medium text-gray-900 mt-0.5">
+                      <p className="mel-dashboard-detail-subtext">
                         {appointmentItem.vehicleDescription}
                       </p>
-                      <span className="inline-block mt-1 font-mono text-xs bg-gray-100 text-gray-700 px-2 py-0.5 rounded border border-gray-200">
+                      <span className="mel-dashboard-plate-badge">
                         {appointmentItem.vehicleLicensePlate}
                       </span>
                     </div>
 
                     <div>
-                      <span className="text-xs font-semibold text-gray-400 block uppercase">
+                      <span className="mel-dashboard-detail-label">
                         Service Scope
                       </span>
-                      <p className="font-medium text-gray-900 mt-0.5">
+                      <p className="mel-dashboard-detail-subtext">
                         {appointmentItem.requestedServiceName}
                       </p>
                     </div>
                   </div>
 
                   {appointmentItem.customerSymptomNotes && (
-                    <div className="bg-amber-50/80 border border-amber-200/80 p-3 rounded-xl text-xs text-amber-900">
+                    <div className="mel-dashboard-notes-box">
                       <strong>Customer Notes & Symptoms:</strong>{' '}
                       {appointmentItem.customerSymptomNotes}
                     </div>
                   )}
 
                   {/* Workflow Action Buttons */}
-                  <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-gray-100">
+                  <div className="mel-dashboard-actions-row">
                     {appointmentItem.currentStatus !== 'in_progress' &&
                       appointmentItem.currentStatus !== 'completed' && (
                         <button
@@ -382,7 +391,7 @@ export default function MechanicDashboard() {
                               'in_progress'
                             )
                           }
-                          className="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                          className="mel-dashboard-action-btn-start"
                         >
                           Pull Into Bay / Start Service
                         </button>
@@ -397,7 +406,7 @@ export default function MechanicDashboard() {
                             'completed'
                           )
                         }
-                        className="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+                        className="mel-dashboard-action-btn-complete"
                       >
                         Mark Service Complete
                       </button>
@@ -412,7 +421,7 @@ export default function MechanicDashboard() {
                             'cancelled'
                           )
                         }
-                        className="px-3.5 py-1.5 rounded-xl border border-gray-200 text-gray-600 hover:bg-red-50 hover:text-red-600 text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+                        className="mel-dashboard-action-btn-cancel"
                       >
                         Cancel Appointment
                       </button>

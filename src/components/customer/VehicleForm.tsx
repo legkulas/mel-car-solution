@@ -16,7 +16,7 @@ import {
   CustomerContactInformation,
   CustomerVehicleInformation,
 } from '@/types/booking';
-import { User, Car, FileText, Gauge, Sparkles } from 'lucide-react';
+import { User, Car, FileText, Sparkles } from 'lucide-react';
 
 interface VehicleFormProps {
   customerContactDetails: CustomerContactInformation;
@@ -57,22 +57,22 @@ export default function VehicleForm({
   return (
     <div className="space-y-6">
       {/* 1. Customer Contact Fieldset */}
-      <fieldset className="space-y-3.5 border-0 p-0 m-0">
-        <legend className="text-sm font-bold text-gray-900 flex items-center gap-2 mb-1">
-          <User className="w-4 h-4 text-[#f4581f]" aria-hidden="true" />
+      <fieldset className="mel-form-fieldset">
+        <legend className="mel-form-legend">
+          <User className="w-4 h-4 text-[#CE7F20]" aria-hidden="true" />
           <span>Step 3A: Contact Details / Impormasyon ng May-ari</span>
         </legend>
-        <p className="text-xs text-gray-600">
-          We will send your bay reservation receipt and SMS notification here.
+        <p className="mel-form-hint">
+          We will send your garage schedule confirmation via SMS notification to this number.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
             <label
               htmlFor="customer-full-name-input"
-              className="block text-xs font-semibold text-gray-800 mb-1"
+              className="mel-form-label"
             >
-              Full Name / Buong Pangalan <span className="text-red-600" aria-hidden="true">*</span>
+              Nick Name / Buong Pangalan <span className="text-red-600" aria-hidden="true">*</span>
             </label>
             <input
               id="customer-full-name-input"
@@ -88,16 +88,16 @@ export default function VehicleForm({
                   customerFullName: changeEvent.target.value,
                 })
               }
-              className="w-full px-3.5 py-2.5 text-sm bg-white border-2 border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-400 font-medium focus:outline-none focus:border-[#f4581f] focus:ring-2 focus:ring-[#f4581f]/20"
+              className="mel-form-input"
             />
           </div>
 
           <div>
             <label
               htmlFor="customer-phone-number-input"
-              className="block text-xs font-semibold text-gray-800 mb-1"
+              className="mel-form-label"
             >
-              Mobile Number (Globe / Smart / DITO) <span className="text-red-600" aria-hidden="true">*</span>
+              Mobile Number <span className="text-red-600" aria-hidden="true">*</span>
             </label>
             <input
               id="customer-phone-number-input"
@@ -106,51 +106,24 @@ export default function VehicleForm({
               required
               aria-required="true"
               autoComplete="tel"
-              placeholder="0917 123 4567"
+              placeholder="+63 917 123 4567"
               value={customerContactDetails.customerPhoneNumber}
               onChange={(changeEvent) =>
                 onCustomerContactChange({
                   customerPhoneNumber: changeEvent.target.value,
                 })
               }
-              className="w-full px-3.5 py-2.5 text-sm bg-white border-2 border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-400 font-medium focus:outline-none focus:border-[#f4581f] focus:ring-2 focus:ring-[#f4581f]/20"
+              className="mel-form-input"
             />
           </div>
 
-          <div className="sm:col-span-2">
-            <label
-              htmlFor="customer-email-address-input"
-              className="block text-xs font-semibold text-gray-800 mb-1"
-            >
-              Email Address <span className="text-red-600" aria-hidden="true">*</span>
-            </label>
-            <input
-              id="customer-email-address-input"
-              name="customerEmailAddress"
-              type="email"
-              required
-              aria-required="true"
-              autoComplete="email"
-              placeholder="juandelacruz@gmail.com"
-              value={customerContactDetails.customerEmailAddress}
-              onChange={(changeEvent) =>
-                onCustomerContactChange({
-                  customerEmailAddress: changeEvent.target.value,
-                })
-              }
-              className="w-full px-3.5 py-2.5 text-sm bg-white border-2 border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-400 font-medium focus:outline-none focus:border-[#f4581f] focus:ring-2 focus:ring-[#f4581f]/20"
-            />
-            <p className="text-[11px] text-gray-500 mt-1">
-              Receipt with shop map pin and bay schedule is instantly sent here.
-            </p>
-          </div>
         </div>
       </fieldset>
 
       {/* 2. Vehicle Details Fieldset */}
-      <fieldset className="space-y-3.5 border-0 p-0 m-0">
-        <legend className="text-sm font-bold text-gray-900 flex items-center gap-2 mb-1">
-          <Car className="w-4 h-4 text-[#f4581f]" aria-hidden="true" />
+      <fieldset className="mel-form-fieldset">
+        <legend className="mel-form-legend">
+          <Car className="w-4 h-4 text-[#CE7F20]" aria-hidden="true" />
           <span>Step 3B: Vehicle Specification / Detalye ng Kotse</span>
         </legend>
 
@@ -160,7 +133,7 @@ export default function VehicleForm({
             <Sparkles className="w-3 h-3 text-amber-500" aria-hidden="true" />
             Quick Select Make / Mabilisang Pili:
           </span>
-          <div className="flex flex-wrap gap-1.5">
+          <div className="mel-form-make-picker">
             {POPULAR_PHILIPPINE_MAKES.map((popularMake) => (
               <button
                 key={popularMake}
@@ -170,11 +143,11 @@ export default function VehicleForm({
                     manufacturerMake: popularMake,
                   })
                 }
-                className={`px-2.5 py-1 text-xs rounded-lg border font-semibold transition-interactive hover:scale-[1.02] active:scale-[0.98] ${
+                className={`mel-make-chip ${
                   customerVehicleDetails.manufacturerMake.toLowerCase() ===
                   popularMake.toLowerCase()
-                    ? 'bg-[#f4581f] border-[#f4581f] text-white'
-                    : 'bg-gray-100 hover:bg-gray-200 border-gray-200 text-gray-800'
+                    ? 'mel-make-chip-active'
+                    : 'mel-make-chip-idle'
                 }`}
               >
                 {popularMake}
@@ -187,7 +160,7 @@ export default function VehicleForm({
           <div>
             <label
               htmlFor="vehicle-model-year-input"
-              className="block text-xs font-semibold text-gray-800 mb-1"
+              className="mel-form-label"
             >
               Model Year <span className="text-red-600" aria-hidden="true">*</span>
             </label>
@@ -207,14 +180,14 @@ export default function VehicleForm({
                 })
               }
               placeholder="2020"
-              className="w-full px-3.5 py-2.5 text-sm bg-white border-2 border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-400 font-medium focus:outline-none focus:border-[#f4581f] focus:ring-2 focus:ring-[#f4581f]/20"
+              className="mel-form-input"
             />
           </div>
 
           <div>
             <label
               htmlFor="vehicle-manufacturer-make-input"
-              className="block text-xs font-semibold text-gray-800 mb-1"
+              className="mel-form-label"
             >
               Make / Brand <span className="text-red-600" aria-hidden="true">*</span>
             </label>
@@ -231,23 +204,21 @@ export default function VehicleForm({
                   manufacturerMake: changeEvent.target.value,
                 })
               }
-              className="w-full px-3.5 py-2.5 text-sm bg-white border-2 border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-400 font-medium focus:outline-none focus:border-[#f4581f] focus:ring-2 focus:ring-[#f4581f]/20"
+              className="mel-form-input"
             />
           </div>
 
           <div>
             <label
               htmlFor="vehicle-model-name-input"
-              className="block text-xs font-semibold text-gray-800 mb-1"
+              className="mel-form-label"
             >
-              Model / Variant <span className="text-red-600" aria-hidden="true">*</span>
+              Model / Variant <span className="text-gray-400 font-normal text-xs">(Optional)</span>
             </label>
             <input
               id="vehicle-model-name-input"
               name="vehicleModelName"
               type="text"
-              required
-              aria-required="true"
               placeholder="e.g. Vios, Innova, Montero, City"
               value={customerVehicleDetails.modelName}
               onChange={(changeEvent) =>
@@ -255,56 +226,7 @@ export default function VehicleForm({
                   modelName: changeEvent.target.value,
                 })
               }
-              className="w-full px-3.5 py-2.5 text-sm bg-white border-2 border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-400 font-medium focus:outline-none focus:border-[#f4581f] focus:ring-2 focus:ring-[#f4581f]/20"
-            />
-          </div>
-
-          <div>
-            <label
-              htmlFor="vehicle-license-plate-number-input"
-              className="block text-xs font-semibold text-gray-800 mb-1"
-            >
-              LTO Plate / Conduction Sticker
-            </label>
-            <input
-              id="vehicle-license-plate-number-input"
-              name="vehicleLicensePlateNumber"
-              type="text"
-              placeholder="e.g. NBD 1234 or NDX 7890"
-              value={customerVehicleDetails.licensePlateNumber || ''}
-              onChange={(changeEvent) =>
-                onCustomerVehicleChange({
-                  licensePlateNumber: changeEvent.target.value.toUpperCase(),
-                })
-              }
-              className="w-full px-3.5 py-2.5 text-sm bg-white border-2 border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-400 uppercase tracking-wider font-semibold focus:outline-none focus:border-[#f4581f] focus:ring-2 focus:ring-[#f4581f]/20"
-            />
-          </div>
-
-          <div className="sm:col-span-2">
-            <label
-              htmlFor="vehicle-current-odometer-input"
-              className="block text-xs font-semibold text-gray-800 mb-1 flex items-center gap-1.5"
-            >
-              <Gauge className="w-3.5 h-3.5 text-gray-600" aria-hidden="true" />
-              <span>Current Mileage / Odometer (Kilometers)</span>
-              <span className="text-gray-400 font-normal">(Optional for PMS schedule)</span>
-            </label>
-            <input
-              id="vehicle-current-odometer-input"
-              name="vehicleCurrentOdometerKm"
-              type="number"
-              min="0"
-              step="1000"
-              placeholder="e.g. 45,000 km"
-              value={customerVehicleDetails.currentOdometerKm || ''}
-              onChange={(changeEvent) =>
-                onCustomerVehicleChange({
-                  currentOdometerKm:
-                    parseInt(changeEvent.target.value, 10) || undefined,
-                })
-              }
-              className="w-full px-3.5 py-2.5 text-sm bg-white border-2 border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-400 font-medium focus:outline-none focus:border-[#f4581f] focus:ring-2 focus:ring-[#f4581f]/20"
+              className="mel-form-input"
             />
           </div>
         </div>
@@ -314,12 +236,12 @@ export default function VehicleForm({
       <div className="space-y-2">
         <label
           htmlFor="customer-symptoms-notes-textarea"
-          className="block text-xs font-semibold text-gray-800 flex items-center gap-1.5"
+          className="mel-form-label flex items-center gap-1.5"
         >
-          <FileText className="w-3.5 h-3.5 text-[#f4581f]" aria-hidden="true" />
+          <FileText className="w-3.5 h-3.5 text-[#CE7F20]" aria-hidden="true" />
           <span>Vehicle Symptoms or Travel Notes / Napapansin sa Sasakyan (Optional)</span>
         </label>
-        <p className="text-[11px] text-gray-500">
+        <p className="mel-form-micro-hint">
           Tip: Mention any recent flood wading, overheating in traffic, weak aircon cooling, brake squeaking, or preparation for long provincial trips (byahe).
         </p>
         <textarea
@@ -329,7 +251,7 @@ export default function VehicleForm({
           value={customerAdditionalNotes}
           onChange={(changeEvent) => onCustomerNotesChange(changeEvent.target.value)}
           placeholder="Halimbawa: Mahina ang lamig ng aircon pag tirik ang araw, may kalampag sa lubak, o naitawid sa baha kamakailan..."
-          className="w-full px-3.5 py-2.5 text-sm bg-white border-2 border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-400 font-medium focus:outline-none focus:border-[#f4581f] focus:ring-2 focus:ring-[#f4581f]/20"
+          className="mel-form-input mel-form-textarea"
         />
       </div>
     </div>

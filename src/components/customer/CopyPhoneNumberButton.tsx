@@ -4,7 +4,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Copy, Check } from 'lucide-react';
 
 interface CopyPhoneNumberButtonProps {
-  /** The formatted phone number to copy (e.g. "0906-359-8012") */
+  /** The formatted phone number to copy (e.g. "+63 906 359 8012") */
   phoneNumber: string;
   /** Visual variant: 'icon' (compact copy icon) | 'badge' (small text pill) | 'ghost' */
   variant?: 'icon' | 'badge' | 'ghost';
@@ -84,22 +84,20 @@ export default function CopyPhoneNumberButton({
         onClick={handleCopy}
         aria-label={defaultAriaLabel}
         title={hasCopied ? 'Na-kopya na!' : `Kopyahin: ${phoneNumber}`}
-        className={`motix-copy-badge-btn ${
+        suppressHydrationWarning
+        className={`mel-copy-badge-btn ${
           hasCopied
-            ? 'motix-copy-badge-btn-active'
-            : 'motix-copy-badge-btn-inactive'
+            ? 'mel-copy-badge-btn-active'
+            : 'mel-copy-badge-btn-inactive'
         } ${className}`}
       >
         {hasCopied ? (
           <>
-            <Check className="w-3 h-3 text-white" aria-hidden="true" />
+            <Check className="w-3.5 h-3.5 text-white" aria-hidden="true" />
             <span>Copied!</span>
           </>
         ) : (
-          <>
-            <Copy className="w-3 h-3" aria-hidden="true" />
-            <span>Copy</span>
-          </>
+          <Copy className="w-3.5 h-3.5" aria-hidden="true" />
         )}
         <span className="sr-only" role="status" aria-live="polite">
           {hasCopied ? `Na-kopya ang numerong ${phoneNumber}` : ''}
@@ -109,12 +107,12 @@ export default function CopyPhoneNumberButton({
   }
 
   // Variant: 'icon' / 'ghost'
-  const sizeClass = size === 'xs' ? 'motix-copy-icon-xs' : 'motix-copy-icon-sm';
+  const sizeClass = size === 'xs' ? 'mel-copy-icon-xs' : 'mel-copy-icon-sm';
   const variantClass = hasCopied
-    ? 'motix-copy-icon-btn-active'
+    ? 'mel-copy-icon-btn-active'
     : variant === 'ghost'
-    ? 'motix-copy-icon-btn-ghost'
-    : 'motix-copy-icon-btn-default';
+    ? 'mel-copy-icon-btn-ghost'
+    : 'mel-copy-icon-btn-default';
 
   return (
     <button
@@ -122,7 +120,8 @@ export default function CopyPhoneNumberButton({
       onClick={handleCopy}
       aria-label={defaultAriaLabel}
       title={hasCopied ? 'Na-kopya na!' : `Kopyahin: ${phoneNumber}`}
-      className={`motix-copy-icon-btn ${sizeClass} ${variantClass} ${className}`}
+      suppressHydrationWarning
+      className={`mel-copy-icon-btn ${sizeClass} ${variantClass} ${className}`}
     >
       {hasCopied ? (
         <Check className="w-3.5 h-3.5" aria-hidden="true" />
@@ -135,7 +134,7 @@ export default function CopyPhoneNumberButton({
         <span
           role="status"
           aria-live="polite"
-          className="motix-copy-toast-badge"
+          className="mel-copy-toast-badge"
         >
           Copied!
         </span>

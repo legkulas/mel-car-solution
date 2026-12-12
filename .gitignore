@@ -1,5 +1,12 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
+# agent configuration & discovery
+.agents
+AGENTS.md
+AGENTS.ms
+
+.env
+
 # dependencies
 /node_modules
 /.pnp
@@ -30,8 +37,15 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files - strictly ignore real credentials and local overrides, track template
+.env
+.env*.local
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
 .env*
+!.env.example
 
 # vercel
 .vercel

@@ -7,9 +7,9 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Mel Gives Car Solution | Iwas-Tirik Car Maintenance & Bay Booking',
+  title: 'Mel Gives Car Solution | Iwas-Tirik Car Maintenance & Online Scheduling',
   description:
-    'Book certified automotive mechanic appointments online with upfront Philippine Peso (₱) pricing, guaranteed 1-car 1-bay slots, and heavy-traffic/flood-ready PMS packages.',
+    'Book certified automotive mechanic appointments online with upfront Philippine Peso (₱) pricing, private 1-car garage reservation, and heavy-traffic/flood-ready PMS packages.',
   keywords: [
     'car repair philippines',
     'mechanic scheduling',
@@ -25,7 +25,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#f4581f',
+  themeColor: '#CE7F20',
 };
 
 export default function RootLayout({
@@ -34,16 +34,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="min-h-full antialiased scroll-smooth" suppressHydrationWarning>
-      <body
-        className="min-h-full flex flex-col font-sans bg-slate-50 text-gray-900"
-        suppressHydrationWarning
-      >
+    <html lang="en" className="mel-html-root" suppressHydrationWarning>
+      <head>
+        {/* Anti-FOUC immediate theme hydration script with legacy migration */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('mel-theme');if(t==='theme-2'||t==='mel-coal-prussian'){t='theme-light';localStorage.setItem('mel-theme','theme-light');}else if(t==='theme-4'||t==='mel-vintage'){t='theme-dark';localStorage.setItem('mel-theme','theme-dark');}if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();`,
+          }}
+        />
+      </head>
+      <body className="mel-body-root" suppressHydrationWarning>
         {/* W3C Accessibility: Skip Navigation Link for screen readers & keyboard users */}
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#f4581f] focus:text-white focus:font-semibold focus:rounded-xl focus:shadow-lg focus:outline-none"
-        >
+        <a href="#main-content" className="mel-skip-link">
           Skip to main content
         </a>
         {children}

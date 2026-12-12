@@ -65,7 +65,12 @@ export function useParallax<T extends HTMLElement = HTMLDivElement>(
   const animationFrameIdRef = useRef<number | null>(null);
 
   useEffect(() => {
-    if (disabled || typeof window === 'undefined') {
+    if (
+      disabled ||
+      typeof window === 'undefined' ||
+      (typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    ) {
       return;
     }
 

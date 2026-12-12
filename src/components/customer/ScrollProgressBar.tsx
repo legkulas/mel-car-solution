@@ -40,10 +40,10 @@ export default function ScrollProgressBar() {
   return (
     <div
       aria-hidden="true"
-      className="motix-scroll-progress-track"
+      className="mel-scroll-progress-track"
     >
       <div
-        className="motix-scroll-progress-bar"
+        className="mel-scroll-progress-bar"
         style={{
           transform: `scaleX(${scrollProgress})`,
           transition: 'transform 80ms cubic-bezier(0.16, 1, 0.3, 1)',

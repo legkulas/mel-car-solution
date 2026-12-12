@@ -68,7 +68,7 @@ This document outlines the core AI norms, team workflow, coding standards, and v
 ### 1.4 Jeanelle — QA & Systems Verification Specialist
 * **Primary Scope**: Build validation, type safety, edge-case coverage, and release gates.
 * **Core Mandates**:
-  1. **Zero-Regression Gate**: Reject any commit that causes warnings or errors in `npm run lint` or `npm run build`.
+  1. **Zero-Regression Gate**: Reject any code change that causes warnings or errors in `npm run lint` or `npm run build`.
   2. **Strict TypeScript Discipline**: Zero untyped `any` or loose type assertions. All external payloads must be parsed or validated.
   3. **Concurrency & Edge-Case Probing**: Probe all form boundaries, empty inputs, timezone transitions, and simultaneous slot contention.
   4. **Cycle-Back Authority**: Empowered to halt deployments and return tickets back to Jennifer (architecture), Jasmin (UI/W3C), or JV (database/locks) with reproducible logs.
@@ -204,30 +204,48 @@ CREATE TABLE appointments (
 ```
 
 ### 2.5 UI Transition & Motion Standards (Jasmin & Jennifer)
-All interactive components, animated surfaces, and scroll motions must adhere to a unified motion design system. Ad-hoc per-element timings (e.g. uncoordinated `duration-150` or `duration-300`) are strictly prohibited.
+All interactive components, animated surfaces, anchor links, dropdowns, and scroll motions must adhere to a unified motion design system. Ad-hoc per-element timings (e.g. uncoordinated `duration-150` or ad-hoc durations) are strictly prohibited.
 
-1. **Shared Motion Token Matrix**:
+1. **Shared 300ms Transition Primitive Standard**:
+   - **Repository Standard Duration**: `300ms` across interactive, surface, accordion, and menu transitions.
+   - **Standard Easing**: `cubic-bezier(0.16, 1, 0.3, 1)` (ease-out-expo) for responsive interactive feedback; `cubic-bezier(0.4, 0, 0.2, 1)` for accordion collapse.
+   - **Helper Module**: Shared primitives and preset tokens are exposed via `src/utils/motion.ts` (`DEFAULT_TRANSITION_DURATION_MS = 300`, `TRANSITION_PRESETS`, `getTransitionStyle()`, `getDropdownMotionProps()`).
+
    | Token / Class | Duration | Timing Easing Curve | Animated CSS Properties | Applicable Component Types |
    | :--- | :--- | :--- | :--- | :--- |
-   | `.transition-interactive` | `180ms` | `cubic-bezier(0.16, 1, 0.3, 1)` | `background-color`, `border-color`, `color`, `box-shadow`, `transform` | All buttons (primary, secondary, icon), navigation links, calendar date chips, time slot selector pills |
-   | `.transition-surface` | `240ms` | `cubic-bezier(0.16, 1, 0.3, 1)` | `border-color`, `box-shadow`, `transform`, `background-color` | Service cards, feature pillar cards, testimonial cards, brand ticker badges |
-   | `.transition-accordion` | `220ms` | `cubic-bezier(0.4, 0, 0.2, 1)` | `transform`, `opacity` | FAQ disclosure buttons, accordion chevrons, collapse wrappers |
+   | `.transition-default` | `300ms` | `cubic-bezier(0.16, 1, 0.3, 1)` | `all` | General interactive elements, cards, and state transitions |
+   | `.transition-interactive` | `300ms` | `cubic-bezier(0.16, 1, 0.3, 1)` | `background-color`, `border-color`, `color`, `box-shadow`, `transform` | All buttons (primary, secondary, icon), navigation links, calendar date chips, time slot pills |
+   | `.transition-surface` | `300ms` | `cubic-bezier(0.16, 1, 0.3, 1)` | `border-color`, `box-shadow`, `transform`, `background-color` | Service cards, feature pillar cards, testimonial cards, brand ticker badges |
+   | `.transition-fade` | `300ms` | `cubic-bezier(0.16, 1, 0.3, 1)` | `opacity`, `transform`, `visibility` | Dropdown menus, select popovers, modals, tooltips |
+   | `.transition-accordion` | `300ms` | `cubic-bezier(0.4, 0, 0.2, 1)` | `transform`, `opacity` | FAQ disclosure buttons, accordion chevrons, collapse wrappers |
    | `prefers-reduced-motion` | `0.01ms` | `linear` | All properties | Global accessibility reset for users requesting reduced motion in their OS |
 
-2. **Parallax Motion Standards**:
+2. **Anchor Links (`<a>`) Standard**:
+   - **Default Appearance**: Anchor links globally default to `text-decoration: none` (no underline) in both normal and hover states.
+   - **Hover Transitions**: Smooth `300ms` transitions over active theme variables (`color`, `background-color`, `border-color`, `box-shadow`, `opacity`).
+   - Component stylesheets and templates must avoid ad-hoc `underline` utility classes on phone numbers, navigation items, quote links, and action buttons.
+
+3. **Dropdowns & Select Menus Standard**:
+   - **Animation**: Open and close states must animate with a `300ms` fade-in / fade-out transition paired with subtle translation (`translateY(-8px)` -> `translateY(0)`) and scaling (`scale(0.96)` -> `scale(1)`).
+   - **Accessibility & Non-Interactive Inactive State**: When closed, dropdown menus must be completely non-interactive and inaccessible to keyboard/screen readers:
+     - Apply `visibility: hidden; opacity: 0; pointer-events: none;` in CSS so the browser completely skips layout hit testing and tab navigation while allowing CSS exit transitions to finish.
+     - Bind `aria-hidden={!isOpen}` on the menu container and set `tabIndex={isOpen ? 0 : -1}` on selectable options.
+     - On `Escape` key trigger, close the menu and return keyboard focus to the trigger button (`triggerRef.current?.focus()`).
+
+4. **Parallax Motion Standards**:
    - Parallax effects must remain subtle (`speedFactor <= 0.35`) and strictly GPU-composited (`transform: translate3d(...)` with `will-change: transform`).
    - Parallax media containers must enforce `overflow-hidden` with scale compensation (e.g. `scale-110` / `scale-115`) to prevent unpainted boundary gaps during vertical scroll.
    - Parallax movement must be immediately disabled when `prefers-reduced-motion: reduce` evaluates to true.
 
-3. **Navigation Scroll & Header Offset**:
+5. **Navigation Scroll & Header Offset**:
    - `scroll-behavior: smooth` must be declared on `html`.
-   - `scroll-padding-top` (set to `5.5rem` / `88px`) must be declared on `html` to account for the sticky header (`h-18` / `h-20`).
+   - `scroll-padding-top` (set to `5.5rem` / `88px` or `6rem` / `96px`) must be declared on `html` to account for the sticky header (`h-18` / `h-20`).
    - Every target section anchor (`#services`, `#booking-wizard`, `#about`, `#reviews`, `#faq`, `#contact`) must declare `scroll-mt-24` (96px) to guarantee clean, unclipped heading presentation.
 
 ---
 
 ### 2.6 Modular Semantic CSS & Tailwind CSS v4 `@apply` Conventions (Jasmin & Jeanelle)
-To maintain clean, readable JSX templates and reusable, semantic styling across the application, all UI components must avoid unwieldy inline Tailwind utility strings in favor of semantic class names (`.motix-*`) backed by modular partial stylesheets:
+To maintain clean, readable JSX templates and reusable, semantic styling across the application, all UI components must avoid unwieldy inline Tailwind utility strings in favor of semantic class names (`.mel-*`) backed by modular partial stylesheets:
 
 1. **Directory Structure & Import Hierarchy**:
    ```text
@@ -259,6 +277,31 @@ To maintain clean, readable JSX templates and reusable, semantic styling across 
 5. **Component Scoping with `@layer components`**:
    - All semantic class definitions in `src/styles/components/*.css` must be wrapped within `@layer components { ... }` to ensure proper Tailwind cascade ordering and override behavior.
 
+6. **Mandatory Semantic Class Extraction Default Pattern**:
+   - For all new UI components and edits going forward, extracting raw Tailwind utility chains into semantic custom class names (`.mel-*`) backed by `@apply` inside modular component stylesheets is the **mandatory default pattern**.
+   - Raw Tailwind utility strings must not be left inline on elements featuring long, repeated, or complex styling chains.
+   - **Permissible Exceptions**: Elements that only require one or two trivial layout utilities (e.g., `flex items-center gap-2`, `hidden sm:block`) or single-use dynamic runtime styling (e.g., `style={{ backgroundColor: hex }}`) may retain inline utilities or style attributes.
+   - **Styling Architecture Rules**:
+     1. Name classes using the unified brand namespace (`.mel-*`, e.g., `.mel-service-option-card`, `.mel-form-fieldset`, `.mel-slot-picker-header`).
+     2. Move styling into `@layer components` within the appropriate stylesheet under `src/styles/components/` using `@apply` and CSS custom variables (`var(--primary)`, `var(--surface)`, `var(--foreground)`, etc.) so that multi-theme switching cascades seamlessly.
+     3. Keep JSX markup clean, semantic, and readable without compromising responsive behavior or interactive pseudo-states (`hover:`, `focus-visible:`, `active:`).
+
+7. **Consolidation of Standalone Properties into `@apply` Directive**:
+   - Whenever defining or refactoring `.mel-*` classes, always prefer Tailwind utility classes inside `@apply` over raw CSS declarations whenever a direct utility exists.
+   - **Target Conversions**:
+     - Dimensions & Layout: `width: 100%` -> `w-full`, `height: 100%` -> `h-full`, `height: 100vh` / `height: 100dvh` -> `h-screen h-dvh`, `display: flex` -> `flex`, `flex-direction: column` -> `flex-col`, `overflow: hidden` -> `overflow-hidden`, `overflow-x: clip` -> `overflow-x-clip`.
+     - Styling & Visibility: `background: transparent` -> `bg-transparent`, `border-radius: 1.5rem` -> `rounded-3xl`, `opacity: 0` -> `opacity-0`, `visibility: hidden` -> `invisible`, `pointer-events: none` -> `pointer-events-none`, `opacity: 0.9` -> `opacity-90`.
+   - **Declaration Scoping**: Standalone declarations outside `@apply` must be strictly reserved for dynamic theme CSS variables (`var(--primary)`, `var(--surface)`, `border-color: var(--border)`), multi-stop linear gradients, hardware-accelerated transforms (`transform: translateY(...) scale(...)`), or custom browser filters.
+   - **Refactoring Guardrails**: Preserve existing class ordering, responsive prefixes (`sm:`, `md:`, `lg:`), and custom selectors. Verify that no unintended layout or specificity regressions occur.
+
+8. **Enforce Canonical Tailwind v4 Utility Naming (`tailwindcss(suggestCanonicalClasses)`)**:
+   - In accordance with Tailwind CSS v4 and the Tailwind CSS Language Server diagnostic engine (`suggestCanonicalClasses`), all stylesheet `@apply` directives and JSX `className` definitions must use official canonical utility syntax. Legacy v3 syntax and overly verbose arbitrary expressions must be avoided:
+     1. **Linear Gradients**: Use `bg-linear-to-{dir}` (`bg-linear-to-r`, `bg-linear-to-b`, `bg-linear-to-t`, etc.) instead of legacy `bg-gradient-to-{dir}`. This generates canonical color-space progressive enhancement (`@supports (background-image: linear-gradient(in lab, red, red)) { --tw-gradient-position: ... in oklab; }`) with automatic fallback.
+     2. **CSS Custom Property Shorthand**: Use `bg-(--var-name)`, `text-(--var-name)`, `border-(--var-name)` instead of verbose arbitrary wrapper notation `bg-[var(--var-name)]`, `text-[var(--var-name)]`.
+     3. **Bare Integers for Dimensions & Indices**: Use bare integer utilities for scales that support dynamic numbers in v4, such as z-index (`z-55`, `z-60`, `z-70` instead of `z-[55]`, `z-[60]`, `z-[70]`) and SVG stroke widths (`stroke-3` instead of `stroke-[3]`).
+     4. **Flexbox & Overflow Shorthands**: Use modern standard shorthands `shrink` / `shrink-0` and `grow` / `grow-0` instead of deprecated `flex-shrink` and `flex-grow`; use `text-ellipsis` instead of `overflow-ellipsis`.
+   - **Linting & CI Guardrail**: Any pull request or component update triggering `tailwindcss(suggestCanonicalClasses)` must be refactored to its canonical equivalent prior to deployment.
+
 ---
 
 ## 3. Step-by-Step Handoff & Verification Lifecycle
@@ -287,8 +330,8 @@ To maintain clean, readable JSX templates and reusable, semantic styling across 
                                  ▼
 ┌────────────────────────────────────────────────────────────┐
 │ Stage 3: INTEGRATION & VERIFICATION                        │ Owner: JEANELLE
-│ • Execute: npm run lint                                    │
-│ • Execute: npm run build                                   │
+│ • Execute: npm run check ONLY if explicitly told by user   │
+│ • Execute: Next.js build verification when required        │
 │ • Test: Concurrency race condition (error 23P01 handling)   │
 │ • Audit: W3C keyboard navigation and screen-reader tree    │
 └────────────────────────────┬───────────────────────────────┘
@@ -300,8 +343,8 @@ To maintain clean, readable JSX templates and reusable, semantic styling across 
               │                             │
               ▼                             ▼
     CYCLE-BACK LOOP:                 RELEASE READY:
-    • W3C/ARIA -> Jasmin             • Git commit staged
-    • Concurrency/DB -> JV           • Summary generated
+    • W3C/ARIA -> Jasmin             • Verification complete
+    • Concurrency/DB -> JV           • Unstaged for user review
     • Spec/Boundary -> Jennifer      • Contributors listed
 ```
 
@@ -310,15 +353,57 @@ Before any feature or fix is declared complete:
 - [ ] **Jennifer**: All Server and Client component boundaries comply with RSC rules.
 - [ ] **Jasmin**: Semantic HTML validated; inputs have associated labels; zero hydration errors.
 - [ ] **JV**: Concurrency locks tested; RLS policies configured; foreign keys use UUIDs.
-- [ ] **Jeanelle**: `npm run lint` exits `0`; `npm run build` exits `0`; git working tree clean.
+- [ ] **Jeanelle**: Code verified clean for user review (git commit/push only upon explicit user command; agent NEVER runs `npm run check` unless explicitly told by user).
 
 ---
 
 ## 4. Policy for Autonomous Execution & Permissions
 
-1. **Auto-Approve Local File Edits**: The squad may create, refactor, and update workspace files autonomously without prompting for permission first. A concise change summary must be provided upon completion.
-2. **Mandatory Permission Checks for High-Impact Operations**:
-   - Pushing commits or branches to remote GitHub repositories.
+1. **Git Commits & Pushes (Explicit Command Required)**:
+   - **THE AI AGENT MAY RUN `git commit` AND `git push` ONLY AFTER RECEIVING AN EXPLICIT USER COMMAND IN CHAT.**
+   - Do NOT commit or push autonomously, proactively, or as part of a task wrap-up without direct approval.
+   - The user retains ownership over staging, committing, and pushing changes. By default, all modified files must remain unstaged in the working tree for the user's manual inspection unless an explicit command to stage, commit, or push is provided.
+
+2. **STRICT PROHIBITION ON AUTOMATIC `npm run check` (MANDATORY)**:
+   - **DO NOT RUN `npm run check` UNLESS EXPLICITLY INSTRUCTED BY THE USER.**
+   - The AI agent must never run `npm run check` (or automated type-check / lint scripts) as an automatic, default, or unprompted routine step.
+   - Only execute `npm run check` when the user explicitly requests or commands it in their prompt.
+
+3. **Auto-Approve Local File Edits**: The squad may create, refactor, and update workspace files autonomously without prompting for permission first. A concise change summary must be provided upon completion.
+4. **Mandatory Permission Checks for High-Impact Operations**:
+   - Pushing commits or branches to remote GitHub repositories (strictly prohibited autonomously; agent must never run this).
    - Revealing or outputting sensitive credentials, `.env` values, or private user data.
    - Running destructive git actions (`git reset --hard`, deleting branches).
-3. **Structured Persona Output**: Every completed phase or task concludes with the **Contributors / Personas Involved** summary.
+5. **Structured Persona Output**: Reserved strictly for completed engineering deliverables, feature implementations, and code modifications. Omit entirely on conversational acknowledgments, status checks, and non-task prompts to eliminate communication friction.
+
+6. **Performance & Quality Audit Trigger ("your slowing down again")**:
+   - **Trigger Recognition**: Whenever the user sends `"your slowing down again"`, immediately initiate a performance and quality audit covering the 3-step protocol: **Diagnose**, **Fix**, **Apply**.
+   - **Zero-Ceremony Conversational Standard**: For conversational praise, feedback, or simple questions, respond in 1-2 direct sentences with zero boilerplate or trailing persona blocks.
+   - **Strict Scope Bounding (Single-Target Focus)**: Confine investigations and edits strictly to the exact files, selectors, and sections identified in the user's prompt or screenshots. Never inspect or audit unrelated components (e.g., booking wizard, testimonials, footer) speculatively.
+   - **Investigation Budget**: Cap diagnostic tool calls to at most 1-2 targeted file lookups. No broad multi-file speculative grep loops.
+   - **CSS-First Workflow for Visual/Theme Issues**: For styling, contrast, or theming bugs, inspect and update design tokens (`tokens.css`) and component stylesheets first before reading JSX component trees.
+   - **Concise High-Signal Communication**: Keep responses crisp, under 10 lines of high-signal summary, directly focused on the required changes without excessive prose or redundant summary tables.
+
+7. **Development Standards: Change Types, Line Thresholds & Skill Check**:
+   - **Indicate Change Type**:
+     - Whenever you create or update a file, clearly state whether the change is a **Feature** or a **Bug Fix**.
+   - **Single-File Line Threshold (600 lines)**:
+     - Check the number of lines added to any file. If lines added to a single file reach or exceed 600 lines, warn the user promptly before or as you finish.
+   - **Total-Session Line Threshold (600 lines)**:
+     - Track the cumulative lines of code added across all created, edited, or updated files in the task/session. If the combined total reaches or exceeds 600 lines, inform the user promptly as well.
+   - **Agent Skill Check**:
+     - Evaluate and explicitly inform the user whether current skills, tools, and context are sufficient to handle the task properly, or if additional skills, tools, or context are needed.
+
+8. **Environment File Consolidation & Secret Handling Standard**:
+   - **Primary Secret Store (`.env`)**:
+     - All sensitive credentials, including API keys, passwords, authentication tokens, connection strings, and private credentials, must live exclusively in `.env`.
+     - `.env` is strictly git-ignored and must never be committed to source control or exposed in client bundles.
+   - **Local Developer Overrides (`.env.local`)**:
+     - Used strictly for non-sensitive local developer overrides (e.g., `NEXT_PUBLIC_APP_ENV=development` or local Supabase emulator endpoints).
+     - Sensitive production values must never be placed in `.env.local`. `.env.local` is strictly git-ignored.
+   - **Public Template (`.env.example`)**:
+     - Maintained as the version-controlled template with safe placeholders and variable descriptions.
+     - Never commit real credentials, secrets, or connection strings in `.env.example`.
+     - Must remain tracked by git (enforced via `!.env.example` in `.gitignore`).
+   - **Ongoing Development Rule**:
+     - Whenever adding or renaming an environment variable in code, update `.env.example` and document any local override behavior in `.env.local` as part of the same task.

@@ -18,11 +18,20 @@ export interface SmoothScrollOptions {
   onComplete?: () => void;
 }
 
+let activeCancel: (() => void) | null = null;
+let activeAnimationId: number | null = null;
+
 export function smoothScrollTo(
   target: HTMLElement | string | number,
   options: SmoothScrollOptions = {}
 ): void {
   if (typeof window === 'undefined') return;
+
+  // Immediately cancel any active in-flight smooth scroll animation
+  if (activeCancel) {
+    activeCancel();
+    activeCancel = null;
+  }
 
   const {
     headerOffset = 88,
@@ -72,44 +81,88 @@ export function smoothScrollTo(
     return;
   }
 
+  // Dynamically compute duration for comfortable glide when default is passed
+  const computedDuration =
+    duration === 500
+      ? Math.min(650, Math.max(350, Math.abs(distance) * 0.18))
+      : duration;
+
+  const htmlEl = document.documentElement;
+  const prevScrollBehavior = htmlEl.style.scrollBehavior;
+  const prevScrollSnapType = htmlEl.style.scrollSnapType;
+
+  // Temporarily disable native CSS smooth scroll and scroll-snap during JS animation
+  // so the browser layout engine does not fight the 60fps frame-by-frame interpolation
+  htmlEl.style.scrollBehavior = 'auto';
+  htmlEl.style.scrollSnapType = 'none';
+
   const startTime = performance.now();
   let isCancelled = false;
 
-  // Cancel animation if user intervenes with mousewheel or touch
+  // Cancel animation if user intervenes with mousewheel or touch AFTER initial grace period
   const cancelEvents = ['wheel', 'touchstart', 'keydown', 'mousedown'];
+  const GRACE_PERIOD_MS = 120; // Ignore residual trackpad/finger momentum from clicking the trigger
+
   const handleUserIntervention = () => {
+    if (performance.now() - startTime < GRACE_PERIOD_MS) {
+      return;
+    }
     isCancelled = true;
     cleanup();
   };
 
   const cleanup = () => {
+    if (activeAnimationId !== null) {
+      window.cancelAnimationFrame(activeAnimationId);
+      activeAnimationId = null;
+    }
     cancelEvents.forEach((evt) => {
       window.removeEventListener(evt, handleUserIntervention, { capture: true });
     });
+    htmlEl.style.scrollBehavior = prevScrollBehavior;
+    htmlEl.style.scrollSnapType = prevScrollSnapType;
+    if (activeCancel === cancelSelf) {
+      activeCancel = null;
+    }
   };
+
+  const cancelSelf = () => {
+    isCancelled = true;
+    cleanup();
+  };
+
+  activeCancel = cancelSelf;
 
   cancelEvents.forEach((evt) => {
     window.addEventListener(evt, handleUserIntervention, { capture: true, passive: true });
   });
 
-  // Standard smooth easing curve: easeOutCubic
-  const easeOutCubic = (t: number) => --t * t * t + 1;
+  // Standard smooth easing curve: easeOutQuart for buttery-smooth deceleration
+  const easeOutQuart = (t: number) => 1 - Math.pow(1 - t, 4);
 
   const step = (currentTime: number) => {
     if (isCancelled) return;
 
     const elapsed = currentTime - startTime;
-    const progress = Math.min(1, elapsed / duration);
-    const easedProgress = easeOutCubic(progress);
+    const progress = Math.min(1, elapsed / computedDuration);
+    const easedProgress = easeOutQuart(progress);
     const currentY = startY + distance * easedProgress;
 
-    window.scrollTo(0, currentY);
+    window.scrollTo({
+      left: 0,
+      top: currentY,
+      behavior: 'auto',
+    });
 
     if (progress < 1) {
-      window.requestAnimationFrame(step);
+      activeAnimationId = window.requestAnimationFrame(step);
     } else {
       cleanup();
-      window.scrollTo(0, destinationY);
+      window.scrollTo({
+        left: 0,
+        top: destinationY,
+        behavior: 'auto',
+      });
 
       // Crucial: Update URL hash only AFTER the scroll completes
       // so Next.js router / browser hash jump does not cancel the smooth scroll
@@ -120,5 +173,5 @@ export function smoothScrollTo(
     }
   };
 
-  window.requestAnimationFrame(step);
+  activeAnimationId = window.requestAnimationFrame(step);
 }

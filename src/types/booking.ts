@@ -29,15 +29,15 @@ export interface AppointmentTimeSlot {
 /** Customer contact details submitted during booking */
 export interface CustomerContactInformation {
   customerFullName: string;
-  customerEmailAddress: string;
   customerPhoneNumber: string;
+  customerEmailAddress?: string;
 }
 
 /** Vehicle details for the booked service */
 export interface CustomerVehicleInformation {
   modelYear: number;
   manufacturerMake: string;
-  modelName: string;
+  modelName?: string;
   licensePlateNumber?: string;
   vehicleBodyType?: string;
   currentOdometerKm?: number;

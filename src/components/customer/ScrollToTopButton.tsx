@@ -46,7 +46,7 @@ export default function ScrollToTopButton({
 
   const handleScrollToTop = () => {
     smoothScrollTo(0, {
-      duration: 450,
+      duration: 500,
       updateHash: false,
     });
   };
@@ -57,13 +57,14 @@ export default function ScrollToTopButton({
       onClick={handleScrollToTop}
       aria-label="Bumalik sa itaas / Scroll to top of page"
       title="Bumalik sa itaas (Scroll to top)"
-      className={`motix-scroll-top-btn group ${
+      suppressHydrationWarning
+      className={`mel-scroll-top-btn group ${
         isScrolledDown
-          ? 'motix-scroll-top-btn-visible'
-          : 'motix-scroll-top-btn-hidden'
+          ? 'mel-scroll-top-btn-visible'
+          : 'mel-scroll-top-btn-hidden'
       } ${className}`}
     >
-      <ArrowUp className="motix-scroll-top-icon" aria-hidden="true" />
+      <ArrowUp className="mel-scroll-top-icon" aria-hidden="true" />
     </button>
   );
 }

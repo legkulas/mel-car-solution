@@ -1,89 +1,110 @@
 @layer components {
   /* ==========================================================================
-     Hero Section (MotixHero)
+     Hero Section (MelHero)
      ========================================================================== */
-  .motix-hero-section {
-    @apply relative min-h-[580px] sm:min-h-[640px] flex items-center bg-slate-950 text-white overflow-hidden;
+  .mel-hero-section {
+    @apply relative w-full min-h-dvh flex items-center justify-center bg-slate-950 text-white overflow-hidden py-20 sm:py-24;
   }
 
-  .motix-hero-bg-wrapper {
+  .mel-hero-bg-wrapper {
     @apply absolute inset-0 z-0 overflow-hidden pointer-events-none;
   }
 
-  .motix-hero-parallax-element {
+  .mel-hero-parallax-element {
     @apply absolute -inset-y-16 inset-x-0 will-change-transform scale-110;
   }
 
-  .motix-hero-overlay {
-    @apply absolute inset-0 bg-gradient-to-r from-black/95 via-black/80 to-black/40;
+  .mel-hero-overlay {
+    @apply absolute inset-0 bg-linear-to-r from-black/95 via-black/80 to-black/40;
   }
 
-  .motix-hero-container {
+  .mel-hero-container {
     @apply relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 w-full;
   }
 
-  .motix-hero-text-stack {
+  .mel-hero-text-stack {
     @apply max-w-2xl space-y-6;
   }
 
-  .motix-hero-heading {
+  .mel-hero-heading {
     @apply text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.12];
   }
 
-  .motix-hero-subtitle {
+  .mel-hero-subtitle {
     @apply text-sm sm:text-base md:text-lg text-slate-200 font-medium leading-relaxed max-w-xl;
   }
 
-  .motix-hero-cta-group {
+  .mel-hero-cta-group {
     @apply flex flex-wrap items-center gap-3 pt-2;
   }
 
-  .motix-hero-cta-primary {
-    @apply inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#f4581f] hover:bg-[#dc450e] active:bg-[#c43c0c] text-white font-extrabold text-sm shadow-lg shadow-[#f4581f]/30 transition-interactive cursor-pointer hover:scale-[1.02] active:scale-[0.98];
+  .mel-hero-cta-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3.5 rounded-lg font-extrabold text-sm shadow-lg transition-interactive cursor-pointer;
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    transform: translateY(0) scale(1);
+    will-change: transform, box-shadow;
+  }
+  .mel-hero-cta-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 12px 28px -4px rgba(206, 127, 32, 0.45), 0 6px 14px -2px rgba(0, 0, 0, 0.25);
+  }
+  .mel-hero-cta-primary:active {
+    transform: translateY(0) scale(0.98);
   }
 
-  .motix-hero-cta-secondary {
-    @apply inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-black/40 hover:bg-black/60 text-white border-2 border-white/80 hover:border-white font-extrabold text-sm transition-interactive backdrop-blur-xs cursor-pointer hover:scale-[1.02] active:scale-[0.98];
-  }
-
-  .motix-hero-trust-bar {
-    @apply pt-6 border-t border-white/20 flex flex-wrap items-center gap-6 sm:gap-10 text-xs will-change-transform;
-  }
-
-  .motix-hero-trust-card {
-    @apply space-y-1;
-  }
-
-  .motix-hero-trust-header {
-    @apply flex items-center gap-1.5 font-black text-white text-sm;
-  }
-
-  .motix-hero-trust-stars {
-    @apply flex items-center gap-1.5;
-  }
-
-  .motix-hero-trust-score {
-    @apply font-bold text-slate-300 text-[11px];
-  }
-
-  .motix-hero-scroll-prompt {
+  .mel-hero-scroll-prompt {
     @apply absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center text-white/75 hover:text-white transition-interactive;
   }
 
-  .motix-hero-scroll-link {
+  .mel-hero-scroll-link {
     @apply flex flex-col items-center gap-1 focus:outline-none;
   }
 
-  .motix-hero-scroll-label {
-    @apply text-[10px] font-black uppercase tracking-widest text-slate-300 group-hover:text-[#f4581f] transition-interactive;
+  .mel-hero-scroll-label {
+    @apply text-[10px] font-black uppercase tracking-widest transition-interactive;
+    color: var(--border);
+  }
+  .mel-hero-scroll-link:hover .mel-hero-scroll-label {
+    color: var(--primary);
   }
 
-  .motix-hero-scroll-mouse {
-    @apply w-5 h-8 rounded-full border-2 border-white/40 group-hover:border-[#f4581f] flex items-start justify-center p-1 transition-interactive;
+  .mel-hero-scroll-mouse {
+    @apply w-5 h-8 rounded-full border-2 border-white/40 flex items-start justify-center p-1 transition-interactive;
+  }
+  .mel-hero-scroll-link:hover .mel-hero-scroll-mouse {
+    border-color: var(--primary);
   }
 
-  .motix-hero-scroll-wheel {
-    @apply w-1.5 h-2 bg-[#f4581f] rounded-full;
+  .mel-hero-scroll-wheel {
+    @apply w-1.5 h-2 rounded-full;
+    background-color: var(--primary);
     animation: scrollBounce 2s infinite ease-in-out;
+  }
+
+  /* Light Theme Hero CTA & Indicators: Crisp white with soft slate accents against dark hero background */
+  [data-theme="theme-light"] .mel-hero-cta-primary {
+    background-color: var(--color-white);
+    color: var(--theme-light-text);
+  }
+  [data-theme="theme-light"] .mel-hero-cta-primary:hover {
+    background-color: var(--theme-light-surface-alt);
+    color: var(--theme-light-text-dark);
+  }
+  [data-theme="theme-light"] .mel-hero-scroll-label {
+    color: var(--theme-light-border);
+  }
+  [data-theme="theme-light"] .mel-hero-scroll-link:hover .mel-hero-scroll-label {
+    color: var(--color-white);
+  }
+  [data-theme="theme-light"] .mel-hero-scroll-mouse {
+    border-color: rgba(255, 255, 255, 0.6);
+  }
+  [data-theme="theme-light"] .mel-hero-scroll-link:hover .mel-hero-scroll-mouse {
+    border-color: var(--color-white);
+  }
+  [data-theme="theme-light"] .mel-hero-scroll-wheel {
+    background-color: var(--color-white);
   }
 }

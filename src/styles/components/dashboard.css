@@ -1,0 +1,295 @@
+@layer components {
+  /* ==========================================================================
+     Mel Gives Car Solution - Mechanic Dashboard Styles
+     Scoped under @layer components adhering to AI_NORMS.md standards
+     Refactored to canonical Tailwind v4 @apply utilities
+     ========================================================================== */
+
+  .mel-dashboard-root {
+    @apply min-h-screen pb-12;
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+
+  .mel-dashboard-header {
+    @apply sticky top-0 z-30 border-b;
+    background-color: var(--surface);
+    border-color: var(--border);
+  }
+
+  .mel-dashboard-header-inner {
+    @apply max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4;
+  }
+
+  .mel-dashboard-brand-wrap {
+    @apply flex items-center gap-3;
+  }
+
+  .mel-dashboard-back-btn {
+    @apply inline-flex items-center justify-center min-w-11 min-h-11 p-2 rounded-xl border focus:outline-none transition-interactive;
+    border-color: var(--border);
+    background-color: var(--surface);
+    color: var(--muted-foreground);
+  }
+
+  .mel-dashboard-back-btn:hover {
+    background-color: var(--surface-alt);
+    color: var(--foreground);
+  }
+
+  .mel-dashboard-back-btn:focus-visible {
+    box-shadow: 0 0 0 2px var(--primary);
+  }
+
+  .mel-dashboard-logo-box {
+    @apply relative w-8 h-8 rounded-lg overflow-hidden border shrink-0;
+    border-color: var(--border);
+    background-color: var(--color-black);
+  }
+
+  .mel-dashboard-title {
+    @apply font-bold text-sm sm:text-base leading-snug;
+    color: var(--foreground);
+  }
+
+  .mel-dashboard-subtitle {
+    @apply text-[11px];
+    color: var(--muted-foreground);
+  }
+
+  .mel-dashboard-header-actions {
+    @apply flex items-center gap-2;
+  }
+
+  .mel-dashboard-date-badge {
+    @apply text-xs font-semibold px-3 py-1 rounded-full whitespace-nowrap border;
+    background-color: var(--primary-subtle, rgba(206, 127, 32, 0.12));
+    color: var(--primary);
+    border-color: var(--border);
+  }
+
+  .mel-dashboard-main {
+    @apply max-w-5xl mx-auto px-4 sm:px-6 pt-6 flex flex-col gap-6;
+  }
+
+  .mel-dashboard-metrics-grid {
+    @apply grid grid-cols-2 sm:grid-cols-4 gap-3;
+  }
+
+  .mel-dashboard-metric-card {
+    @apply p-4 rounded-2xl border shadow-xs;
+    background-color: var(--surface);
+    border-color: var(--border);
+  }
+
+  .mel-dashboard-metric-label {
+    @apply text-xs font-semibold;
+    color: var(--muted-foreground);
+  }
+
+  .mel-dashboard-metric-value {
+    @apply text-2xl font-extrabold mt-1;
+    color: var(--foreground);
+  }
+
+  .mel-dashboard-toolbar {
+    @apply flex items-center justify-between gap-3 flex-wrap;
+  }
+
+  .mel-dashboard-tablist {
+    @apply flex items-center gap-1.5 p-1 rounded-xl border text-xs;
+    background-color: var(--surface);
+    border-color: var(--border);
+  }
+
+  .mel-dashboard-tab {
+    @apply px-3 py-1.5 rounded-lg font-medium capitalize cursor-pointer focus:outline-none transition-interactive;
+  }
+
+  .mel-dashboard-tab:focus-visible {
+    box-shadow: 0 0 0 2px var(--primary);
+  }
+
+  .mel-dashboard-tab-active {
+    @apply font-bold;
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  .mel-dashboard-tab-inactive {
+    color: var(--muted-foreground);
+  }
+
+  .mel-dashboard-tab-inactive:hover {
+    color: var(--foreground);
+    background-color: var(--surface-alt);
+  }
+
+  .mel-dashboard-blockout-btn {
+    @apply text-xs font-semibold px-3.5 py-2 rounded-xl min-h-11 inline-flex items-center justify-center cursor-pointer hover:opacity-90 focus:outline-none transition-interactive;
+    background-color: var(--foreground);
+    color: var(--background);
+  }
+
+  .mel-dashboard-blockout-btn:focus-visible {
+    box-shadow: 0 0 0 2px var(--foreground);
+  }
+
+  .mel-dashboard-section-heading {
+    @apply text-sm font-bold uppercase tracking-wider;
+    color: var(--muted-foreground);
+  }
+
+  .mel-dashboard-empty-state {
+    @apply text-center py-12 px-4 rounded-2xl border text-sm;
+    background-color: var(--surface);
+    border-color: var(--border);
+    color: var(--muted-foreground);
+  }
+
+  .mel-dashboard-appointment-card {
+    @apply p-5 rounded-2xl border shadow-xs flex flex-col gap-4 transition-surface;
+    background-color: var(--surface);
+    border-color: var(--border);
+  }
+
+  .mel-dashboard-appointment-card:hover {
+    border-color: var(--primary);
+  }
+
+  .mel-dashboard-card-top {
+    @apply flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b pb-3;
+    border-color: var(--border);
+  }
+
+  .mel-dashboard-time-badge {
+    @apply flex items-center gap-2;
+  }
+
+  .mel-dashboard-time-text {
+    @apply font-bold text-sm sm:text-base;
+    color: var(--foreground);
+  }
+
+  .mel-dashboard-detail-grid {
+    @apply grid grid-cols-1 md:grid-cols-3 gap-4 text-sm;
+  }
+
+  .mel-dashboard-detail-label {
+    @apply text-xs font-bold block uppercase tracking-wider;
+    color: var(--muted-foreground);
+  }
+
+  .mel-dashboard-detail-value {
+    @apply font-bold mt-0.5;
+    color: var(--foreground);
+  }
+
+  .mel-dashboard-detail-subtext {
+    @apply font-medium mt-0.5;
+    color: var(--foreground);
+  }
+
+  .mel-dashboard-plate-badge {
+    @apply inline-block mt-1 font-mono text-xs px-2 py-0.5 rounded border;
+    background-color: var(--surface-alt);
+    color: var(--foreground);
+    border-color: var(--border);
+  }
+
+  .mel-dashboard-phone-link {
+    @apply inline-flex items-center gap-1.5 text-xs font-semibold mt-1 min-h-11 no-underline focus:outline-none transition-interactive;
+    color: var(--primary);
+  }
+
+  .mel-dashboard-phone-link:hover {
+    color: var(--primary-hover);
+    opacity: 0.85;
+  }
+
+  .mel-dashboard-phone-link:focus-visible {
+    box-shadow: 0 0 0 2px var(--primary);
+    border-radius: 0.25rem;
+  }
+
+  .mel-dashboard-phone-icon {
+    @apply inline-block w-3.5 h-3.5 shrink-0;
+  }
+
+  [data-theme="theme-dark"] .mel-dashboard-phone-icon {
+    filter: brightness(0) invert(1);
+  }
+
+  .mel-dashboard-notes-box {
+    @apply p-3 rounded-xl border text-xs;
+    background-color: var(--primary-subtle, rgba(206, 127, 32, 0.08));
+    border-color: var(--border);
+    color: var(--foreground);
+  }
+
+  .mel-dashboard-actions-row {
+    @apply flex flex-wrap items-center gap-2 pt-2 border-t;
+    border-color: var(--border);
+  }
+
+  .mel-dashboard-action-btn-start {
+    @apply px-3.5 py-1.5 min-h-11 rounded-xl text-xs font-semibold inline-flex items-center justify-center cursor-pointer hover:opacity-90 focus:outline-none transition-interactive;
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  .mel-dashboard-action-btn-start:focus-visible {
+    box-shadow: 0 0 0 2px var(--primary);
+  }
+
+  .mel-dashboard-action-btn-complete {
+    @apply px-3.5 py-1.5 min-h-11 rounded-xl text-xs font-semibold inline-flex items-center justify-center cursor-pointer hover:opacity-90 focus:outline-none transition-interactive;
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  .mel-dashboard-action-btn-complete:focus-visible {
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+
+  .mel-dashboard-action-btn-cancel {
+    @apply px-3.5 py-1.5 min-h-11 rounded-xl border text-xs font-semibold inline-flex items-center justify-center cursor-pointer focus:outline-none transition-interactive;
+    border-color: var(--border);
+    color: var(--muted-foreground);
+    background-color: var(--surface);
+  }
+
+  .mel-dashboard-action-btn-cancel:hover {
+    background-color: rgba(220, 38, 38, 0.08);
+    color: var(--danger);
+    border-color: rgba(220, 38, 38, 0.3);
+  }
+
+  .mel-dashboard-action-btn-cancel:focus-visible {
+    box-shadow: 0 0 0 2px var(--danger);
+  }
+
+  /* Status Badges */
+  .mel-dashboard-badge {
+    @apply inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full border;
+  }
+
+  .mel-dashboard-badge-completed {
+    @apply bg-emerald-50 text-emerald-700 border-emerald-200;
+  }
+
+  .mel-dashboard-badge-in-progress {
+    @apply border;
+    background-color: var(--primary-subtle, rgba(206, 127, 32, 0.1));
+    color: var(--primary);
+    border-color: var(--border);
+  }
+
+  .mel-dashboard-badge-cancelled {
+    @apply bg-red-50 text-red-700 border-red-200;
+  }
+
+  .mel-dashboard-badge-confirmed {
+    @apply bg-amber-50 text-amber-700 border-amber-200;
+  }
+}

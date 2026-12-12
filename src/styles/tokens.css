@@ -1,38 +1,226 @@
 @theme {
-  --color-brand-primary: #f4581f;
-  --color-brand-primary-hover: #dc450e;
-  --color-brand-primary-dark: #c43c0c;
-  --color-brand-primary-light: #fff3ed;
-  --color-brand-primary-border: #fed5c2;
-  --color-brand-charcoal: #333235;
-  --color-brand-dark: #1e1e20;
-  --color-brand-gray: #f5f5f5;
-  --color-brand-accent: #6748cd;
+  --color-brand-primary: #CE7F20;
+  --color-brand-primary-hover: #b86e19;
+  --color-brand-primary-dark: #9e5d13;
+  --color-brand-primary-light: #FAF5ED;
+  --color-brand-primary-border: #EEDFC7;
+
+  --color-brand-beige: #EEDFC7;
+  --color-brand-beige-light: #FAF5ED;
+  --color-brand-beige-border: #EEDFC7;
+
+  --color-brand-green: #607938;
+  --color-brand-green-hover: #50662e;
+  --color-brand-green-dark: #415424;
+  --color-brand-green-light: #F1F5EB;
+  --color-brand-green-border: #CCD8B7;
+
+  --color-brand-brown: #533416;
+  --color-brand-brown-light: #7A4F25;
+  --color-brand-brown-dark: #3B230D;
+
+  --color-brand-charcoal: #533416;
+  --color-brand-dark: #3B230D;
+  --color-brand-gray: #FAF5ED;
+  --color-brand-accent: #607938;
+
+  /* Base Neutrals */
+  --color-white: #FFFFFF;
+  --color-black: #000000;
+
+  /* Light Theme (White & Soft Gray) Palette */
+  --color-theme-light-white: #FFFFFF;
+  --color-theme-light-slate-50: #F8FAFC;
+  --color-theme-light-slate-100: #F1F5F9;
+  --color-theme-light-slate-200: #E2E8F0;
+  --color-theme-light-slate-300: #CBD5E1;
+  --color-theme-light-slate-400: #94A3B8;
+  --color-theme-light-slate-500: #64748B;
+  --color-theme-light-slate-600: #475569;
+  --color-theme-light-slate-700: #334155;
+  --color-theme-light-slate-800: #1E293B;
+  --color-theme-light-slate-900: #0F172A;
+
+  /* Theme 3: Modern Precision Palette */
+  --color-theme-3-blue: #3B82F6;
+  --color-theme-3-blue-hover: #2563EB;
+  --color-theme-3-blue-dark: #1D4ED8;
+  --color-theme-3-sky: #60A5FA;
+  --color-theme-3-sky-light: #E0F2FE;
+  --color-theme-3-sky-border: #BAE6FD;
+  --color-theme-3-charcoal: #1F2937;
+  --color-theme-3-dark: #111827;
+  --color-theme-3-muted: #4B5563;
+  --color-theme-3-ice: #F0F9FF;
+
+  /* Dark Theme (Dark Gray) Palette */
+  --color-theme-dark-charcoal: #121417;
+  --color-theme-dark-surface: #1A1D23;
+  --color-theme-dark-surface-alt: #15181E;
+  --color-theme-dark-surface-hover: #242831;
+  --color-theme-dark-border: #2D323E;
+  --color-theme-dark-muted: #9CA3AF;
+  --color-theme-dark-silver: #F3F4F6;
+  --color-theme-dark-platinum: #E5E7EB;
+  --color-theme-dark-gray: #6B7280;
+  --color-theme-dark-topbar: #0E1013;
+  --color-theme-dark-footer: #0B0C0E;
+  --color-theme-dark-text-muted: #D1D5DB;
+
+  /* Status & Feedback Palette */
+  --color-danger: #dc2626;
+  --color-danger-dark: #991b1b;
+  --color-danger-light: #fef2f2;
+  --color-danger-border: #fecaca;
+  --color-success: #16a34a;
+  --color-success-light: #f0fdf4;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-normal: 800ms;
+  --default-transition-duration: 800ms;
+  --default-transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #333235;
-  --primary: #f4581f;
-  --primary-hover: #dc450e;
+  --background: var(--color-white);
+  --foreground: var(--color-brand-brown);
+  --primary: var(--color-brand-primary);
+  --primary-hover: var(--color-brand-primary-hover);
+  --primary-subtle: rgba(206, 127, 32, 0.1);
+  --primary-foreground: var(--color-white);
+  --surface: var(--color-white);
+  --surface-alt: var(--color-brand-primary-light);
+  --surface-hover: var(--color-brand-primary-light);
+  --border: var(--color-brand-beige);
+  --border-light: var(--color-brand-primary-light);
+  --accent: var(--color-brand-green);
+  --accent-foreground: var(--color-white);
+  --muted-foreground: var(--color-brand-brown-light);
+  --text-primary: var(--color-brand-brown);
+  --text-dark: var(--color-brand-brown-dark);
 
-  /* Standard Motion Tokens */
-  --transition-interactive: color 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  /* Status & Feedback Semantics */
+  --danger: var(--color-danger);
+  --danger-text: var(--color-danger-dark);
+  --danger-bg: var(--color-danger-light);
+  --danger-border: var(--color-danger-border);
 
-  --transition-surface: border-color 240ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  /* Component-Specific Semantics (Theme 1: Mel Warm) */
+  --card-bg: var(--surface);
+  --card-border: var(--border);
+  --card-hover-border: var(--primary);
+  --topbar-bg: var(--primary);
+  --topbar-text: var(--color-white);
+  --topbar-border: var(--primary-hover);
+  --header-bg: rgba(255, 255, 255, 0.95);
+  --header-bg-scrolled: rgba(255, 255, 255, 0.98);
+  --header-border: var(--border);
+  --header-text: var(--foreground);
+  --footer-bg: var(--color-brand-brown-dark);
+  --footer-text: var(--border);
+  --footer-border: var(--color-brand-brown);
+  --footer-tag-bg: var(--color-brand-brown);
+  --footer-tag-border: var(--color-brand-brown-light);
+  --badge-bg: var(--surface-alt);
+  --badge-text: var(--primary);
+  --badge-border: var(--border);
 
-  --transition-accordion: transform 220ms cubic-bezier(0.4, 0, 0.2, 1),
-    opacity 220ms cubic-bezier(0.4, 0, 0.2, 1);
+  /* ==========================================================================
+     Light Theme: Semantic Design Tokens (White & Soft Gray)
+     ========================================================================== */
+  --theme-light-bg: var(--color-theme-light-slate-50);
+  --theme-light-surface: var(--color-white);
+  --theme-light-surface-alt: var(--color-theme-light-slate-100);
+  --theme-light-surface-hover: var(--color-theme-light-slate-200);
+  --theme-light-primary: var(--color-theme-light-slate-700);
+  --theme-light-primary-hover: var(--color-theme-light-slate-800);
+  --theme-light-primary-subtle: rgba(51, 65, 85, 0.08);
+  --theme-light-primary-foreground: var(--color-white);
+  --theme-light-accent: var(--color-theme-light-slate-500);
+  --theme-light-accent-foreground: var(--color-white);
+  --theme-light-secondary: var(--color-theme-light-slate-400);
+  --theme-light-text: var(--color-theme-light-slate-800);
+  --theme-light-text-dark: var(--color-theme-light-slate-900);
+  --theme-light-text-muted: var(--color-theme-light-slate-500);
+  --theme-light-border: var(--color-theme-light-slate-200);
+  --theme-light-border-light: var(--color-theme-light-slate-100);
+  --theme-light-focus-ring: var(--color-theme-light-slate-600);
+
+  /* ==========================================================================
+     Theme 3: Semantic Design Tokens (Modern Blue)
+     ========================================================================== */
+  --theme-3-bg: var(--color-theme-3-ice);
+  --theme-3-surface: var(--color-white);
+  --theme-3-surface-alt: var(--color-theme-3-sky-light);
+  --theme-3-surface-hover: var(--color-theme-3-sky-border);
+  --theme-3-primary: var(--color-theme-3-blue);
+  --theme-3-primary-hover: var(--color-theme-3-blue-hover);
+  --theme-3-primary-subtle: rgba(59, 130, 246, 0.12);
+  --theme-3-primary-foreground: var(--color-white);
+  --theme-3-accent: var(--color-theme-3-blue);
+  --theme-3-accent-foreground: var(--color-white);
+  --theme-3-secondary: var(--color-theme-3-sky);
+  --theme-3-text: var(--color-theme-3-charcoal);
+  --theme-3-text-dark: var(--color-theme-3-dark);
+  --theme-3-text-muted: var(--color-theme-3-muted);
+  --theme-3-border: rgba(31, 41, 55, 0.15);
+  --theme-3-border-light: rgba(96, 165, 250, 0.35);
+  --theme-3-focus-ring: var(--color-theme-3-blue);
+
+  /* ==========================================================================
+     Dark Theme: Semantic Design Tokens (Dark Gray)
+     ========================================================================== */
+  --theme-dark-bg: var(--color-theme-dark-charcoal);
+  --theme-dark-surface: var(--color-theme-dark-surface);
+  --theme-dark-surface-alt: var(--color-theme-dark-surface-alt);
+  --theme-dark-surface-hover: var(--color-theme-dark-surface-hover);
+  --theme-dark-primary: var(--color-theme-dark-platinum);
+  --theme-dark-primary-hover: var(--color-white);
+  --theme-dark-primary-subtle: rgba(229, 231, 235, 0.12);
+  --theme-dark-primary-foreground: var(--color-theme-dark-charcoal);
+  --theme-dark-accent: var(--color-theme-dark-platinum);
+  --theme-dark-accent-foreground: var(--color-theme-dark-charcoal);
+  --theme-dark-secondary: var(--color-theme-dark-gray);
+  --theme-dark-text: var(--color-theme-dark-silver);
+  --theme-dark-text-dark: var(--color-white);
+  --theme-dark-text-muted: var(--color-theme-dark-muted);
+  --theme-dark-border: rgba(243, 244, 246, 0.14);
+  --theme-dark-border-light: rgba(243, 244, 246, 0.22);
+  --theme-dark-focus-ring: var(--color-theme-dark-platinum);
+
+  /* Standard Motion Tokens (Repository-Wide 800ms Standard Primitive) */
+  --duration-default: 800ms;
+  --duration-normal: 800ms;
+  --ease-default: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --transition-default: all 800ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  --transition-interactive: color 800ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 800ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 800ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 800ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 800ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 800ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  --transition-surface: border-color 800ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 800ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 800ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 800ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 800ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  --transition-accordion: transform 800ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 800ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  --transition-fade: opacity 800ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 800ms cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 800ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@utility transition-default {
+  transition: var(--transition-default);
 }
 
 @utility transition-interactive {
@@ -45,4 +233,153 @@
 
 @utility transition-accordion {
   transition: var(--transition-accordion);
+}
+
+@utility transition-fade {
+  transition: var(--transition-fade);
+}
+
+@utility transition-800 {
+  transition-duration: 800ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@utility duration-800 {
+  transition-duration: 800ms;
+}
+
+@utility transition-300 {
+  transition-duration: 800ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==========================================================================
+   Scoped Theme Rules (Light Theme: White & Gray Dynamic Application)
+   ========================================================================== */
+[data-theme="theme-light"],
+.theme-light {
+  --background: var(--theme-light-bg);
+  --foreground: var(--theme-light-text);
+  --primary: var(--theme-light-primary);
+  --primary-hover: var(--theme-light-primary-hover);
+  --primary-subtle: var(--theme-light-primary-subtle);
+  --primary-foreground: var(--theme-light-primary-foreground);
+  --surface: var(--theme-light-surface);
+  --surface-alt: var(--theme-light-surface-alt);
+  --surface-hover: var(--theme-light-surface-hover);
+  --accent: var(--theme-light-accent);
+  --accent-foreground: var(--theme-light-accent-foreground);
+  --border: var(--theme-light-border);
+  --border-light: var(--theme-light-border-light);
+  --muted-foreground: var(--theme-light-text-muted);
+  --text-primary: var(--theme-light-text);
+  --text-dark: var(--theme-light-text-dark);
+
+  /* Component-Specific Semantics (Light Theme: White & Soft Gray) */
+  --card-bg: var(--theme-light-surface);
+  --card-border: var(--theme-light-border);
+  --card-hover-border: var(--theme-light-secondary);
+  --topbar-bg: var(--theme-light-surface-alt);
+  --topbar-text: var(--theme-light-text);
+  --topbar-border: var(--theme-light-border);
+  --header-bg: rgba(255, 255, 255, 0.95);
+  --header-bg-scrolled: rgba(248, 250, 252, 0.98);
+  --header-border: var(--theme-light-border);
+  --header-text: var(--theme-light-text);
+  --footer-bg: var(--theme-light-surface-alt);
+  --footer-text: var(--theme-light-primary);
+  --footer-border: var(--theme-light-border);
+  --footer-tag-bg: var(--theme-light-surface);
+  --footer-tag-border: var(--color-theme-light-slate-300);
+  --badge-bg: var(--theme-light-surface-alt);
+  --badge-text: var(--theme-light-primary);
+  --badge-border: var(--color-theme-light-slate-300);
+}
+
+/* ==========================================================================
+   Scoped Theme Rules (Theme 3: Modern Precision Dynamic Application)
+   ========================================================================== */
+[data-theme="theme-3"],
+[data-theme="mel-classic"],
+.theme-3,
+.theme-classic {
+  --background: var(--theme-3-bg);
+  --foreground: var(--theme-3-text);
+  --primary: var(--theme-3-primary);
+  --primary-hover: var(--theme-3-primary-hover);
+  --primary-subtle: var(--theme-3-primary-subtle);
+  --primary-foreground: var(--theme-3-primary-foreground);
+  --surface: var(--theme-3-surface);
+  --surface-alt: var(--theme-3-surface-alt);
+  --surface-hover: var(--theme-3-surface-hover);
+  --accent: var(--theme-3-accent);
+  --accent-foreground: var(--theme-3-accent-foreground);
+  --border: var(--theme-3-border);
+  --border-light: var(--theme-3-border-light);
+  --muted-foreground: var(--theme-3-text-muted);
+  --text-primary: var(--theme-3-text);
+  --text-dark: var(--theme-3-text-dark);
+
+  /* Component-Specific Semantics (Theme 3: Modern Precision) */
+  --card-bg: var(--theme-3-surface);
+  --card-border: rgba(31, 41, 55, 0.12);
+  --card-hover-border: var(--theme-3-primary);
+  --topbar-bg: var(--theme-3-text);
+  --topbar-text: var(--theme-3-bg);
+  --topbar-border: rgba(96, 165, 250, 0.25);
+  --header-bg: rgba(240, 249, 255, 0.95);
+  --header-bg-scrolled: rgba(255, 255, 255, 0.98);
+  --header-border: rgba(31, 41, 55, 0.1);
+  --header-text: var(--theme-3-text);
+  --footer-bg: var(--color-theme-3-dark);
+  --footer-text: var(--theme-3-bg);
+  --footer-border: rgba(240, 249, 255, 0.15);
+  --footer-tag-bg: var(--theme-3-text);
+  --footer-tag-border: rgba(96, 165, 250, 0.3);
+  --badge-bg: rgba(59, 130, 246, 0.12);
+  --badge-text: var(--color-theme-3-blue-dark);
+  --badge-border: rgba(59, 130, 246, 0.35);
+}
+
+/* ==========================================================================
+   Scoped Theme Rules (Dark Theme: Dark Gray Dynamic Application)
+   ========================================================================== */
+[data-theme="theme-dark"],
+.theme-dark {
+  --background: var(--theme-dark-bg);
+  --foreground: var(--theme-dark-text);
+  --primary: var(--theme-dark-primary);
+  --primary-hover: var(--theme-dark-primary-hover);
+  --primary-subtle: var(--theme-dark-primary-subtle);
+  --primary-foreground: var(--theme-dark-primary-foreground);
+  --surface: var(--theme-dark-surface);
+  --surface-alt: var(--theme-dark-surface-alt);
+  --surface-hover: var(--theme-dark-surface-hover);
+  --accent: var(--theme-dark-accent);
+  --accent-foreground: var(--theme-dark-accent-foreground);
+  --border: var(--theme-dark-border);
+  --border-light: var(--theme-dark-border-light);
+  --muted-foreground: var(--theme-dark-text-muted);
+  --text-primary: var(--theme-dark-text);
+  --text-dark: var(--theme-dark-text-dark);
+
+  /* Component-Specific Semantics (Dark Theme: Dark Gray) */
+  --card-bg: var(--theme-dark-surface);
+  --card-border: rgba(243, 244, 246, 0.14);
+  --card-hover-border: rgba(243, 244, 246, 0.4);
+  --topbar-bg: var(--color-theme-dark-topbar);
+  --topbar-text: var(--theme-dark-text);
+  --topbar-border: rgba(243, 244, 246, 0.12);
+  --header-bg: rgba(18, 20, 23, 0.95);
+  --header-bg-scrolled: rgba(26, 29, 35, 0.98);
+  --header-border: rgba(243, 244, 246, 0.12);
+  --header-text: var(--theme-dark-text);
+  --footer-bg: var(--color-theme-dark-footer);
+  --footer-text: var(--color-theme-dark-text-muted);
+  --footer-border: rgba(243, 244, 246, 0.12);
+  --footer-tag-bg: var(--theme-dark-surface);
+  --footer-tag-border: rgba(243, 244, 246, 0.2);
+  --badge-bg: rgba(243, 244, 246, 0.1);
+  --badge-text: var(--theme-dark-primary);
+  --badge-border: rgba(243, 244, 246, 0.25);
 }

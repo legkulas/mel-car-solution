@@ -32,7 +32,17 @@ export default function ScrollReveal({
   as: Component = 'div',
 }: ScrollRevealProps) {
   const [isVisible, setIsVisible] = useState(false);
+  const [isSettled, setIsSettled] = useState(false);
   const containerRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (isVisible) {
+      const timer = window.setTimeout(() => {
+        setIsSettled(true);
+      }, delayMs + 850);
+      return () => window.clearTimeout(timer);
+    }
+  }, [isVisible, delayMs]);
 
   useEffect(() => {
     // If IntersectionObserver is unsupported in legacy environment, reveal gracefully
@@ -78,7 +88,7 @@ export default function ScrollReveal({
   return (
     <Component
       ref={containerRef}
-      style={delayMs > 0 ? { transitionDelay: `${delayMs}ms` } : undefined}
+      style={!isSettled && delayMs > 0 ? { transitionDelay: `${delayMs}ms` } : undefined}
       className={`${animationClass} ${isVisible ? 'reveal-visible' : ''} ${className}`}
     >
       {children}

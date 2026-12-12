@@ -1,163 +1,307 @@
 @layer components {
   /* ==========================================================================
-     FAQ Section (FaqSection)
-     ========================================================================== */
-  .motix-faq-section {
-    @apply py-14 bg-white border-t border-gray-200 scroll-mt-28;
-  }
-
-  .motix-faq-container {
-    @apply max-w-4xl mx-auto px-4 sm:px-6;
-  }
-
-  .motix-faq-header {
-    @apply text-center max-w-2xl mx-auto mb-10;
-  }
-
-  .motix-faq-badge {
-    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fff3ed] text-[#f4581f] text-xs font-bold mb-2 border border-[#fed5c2];
-  }
-
-  .motix-faq-title {
-    @apply text-2xl sm:text-3xl font-black text-slate-950 tracking-tight;
-  }
-
-  .motix-faq-subtitle {
-    @apply text-xs sm:text-sm text-slate-600 mt-2 font-medium;
-  }
-
-  .motix-faq-list {
-    @apply space-y-3;
-  }
-
-  .motix-faq-item {
-    @apply border-2 border-slate-200 rounded-2xl overflow-hidden transition-surface bg-white hover:border-[#fed5c2];
-  }
-
-  .motix-faq-trigger {
-    @apply w-full flex items-center justify-between p-4 sm:p-5 text-left font-extrabold text-sm sm:text-base text-slate-900 hover:text-[#f4581f] transition-interactive cursor-pointer;
-  }
-
-  .motix-faq-question {
-    @apply pr-4;
-  }
-
-  .motix-faq-icon-box {
-    @apply p-1.5 rounded-lg bg-[#fff3ed] text-[#f4581f] shrink-0 transition-accordion;
-  }
-
-  .motix-faq-icon-box-open {
-    @apply rotate-180 bg-[#f4581f] text-white;
-  }
-
-  .motix-faq-answer {
-    @apply px-5 pb-5 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 bg-slate-50/50;
-  }
-
-  /* ==========================================================================
      Workshop Location Section (WorkshopLocationSection)
      ========================================================================== */
-  .motix-location-section {
-    @apply py-14 bg-gradient-to-b from-white via-orange-50/20 to-[#f5f5f5] border-t border-gray-200 scroll-mt-28;
+  .mel-location-section {
+    @apply w-full min-h-dvh flex flex-col justify-center py-16 sm:py-24 border-t scroll-mt-28 transition-colors;
+    background-color: var(--background);
+    border-top-color: var(--border);
   }
 
-  .motix-location-container {
-    @apply max-w-6xl mx-auto px-4 sm:px-6;
+  .mel-location-container {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 w-full;
   }
 
-  .motix-location-card {
-    @apply bg-white rounded-3xl border-2 border-slate-200 p-6 sm:p-8 lg:p-10 shadow-lg flex flex-col lg:flex-row items-stretch justify-between gap-8;
+  .mel-location-header {
+    @apply text-center max-w-2xl mx-auto mb-6 flex flex-col items-center justify-center;
   }
 
-  .motix-location-details {
+  .mel-location-card {
+    @apply rounded-3xl border-2 p-6 sm:p-8 lg:p-10 shadow-lg flex flex-col gap-8 transition-surface;
+    background-color: var(--card-bg);
+    border-color: var(--card-border);
+  }
+
+  .mel-location-grid {
+    @apply flex flex-col lg:flex-row items-stretch justify-between gap-8;
+  }
+
+  .mel-location-details {
     @apply flex-1 flex flex-col justify-between;
   }
 
-  .motix-location-badge {
-    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fff3ed] text-[#f4581f] text-xs font-bold mb-3 border border-[#fed5c2];
+  .mel-location-badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border transition-interactive;
+    background-color: var(--badge-bg);
+    color: var(--badge-text);
+    border-color: var(--badge-border);
+    transform: scale(1);
+    will-change: transform;
+  }
+  .mel-location-badge:hover {
+    border-color: var(--primary);
+    transform: scale(1.04);
   }
 
-  .motix-location-title {
-    @apply text-2xl sm:text-3xl font-black text-slate-950 tracking-tight;
+  .mel-location-title {
+    @apply text-2xl sm:text-3xl font-black tracking-tight;
+    color: var(--foreground);
   }
 
-  .motix-location-subtitle {
-    @apply text-xs sm:text-sm text-slate-600 mt-2 font-medium leading-relaxed;
+  .mel-location-subtitle {
+    @apply text-xs sm:text-sm mt-2 font-medium leading-relaxed;
+    color: var(--muted-foreground);
   }
 
-  .motix-location-info-stack {
+  .mel-location-info-stack {
     @apply mt-6 space-y-4;
   }
 
-  .motix-location-info-item {
+  .mel-location-info-item {
     @apply flex items-start gap-3 text-xs sm:text-sm;
   }
 
-  .motix-location-info-icon {
-    @apply p-2 rounded-xl bg-[#fff3ed] text-[#f4581f] shrink-0 border border-[#fed5c2];
+  .mel-location-info-icon {
+    @apply p-2 rounded-xl shrink-0 border transition-interactive;
+    background-color: var(--surface-alt);
+    color: var(--primary);
+    border-color: var(--border);
+    transform: scale(1);
+    will-change: transform;
+  }
+  .mel-location-info-item:hover .mel-location-info-icon {
+    transform: scale(1.1);
+    border-color: var(--primary);
   }
 
-  .motix-location-info-icon-emerald {
-    @apply p-2 rounded-xl bg-emerald-50 text-emerald-700 shrink-0 border border-emerald-200;
+  .mel-location-info-icon-emerald {
+    @apply p-2 rounded-xl shrink-0 border transition-interactive;
+    background-color: var(--surface-alt);
+    color: var(--primary);
+    border-color: var(--border);
   }
 
-  .motix-location-info-label {
-    @apply block text-slate-900 font-extrabold;
+  .mel-location-phone-icon {
+    @apply w-5 h-5 inline shrink-0;
+    color: var(--primary);
   }
 
-  .motix-location-info-body {
-    @apply text-slate-600 block mt-0.5;
+  .mel-location-phone-icon,
+  .mel-location-section .lucide-external-link,
+  .mel-location-section .lucide-map-pin,
+  .lucide-external-link,
+  .lucide-map-pin {
+    color: var(--primary);
   }
 
-  .motix-location-info-note {
-    @apply text-[11px] font-bold text-[#f4581f];
+  .mel-location-info-label {
+    @apply block font-extrabold;
+    color: var(--foreground);
   }
 
-  .motix-location-info-subtext {
-    @apply text-[11px] text-slate-500 font-medium;
+  .mel-location-info-body {
+    @apply block mt-0.5;
+    color: var(--muted-foreground);
   }
 
-  .motix-location-phone-group {
+  .mel-location-info-note {
+    @apply text-[11px] font-bold;
+    color: var(--primary);
+  }
+
+  .mel-location-info-subtext {
+    @apply text-[11px] font-medium opacity-80;
+    color: var(--muted-foreground);
+  }
+
+  .mel-location-phone-group {
     @apply flex flex-wrap items-center gap-3 mt-1;
   }
 
-  .motix-location-phone-item {
+  .mel-location-phone-separator {
+    @apply select-none font-medium opacity-40 px-0.5;
+    color: var(--muted-foreground);
+  }
+
+  .mel-location-phone-item {
     @apply inline-flex items-center gap-1.5;
   }
 
-  .motix-location-phone-link {
-    @apply font-black text-emerald-800 hover:text-emerald-950 underline text-sm;
+  .mel-location-phone-link {
+    @apply font-black no-underline text-sm transition-interactive;
+    color: var(--primary);
+  }
+  .mel-location-phone-link:hover {
+    color: var(--primary-hover);
   }
 
-  .motix-location-reassurance {
-    @apply mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-slate-900 font-bold;
+  .mel-location-reassurance {
+    @apply mt-5 pt-3 border-t flex items-center gap-2 text-xs font-bold;
+    border-top-color: var(--border);
+    color: var(--foreground);
   }
 
-  .motix-location-quick-card {
-    @apply w-full lg:w-80 bg-[#fff3ed] border-2 border-[#fed5c2] rounded-2xl p-6 flex flex-col justify-between;
+  /* ==========================================================================
+     Quick Consultation Card (Right red-box in Location Card)
+     ========================================================================== */
+  .mel-location-quick-card,
+  .mel-location-quick-banner {
+    @apply w-full lg:w-80 lg:shrink-0 border-2 rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6 shadow-sm transition-surface;
+    background-color: var(--surface-alt);
+    border-color: var(--border);
+    transform: translateY(0);
+    will-change: transform, box-shadow;
+  }
+  .mel-location-quick-card:hover,
+  .mel-location-quick-banner:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary);
+    box-shadow: 0 12px 28px -4px rgba(0, 0, 0, 0.12);
   }
 
-  .motix-location-quick-badge {
-    @apply text-[11px] font-extrabold uppercase tracking-wider text-[#f4581f];
+  .mel-location-quick-badge {
+    @apply inline-block text-[11px] font-extrabold uppercase tracking-wider;
+    color: var(--primary);
   }
 
-  .motix-location-quick-title {
-    @apply text-lg font-black text-slate-950 mt-1;
+  .mel-location-quick-title {
+    @apply text-lg sm:text-xl font-black leading-snug mt-2;
+    color: var(--foreground);
   }
 
-  .motix-location-quick-desc {
-    @apply text-xs text-slate-600 mt-2 leading-relaxed;
+  .mel-location-quick-desc {
+    @apply text-xs leading-relaxed mt-2.5;
+    color: var(--muted-foreground);
   }
 
-  .motix-location-quick-actions {
-    @apply mt-6 space-y-2.5;
+  .mel-location-quick-actions {
+    @apply flex flex-col gap-2.5 pt-2;
   }
 
-  .motix-location-call-btn {
-    @apply w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-extrabold text-xs shadow-md transition-interactive hover:scale-[1.01] active:scale-[0.99];
+  .mel-location-book-btn {
+    @apply w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-extrabold text-xs sm:text-sm shadow-md transition-interactive cursor-pointer;
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    transform: translateY(0) scale(1);
+    will-change: transform, box-shadow;
+  }
+  .mel-location-book-btn:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 10px 24px -4px rgba(206, 127, 32, 0.38), 0 4px 10px -2px rgba(0, 0, 0, 0.15);
+  }
+  .mel-location-book-btn:active {
+    transform: translateY(0) scale(0.98);
   }
 
-  .motix-location-book-btn {
-    @apply w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#f4581f] hover:bg-[#dc450e] active:bg-[#c43c0c] text-white font-extrabold text-xs shadow-md transition-interactive hover:scale-[1.01] active:scale-[0.99];
+  /* Unified Quick Actions in Dark Theme: Same lighter white background & darker gray text */
+  [data-theme="theme-dark"] .mel-location-quick-actions a,
+  [data-theme="theme-dark"] .mel-location-book-btn {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  [data-theme="theme-dark"] .mel-location-quick-actions a:hover,
+  [data-theme="theme-dark"] .mel-location-book-btn:hover {
+    background-color: var(--primary-hover);
+    color: var(--primary-foreground);
+  }
+
+
+  /* ==========================================================================
+     Map Locator Widget
+     ========================================================================== */
+  .mel-location-map-wrapper {
+    @apply w-full flex flex-col rounded-2xl overflow-hidden border-2 shadow-xs transition-surface shrink-0;
+    background-color: var(--card-bg);
+    border-color: var(--card-border);
+  }
+
+  .mel-location-map-header {
+    @apply px-4 py-3 flex items-center justify-between border-b text-xs;
+    background-color: var(--surface-alt);
+    color: var(--foreground);
+    border-bottom-color: var(--border);
+  }
+
+  .mel-location-map-header-left {
+    @apply flex items-center gap-2 min-w-0;
+  }
+
+  .mel-location-map-header-pin {
+    @apply w-4 h-4 shrink-0;
+    color: var(--primary);
+  }
+
+  .mel-location-map-header-title {
+    @apply font-bold text-xs truncate;
+    color: var(--foreground);
+  }
+
+  .mel-location-map-badge {
+    @apply text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded border shrink-0;
+    background-color: var(--badge-bg);
+    color: var(--badge-text);
+    border-color: var(--badge-border);
+  }
+
+  .mel-location-map-frame {
+    @apply relative w-full h-70 sm:h-80 min-h-70 sm:min-h-80;
+    background-color: var(--surface-alt);
+  }
+
+  .mel-location-map-iframe {
+    @apply w-full h-full border-0 block;
+  }
+
+  .mel-location-map-actions {
+    @apply p-3 border-t flex flex-wrap items-center justify-between gap-2;
+    background-color: var(--surface-alt);
+    border-top-color: var(--border);
+  }
+
+  .mel-location-map-actions-hint {
+    @apply text-[11px] font-medium flex items-center gap-1;
+    color: var(--muted-foreground);
+  }
+
+  .mel-location-map-actions-btns {
+    @apply flex items-center gap-2;
+  }
+
+  .mel-location-map-link-btn {
+    @apply inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-11 rounded-lg text-xs font-bold transition-interactive cursor-pointer select-none;
+    transform: translateY(0) scale(1);
+    will-change: transform;
+  }
+  .mel-location-map-link-btn:hover {
+    transform: translateY(-1px) scale(1.02);
+  }
+  .mel-location-map-link-btn:active {
+    transform: translateY(0) scale(0.98);
+  }
+  .mel-location-map-link-btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--primary);
+  }
+
+  .mel-location-map-link-gmaps {
+    @apply border shadow-2xs;
+    background-color: var(--surface);
+    color: var(--foreground);
+    border-color: var(--border);
+  }
+  .mel-location-map-link-gmaps:hover {
+    background-color: var(--surface-hover);
+  }
+
+  .mel-location-map-link-waze {
+    @apply border;
+    background-color: var(--surface-alt);
+    color: var(--primary);
+    border-color: var(--border);
+  }
+  .mel-location-map-link-waze:hover {
+    background-color: var(--surface-hover);
   }
 }

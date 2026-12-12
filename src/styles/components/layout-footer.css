@@ -1,155 +1,251 @@
 @layer components {
   /* ==========================================================================
+     Root Layout (layout.tsx)
+     ========================================================================== */
+  .mel-html-root {
+    @apply min-h-full antialiased scroll-smooth overflow-x-clip;
+  }
+
+  .mel-body-root {
+    @apply min-h-full flex flex-col font-sans bg-(--background) text-(--foreground) antialiased w-full overflow-x-clip;
+  }
+
+  .mel-skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-60 focus:px-4 focus:py-2 focus:bg-(--primary) focus:text-(--primary-foreground) focus:font-semibold focus:rounded-xl focus:shadow-lg focus:outline-none transition-interactive;
+  }
+
+  /* ==========================================================================
      Page Layout & Booking Container (page.tsx)
      ========================================================================== */
-  .motix-page-root {
-    @apply min-h-screen bg-white text-gray-900 flex flex-col justify-between font-sans;
+  .mel-page-root {
+    @apply min-h-screen w-full flex flex-col justify-between font-sans overflow-x-clip;
+    background-color: var(--background);
+    color: var(--foreground);
+    transition: background-color var(--duration-default, 800ms) var(--ease-default, cubic-bezier(0.16, 1, 0.3, 1)),
+      color var(--duration-default, 800ms) var(--ease-default, cubic-bezier(0.16, 1, 0.3, 1));
   }
 
-  .motix-main-content {
-    @apply flex-1 scroll-mt-24;
+  .mel-main-content {
+    @apply flex-1 w-full scroll-mt-24 overflow-x-clip;
   }
 
-  .motix-wizard-section {
-    @apply max-w-5xl mx-auto px-4 sm:px-6 w-full py-12 scroll-mt-28;
+  .mel-wizard-section {
+    @apply w-full py-12 scroll-mt-28;
   }
 
-  .motix-wizard-header {
+  .mel-wizard-section-header {
     @apply text-center max-w-xl mx-auto mb-6;
   }
 
-  .motix-wizard-badge {
-    @apply text-xs font-bold uppercase tracking-widest text-[#f4581f] bg-[#fff3ed] px-3 py-1 rounded-full border border-[#fed5c2];
+  .mel-wizard-section-badge {
+    @apply text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full border transition-interactive;
+    background-color: var(--badge-bg);
+    color: var(--badge-text);
+    border-color: var(--badge-border);
   }
 
-  .motix-wizard-title {
-    @apply text-2xl sm:text-3xl font-black text-slate-950 mt-2;
+  .mel-wizard-section-title {
+    @apply text-2xl sm:text-3xl font-black mt-2;
+    color: var(--foreground);
   }
 
-  .motix-wizard-subtitle {
-    @apply text-xs sm:text-sm text-slate-600 mt-1 font-medium;
+  .mel-wizard-section-subtitle {
+    @apply text-xs sm:text-sm mt-1 font-medium;
+    color: var(--muted-foreground);
   }
 
   /* ==========================================================================
      Footer Landmark (page.tsx)
      ========================================================================== */
-  .motix-footer-root {
-    @apply bg-slate-950 text-white border-t border-slate-800 py-12 text-xs;
+  .mel-footer-root {
+    @apply py-12 text-xs border-t;
+    background-color: var(--footer-bg);
+    color: var(--footer-text);
+    border-top-color: var(--footer-border);
+    transition: background-color var(--duration-default, 800ms) var(--ease-default, cubic-bezier(0.16, 1, 0.3, 1)),
+      color var(--duration-default, 800ms) var(--ease-default, cubic-bezier(0.16, 1, 0.3, 1)),
+      border-color var(--duration-default, 800ms) var(--ease-default, cubic-bezier(0.16, 1, 0.3, 1));
   }
 
-  .motix-footer-container {
+  .mel-footer-container {
     @apply max-w-6xl mx-auto px-4 sm:px-6;
   }
 
-  .motix-footer-grid {
-    @apply grid grid-cols-1 md:grid-cols-4 gap-8 mb-8 pb-8 border-b border-slate-800;
+  .mel-footer-grid {
+    @apply grid grid-cols-1 md:grid-cols-4 gap-8 mb-8 pb-8 border-b;
+    border-bottom-color: var(--footer-border);
   }
 
-  .motix-footer-brand-col {
+  .mel-footer-brand-col {
     @apply space-y-3;
   }
 
-  .motix-footer-brand-header {
+  .mel-footer-brand-header {
     @apply flex items-center gap-3;
   }
 
-  .motix-footer-brand-logo-frame {
-    @apply relative w-10 h-10 rounded-xl overflow-hidden border border-slate-700 bg-black shrink-0;
+  .mel-footer-brand-logo-frame {
+    @apply relative w-10 h-10 rounded-xl overflow-hidden shrink-0;
+    border: 1px solid var(--footer-border);
+    background-color: rgba(0, 0, 0, 0.25);
+  }
+  [data-theme="theme-light"] .mel-footer-brand-logo-frame {
+    background-color: var(--color-white);
   }
 
-  .motix-footer-brand-title {
-    @apply font-black text-white text-base block leading-tight;
+  .mel-footer-brand-title {
+    @apply font-black text-base block leading-tight;
+    color: var(--footer-text);
   }
 
-  .motix-footer-brand-subtitle {
-    @apply text-[11px] text-[#f4581f] font-medium;
+  .mel-footer-brand-subtitle {
+    @apply text-[11px] font-semibold;
+    color: var(--primary);
   }
 
-  .motix-footer-brand-desc {
-    @apply text-slate-400 text-xs leading-relaxed;
+  .mel-footer-brand-desc {
+    @apply text-xs leading-relaxed opacity-85;
+    color: var(--footer-text);
   }
 
-  .motix-footer-heading {
-    @apply font-extrabold text-white text-xs uppercase tracking-wider mb-3;
+  .mel-footer-why-list {
+    @apply mt-3 space-y-1.5 text-[11px] font-medium opacity-90;
+    color: var(--footer-text);
   }
 
-  .motix-footer-services-list {
-    @apply space-y-1.5 text-slate-400 text-xs;
-  }
-
-  .motix-footer-service-link {
-    @apply hover:text-[#f4581f] transition-interactive;
-  }
-
-  .motix-footer-vehicles-desc {
-    @apply text-slate-400 text-xs leading-relaxed mb-2;
-  }
-
-  .motix-footer-tags-wrapper {
-    @apply flex flex-wrap gap-1.5 text-[10px] font-bold text-slate-300;
-  }
-
-  .motix-footer-vehicle-tag {
-    @apply px-2 py-0.5 rounded bg-slate-800 border border-slate-700;
-  }
-
-  .motix-footer-contact-stack {
-    @apply space-y-2 text-slate-400 text-xs;
-  }
-
-  .motix-footer-phone-row {
-    @apply flex items-center gap-2 flex-wrap;
-  }
-
-  .motix-footer-phone-item {
-    @apply inline-flex items-center gap-1;
-  }
-
-  .motix-footer-phone-link {
-    @apply hover:text-white font-bold text-slate-300 transition-interactive;
-  }
-
-  .motix-footer-phone-separator {
-    @apply text-slate-600 select-none;
-  }
-
-  .motix-footer-info-row {
+  .mel-footer-why-item {
     @apply flex items-center gap-1.5;
   }
 
-  .motix-footer-info-row-start {
+  .mel-footer-why-icon {
+    @apply w-3.5 h-3.5 shrink-0;
+    color: var(--primary);
+  }
+
+  .mel-footer-heading {
+    @apply font-extrabold text-xs uppercase tracking-wider mb-3;
+    color: var(--footer-text);
+  }
+
+  .mel-footer-services-list {
+    @apply space-y-1.5 text-xs opacity-80;
+    color: var(--footer-text);
+  }
+
+  .mel-footer-service-link {
+    @apply inline-block transition-interactive;
+    transform: translateX(0);
+    will-change: transform;
+  }
+  .mel-footer-service-link:hover {
+    color: var(--primary);
+    transform: translateX(4px);
+  }
+
+  .mel-footer-vehicles-desc {
+    @apply text-xs leading-relaxed mb-2 opacity-85;
+    color: var(--footer-text);
+  }
+
+  .mel-footer-tags-wrapper {
+    @apply flex flex-wrap gap-1.5 text-[10px] font-bold;
+  }
+
+  .mel-footer-vehicle-tag {
+    @apply px-2 py-0.5 rounded border transition-interactive inline-block;
+    background-color: var(--footer-tag-bg);
+    border-color: var(--footer-tag-border);
+    color: var(--footer-text);
+    transform: translateY(0);
+    will-change: transform;
+  }
+  .mel-footer-vehicle-tag:hover {
+    border-color: var(--primary);
+    color: var(--color-white);
+    transform: translateY(-1px);
+  }
+
+  .mel-footer-contact-stack {
+    @apply space-y-2 text-xs opacity-85;
+    color: var(--footer-text);
+  }
+
+  .mel-footer-phone-row {
+    @apply flex items-center gap-2 flex-wrap;
+  }
+
+  .mel-footer-phone-item {
+    @apply inline-flex items-center gap-1;
+  }
+
+  .mel-footer-phone-link {
+    @apply font-bold transition-interactive;
+    color: var(--footer-text);
+  }
+  .mel-footer-phone-link:hover {
+    color: var(--primary);
+  }
+
+  .mel-footer-phone-separator {
+    @apply select-none opacity-40;
+    color: var(--footer-text);
+  }
+
+  .mel-footer-info-row {
+    @apply flex items-center gap-1.5;
+  }
+
+  .mel-footer-info-row-start {
     @apply flex items-start gap-1.5;
   }
 
-  .motix-footer-info-icon {
-    @apply w-3.5 h-3.5 text-[#f4581f] shrink-0;
+  .mel-footer-info-icon {
+    @apply w-3.5 h-3.5 shrink-0;
+    color: var(--primary);
   }
 
-  .motix-footer-payment-wrapper {
+  .mel-footer-phone-icon {
+    @apply w-3.5 h-3.5 shrink-0 opacity-90;
+    filter: brightness(0) invert(1);
+  }
+  [data-theme="theme-light"] .mel-footer-phone-icon {
+    filter: none;
+    opacity: 0.85;
+  }
+
+  .mel-footer-payment-wrapper {
     @apply pt-2;
   }
 
-  .motix-footer-payment-badge {
-    @apply inline-block text-[10px] font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-800 px-2 py-0.5 rounded;
+  .mel-footer-payment-badge {
+    @apply inline-block text-[10px] font-bold px-2 py-0.5 rounded border;
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+    border-color: var(--border);
   }
 
-  .motix-footer-bottom-bar {
-    @apply flex flex-col sm:flex-row items-center justify-between gap-3 text-slate-500 text-[11px];
+  .mel-footer-bottom-bar {
+    @apply flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] opacity-75;
+    color: var(--footer-text);
   }
 
-  .motix-footer-copyright {
-    @apply text-slate-500 text-[11px];
+  .mel-footer-copyright {
+    @apply text-[11px] opacity-75;
+    color: var(--footer-text);
   }
 
-  .motix-footer-bottom-links {
+  .mel-footer-bottom-links {
     @apply flex items-center gap-4;
   }
 
-  .motix-footer-bottom-link {
-    @apply hover:text-[#f4581f] transition-interactive;
+  .mel-footer-bottom-link {
+    @apply transition-interactive;
+  }
+  .mel-footer-bottom-link:hover {
+    color: var(--primary);
   }
 
-  .motix-footer-bottom-dot {
+  .mel-footer-bottom-dot {
     @apply select-none;
   }
 }

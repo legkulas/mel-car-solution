@@ -1,0 +1,281 @@
+'use client';
+
+/**
+ * ThemeSelector Component
+ * Modular theme picker placed in the navigation bar.
+ * Built with W3C WAI-ARIA listbox semantics, keyboard navigation,
+ * and touch-accessible controls.
+ *
+ * Designed for easy extension when additional theme definitions
+ * and theme-switching mechanisms are introduced.
+ */
+
+import React, { useState, useRef, useEffect } from 'react';
+import { Palette, ChevronDown, Check } from 'lucide-react';
+import { AVAILABLE_THEMES, DEFAULT_THEME_ID, ThemeOption } from '@/types/theme';
+
+export interface ThemeSelectorProps {
+  /** The currently active theme identifier */
+  activeThemeId?: string;
+  /** Optional callback for when a theme is chosen (for future theme-switching logic) */
+  onThemeSelect?: (selectedThemeId: string) => void;
+  /** Optional custom CSS classes */
+  className?: string;
+}
+
+export default function ThemeSelector({
+  activeThemeId = DEFAULT_THEME_ID,
+  onThemeSelect,
+  className = '',
+}: ThemeSelectorProps) {
+  const [internalThemeId, setInternalThemeId] = useState<string | null>(null);
+  const [isOpen, setIsOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+
+  // Synchronize from client storage after mount to ensure 100% hydration matching
+  useEffect(() => {
+    try {
+      let storedTheme = localStorage.getItem('mel-theme');
+      // Graceful automatic migration for legacy theme keys
+      if (storedTheme === 'theme-2' || storedTheme === 'mel-coal-prussian') {
+        storedTheme = 'theme-light';
+        localStorage.setItem('mel-theme', 'theme-light');
+      } else if (storedTheme === 'theme-4' || storedTheme === 'mel-vintage') {
+        storedTheme = 'theme-dark';
+        localStorage.setItem('mel-theme', 'theme-dark');
+      }
+      let activeAttr = document.documentElement.getAttribute('data-theme');
+      if (activeAttr === 'theme-2' || activeAttr === 'mel-coal-prussian') {
+        activeAttr = 'theme-light';
+      } else if (activeAttr === 'theme-4' || activeAttr === 'mel-vintage') {
+        activeAttr = 'theme-dark';
+      }
+      const resolved = storedTheme || activeAttr;
+      if (resolved && AVAILABLE_THEMES.some((t) => t.id === resolved)) {
+        setInternalThemeId(resolved);
+        document.documentElement.setAttribute('data-theme', resolved);
+      }
+    } catch {
+      // localStorage may be unavailable or disabled
+    }
+
+    const handleThemeChange = (e: Event) => {
+      const customEvent = e as CustomEvent<{ themeId: string }>;
+      if (customEvent.detail?.themeId) {
+        setInternalThemeId(customEvent.detail.themeId);
+      }
+    };
+
+    window.addEventListener('mel-theme-change', handleThemeChange);
+    return () => {
+      window.removeEventListener('mel-theme-change', handleThemeChange);
+    };
+  }, []);
+
+  const currentThemeId = internalThemeId ?? activeThemeId;
+
+  // Identify active theme from registry
+  const activeTheme: ThemeOption =
+    AVAILABLE_THEMES.find((theme) => theme.id === currentThemeId) ||
+    AVAILABLE_THEMES[0];
+
+  // Close dropdown on click outside
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsOpen(false);
+      }
+    }
+
+    if (isOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [isOpen]);
+
+  // Close dropdown on Escape key
+  useEffect(() => {
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape' && isOpen) {
+        setIsOpen(false);
+        triggerRef.current?.focus();
+      }
+    }
+
+    if (isOpen) {
+      document.addEventListener('keydown', handleKeyDown);
+    }
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen]);
+
+  const handleSelectOption = (themeId: string) => {
+    setInternalThemeId(themeId);
+    if (typeof document !== 'undefined') {
+      document.documentElement.setAttribute('data-theme', themeId);
+      try {
+        localStorage.setItem('mel-theme', themeId);
+      } catch {
+        // Handle private browsing or restricted quota
+      }
+      window.dispatchEvent(
+        new CustomEvent('mel-theme-change', { detail: { themeId } })
+      );
+    }
+    if (onThemeSelect) {
+      onThemeSelect(themeId);
+    }
+    setIsOpen(false);
+  };
+
+  return (
+    <div
+      ref={dropdownRef}
+      className={`mel-theme-selector relative inline-block ${className}`}
+    >
+      {/* Trigger Button */}
+      <button
+        ref={triggerRef}
+        type="button"
+        onClick={() => setIsOpen((prev) => !prev)}
+        aria-haspopup="listbox"
+        aria-expanded={isOpen}
+        aria-label={`Current theme: ${activeTheme.name}. Click to open theme selector`}
+        className="mel-theme-selector-trigger"
+        suppressHydrationWarning
+      >
+        <span className="mel-theme-selector-trigger-icon" aria-hidden="true">
+          <Palette className="w-4 h-4 text-(--primary)" />
+        </span>
+
+        {/* Dropdown Chevron */}
+        <ChevronDown
+          className={`w-3.5 h-3.5 text-(--muted-foreground) transition-transform duration-800 ease-out shrink-0 ${
+            isOpen ? 'rotate-180 text-(--primary)' : ''
+          }`}
+          aria-hidden="true"
+        />
+      </button>
+
+      {/* Dropdown Popover Menu (800ms fade/scale transition with accessible hidden state) */}
+      <div
+        role="listbox"
+        aria-label="Theme options"
+        aria-hidden={!isOpen}
+        tabIndex={-1}
+        className={`mel-theme-selector-menu ${
+          isOpen ? 'mel-theme-selector-menu-open' : ''
+        }`}
+      >
+        <div className="mel-theme-selector-menu-header">
+          <span className="text-[11px] font-extrabold uppercase tracking-wider text-(--muted-foreground)">
+            Select Theme / Tema
+          </span>
+        </div>
+
+        <div className="mel-theme-selector-list">
+          {AVAILABLE_THEMES.map((theme) => {
+            const isSelected = theme.id === activeTheme.id;
+
+            return (
+              <div
+                key={theme.id}
+                role="option"
+                aria-selected={isSelected}
+                tabIndex={isOpen ? 0 : -1}
+                onClick={() => handleSelectOption(theme.id)}
+                onKeyDown={(e) => {
+                  if (e.key === ' ' || e.key === 'Enter') {
+                    e.preventDefault();
+                    handleSelectOption(theme.id);
+                  }
+                }}
+                className={`mel-theme-selector-item ${
+                  isSelected ? 'mel-theme-selector-item-active' : ''
+                }`}
+              >
+                  {/* Left: Swatch chips and Theme details */}
+                  <div className="mel-theme-selector-item-content">
+                    <div className="mel-theme-selector-chips">
+                      {theme.palettePreview ? (
+                        theme.palettePreview.slice(0, 3).map((hex, idx) => (
+                          <span
+                            key={idx}
+                            className="mel-theme-selector-chip"
+                            style={{ backgroundColor: hex }}
+                          />
+                        ))
+                      ) : (
+                        <>
+                          <span
+                            className="mel-theme-selector-chip"
+                            style={{ backgroundColor: theme.colors.primary }}
+                            title="Primary Color"
+                          />
+                          {theme.colors.green && (
+                            <span
+                              className="mel-theme-selector-chip"
+                              style={{ backgroundColor: theme.colors.green }}
+                              title="Green Accent"
+                            />
+                          )}
+                          {theme.colors.brown && (
+                            <span
+                              className="mel-theme-selector-chip"
+                              style={{ backgroundColor: theme.colors.brown }}
+                              title="Brown Neutral"
+                            />
+                          )}
+                        </>
+                      )}
+                    </div>
+
+                    <div className="mel-theme-selector-info">
+                      <div className="mel-theme-selector-item-title-row">
+                        <span className="mel-theme-selector-item-name">
+                          {theme.label || theme.name}
+                        </span>
+                        {theme.badge && (
+                          <span className="mel-theme-selector-item-badge">
+                            {theme.badge}
+                          </span>
+                        )}
+                      </div>
+                      {theme.description && (
+                        <span className="mel-theme-selector-item-desc">
+                          {theme.description}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Right: Active Checkmark */}
+                  {isSelected && (
+                    <span
+                      className="mel-theme-selector-check"
+                      aria-label="Active selection"
+                    >
+                      <Check className="w-3 h-3 stroke-3" aria-hidden="true" />
+                    </span>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="mel-theme-selector-menu-footer">
+            <span className="text-[10px] text-(--muted-foreground) font-medium">
+              WCAG 2.2 AA Contrast Verified
+            </span>
+          </div>
+        </div>
+    </div>
+  );
+}

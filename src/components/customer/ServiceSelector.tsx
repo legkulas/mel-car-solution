@@ -28,6 +28,18 @@ import {
 
 export const CATALOG_AUTOMOTIVE_SERVICES: AutomotiveService[] = [
   {
+    id: 'service-heavy-pms',
+    name: 'Heavy PMS (Comprehensive Milestone Service)',
+    description:
+      'Major periodic maintenance: complete fluids flush (brake, coolant, gear oil), all filters, belts inspection, spark plugs, and underchassis retorque.',
+    durationInMinutes: 120,
+    estimatedPriceInPhp: 5200,
+    isActive: true,
+    categoryTag: 'Heavy PMS',
+    idealForContext: 'Vehicles reaching 40,000 / 80,000 / 100,000 km or preparing for long trips',
+    mileageInterval: 'Every 40,000 km or 2 years',
+  },
+  {
     id: 'service-engine-overhaul',
     name: 'Engine Overhaul (Top & General Overhaul)',
     description:
@@ -62,18 +74,6 @@ export const CATALOG_AUTOMOTIVE_SERVICES: AutomotiveService[] = [
     categoryTag: 'Tune Up',
     idealForContext: 'Rough idling, hard starting, sluggish throttle response, high fuel consumption',
     mileageInterval: 'Every 15,000–20,000 km',
-  },
-  {
-    id: 'service-heavy-pms',
-    name: 'Heavy PMS (Comprehensive Milestone Service)',
-    description:
-      'Major periodic maintenance: complete fluids flush (brake, coolant, gear oil), all filters, belts inspection, spark plugs, and underchassis retorque.',
-    durationInMinutes: 120,
-    estimatedPriceInPhp: 5200,
-    isActive: true,
-    categoryTag: 'Heavy PMS',
-    idealForContext: 'Vehicles reaching 40,000 / 80,000 / 100,000 km or preparing for long trips',
-    mileageInterval: 'Every 40,000 km or 2 years',
   },
   {
     id: 'service-clutch-repair',
@@ -210,7 +210,7 @@ export default function ServiceSelector({
     const iconBaseClasses = 'w-5 h-5 shrink-0';
     switch (serviceIdentifier) {
       case 'service-engine-overhaul':
-        return <Settings className={`${iconBaseClasses} text-[#f4581f]`} aria-hidden="true" />;
+        return <Settings className={`${iconBaseClasses} text-[#CE7F20]`} aria-hidden="true" />;
       case 'service-change-oil':
         return <Droplets className={`${iconBaseClasses} text-amber-600`} aria-hidden="true" />;
       case 'service-tune-up':
@@ -238,23 +238,23 @@ export default function ServiceSelector({
       case 'service-painting-body':
         return <Paintbrush className={`${iconBaseClasses} text-pink-600`} aria-hidden="true" />;
       default:
-        return <Wrench className={`${iconBaseClasses} text-[#f4581f]`} aria-hidden="true" />;
+        return <Wrench className={`${iconBaseClasses} text-[#CE7F20]`} aria-hidden="true" />;
     }
   }
 
   return (
-    <fieldset className="space-y-3.5 border-0 p-0 m-0">
-      <legend className="text-sm font-bold text-gray-900 uppercase tracking-wide block mb-1">
+    <fieldset className="mel-form-fieldset">
+      <legend className="mel-form-legend uppercase tracking-wide">
         Hakbang 1: Select Your Service / Piliin ang Serbisyo
       </legend>
-      <p className="text-xs text-gray-600 mb-3">
+      <p className="mel-form-hint mb-3">
         Tailored for Philippine road conditions—heavy traffic, rainy season, high heat, and long provincial byahe.
       </p>
 
       <div
         role="radiogroup"
         aria-label="Available auto repair and PMS services for Philippine drivers"
-        className="grid grid-cols-1 md:grid-cols-2 gap-3.5"
+        className="mel-service-grid"
       >
         {CATALOG_AUTOMOTIVE_SERVICES.map((automotiveService) => {
           const isServiceSelected =
@@ -273,23 +273,23 @@ export default function ServiceSelector({
                   onServiceSelectionChange(automotiveService);
                 }
               }}
-              className={`cursor-pointer text-left p-4.5 rounded-2xl border-2 transition-surface hover:-translate-y-0.5 flex flex-col justify-between relative select-none focus:outline-none focus-visible:ring-3 focus-visible:ring-[#f4581f] focus-visible:ring-offset-2 ${
+              className={`mel-service-option-card ${
                 isServiceSelected
-                  ? 'border-[#f4581f] bg-[#fff3ed]/60 shadow-sm ring-1 ring-[#f4581f]'
-                  : 'border-gray-200 bg-white hover:border-[#fed5c2] hover:shadow-xs'
+                  ? 'mel-service-option-card-selected'
+                  : 'mel-service-option-card-idle'
               }`}
             >
               {/* Category Pill and Check Indicator */}
-              <div className="flex items-start justify-between w-full gap-2 mb-2.5">
+              <div className="mel-service-option-header">
                 <div className="flex items-center gap-2">
                   <div
-                    className="p-2 rounded-xl bg-gray-100/90 border border-gray-200/80 flex items-center justify-center"
+                    className="mel-service-icon-box"
                     aria-hidden="true"
                   >
                     {renderServiceCategoryIcon(automotiveService.id)}
                   </div>
                   {automotiveService.categoryTag && (
-                    <span className="text-[11px] font-bold text-slate-700 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md tracking-tight">
+                    <span className="mel-service-category-badge">
                       {automotiveService.categoryTag}
                     </span>
                   )}
@@ -297,38 +297,35 @@ export default function ServiceSelector({
 
                 {isServiceSelected ? (
                   <span
-                    className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#f4581f] text-white shrink-0 shadow-xs"
+                    className="mel-service-check-active"
                     aria-label="Napili / Selected"
                   >
-                    <Check className="w-3.5 h-3.5 stroke-[3]" aria-hidden="true" />
+                    <Check className="w-3.5 h-3.5 stroke-3" aria-hidden="true" />
                   </span>
                 ) : (
-                  <span className="w-5 h-5 rounded-full border-2 border-gray-300 shrink-0" aria-hidden="true" />
+                  <span className="mel-service-check-idle" aria-hidden="true" />
                 )}
               </div>
 
               {/* Service Title & Description */}
-              <div className="space-y-1.5 flex-1">
-                <h3 className="font-bold text-gray-900 text-base leading-snug">
+              <div className="mel-service-body">
+                <h3 className="mel-service-title">
                   {automotiveService.name}
                 </h3>
-                <p className="text-xs text-gray-600 leading-relaxed">
+                <p className="mel-service-desc">
                   {automotiveService.description}
                 </p>
 
                 {automotiveService.idealForContext && (
-                  <p className="text-[11px] text-slate-800 bg-[#fff3ed] border border-[#fed5c2] rounded-lg px-2 py-1 mt-2 font-medium">
-                    <span className="font-semibold text-[#f4581f]">Best for:</span> {automotiveService.idealForContext}
+                  <p className="mel-service-context-box">
+                    <span className="font-semibold text-[#CE7F20]">Best for:</span> {automotiveService.idealForContext}
                   </p>
                 )}
               </div>
 
-              {/* Price and Duration */}
-              <div className="flex items-center justify-between mt-4 pt-3 border-t border-gray-200/70 text-xs">
-                <span className="text-gray-600 font-medium flex items-center gap-1">
-                  ⏱️ {automotiveService.durationInMinutes} mins allocated bay
-                </span>
-                <span className="font-extrabold text-[#f4581f] text-base">
+              {/* Price */}
+              <div className="mel-service-footer">
+                <span className="mel-service-price">
                   Est. ₱{automotiveService.estimatedPriceInPhp.toLocaleString('en-PH')}
                 </span>
               </div>

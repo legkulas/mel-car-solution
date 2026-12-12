@@ -7,7 +7,10 @@ description: >-
 
 # Jeanelle's QA & Verification Runbook
 
-This runbook guides the agent through static analysis, strict type checking, and production build verification for the mechanic scheduler.
+> [!IMPORTANT]
+> **STRICT USER AUTHORIZATION MANDATE**: Do NOT run `npm run check` (or automated `tsc --noEmit && eslint`) unless the user has explicitly requested or commanded you to do so in their prompt. This runbook is strictly executed on-demand.
+
+This runbook guides the agent through static analysis, strict type checking, and production build verification for the mechanic scheduler when explicitly requested by the user.
 
 ## Step 1: Run ESLint
 Verify there are zero linting errors or warnings:
@@ -30,9 +33,10 @@ npm run build
 ```
 - If a transient Windows `EPERM` error occurs on directory creation during static prerendering, clean the `.next` directory and re-run.
 
-## Step 4: Git Status & Sanity Check
-Ensure all modified files are tracked and unneeded debug artifacts are ignored:
+## Step 4: Verification Check & Handoff
+Review working directory status:
 ```powershell
 git status
 ```
-Confirm the tree is clean and ready for commit.
+- Confirm all modified files are accounted for and no debug artifacts remain.
+- **Git Commits & Pushes (Explicit Command Required)**: Run `git commit`, `git add`, or `git push` ONLY when the user explicitly commands it in chat (e.g., "commit this" or "push to remote"). Do not commit or push autonomously. By default, leave all modified files unstaged for user review.

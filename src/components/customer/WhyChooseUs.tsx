@@ -12,7 +12,7 @@ interface Pillar {
 
 const PILLARS: Pillar[] = [
   {
-    icon: <Banknote className="w-6 h-6 text-[#f4581f]" aria-hidden="true" />,
+    icon: <Banknote className="w-6 h-6 text-(--primary) transition-interactive" aria-hidden="true" />,
     badge: 'Presyong Tapat',
     title: 'Walang Surprise Charges & Pay After Work',
     description:
@@ -20,7 +20,7 @@ const PILLARS: Pillar[] = [
     checklist: ['Upfront quote bago galawin ang sasakyan', 'GCash, Maya, at Cash accepted', 'Walang required advance deposit'],
   },
   {
-    icon: <Wrench className="w-6 h-6 text-[#f4581f]" aria-hidden="true" />,
+    icon: <Wrench className="w-6 h-6 text-(--primary) transition-interactive" aria-hidden="true" />,
     badge: 'Master Technicians',
     title: 'Dalubhasang Mekaniko & OBD-II Diagnostics',
     description:
@@ -28,15 +28,15 @@ const PILLARS: Pillar[] = [
     checklist: ['Digital OBD-II scanner health report', '15+ taon ng aktwal na repair experience', 'Pina-paliwanag sa may-ari bawat papalitan'],
   },
   {
-    icon: <ShieldCheck className="w-6 h-6 text-[#f4581f]" aria-hidden="true" />,
-    badge: 'Zero Singitan Bay',
-    title: '1-Car, 1-Bay Concurrency Guarantee',
+    icon: <ShieldCheck className="w-6 h-6 text-(--primary) transition-interactive" aria-hidden="true" />,
+    badge: 'Solo ang Garahe',
+    title: '1-Kotse Lang sa Garahe — Walang Kasabay, Walang Singitan',
     description:
-      'Kapag nag-book ka ng oras, nakareserba ang bay para sa iyong kotse. Pinangangalagaan ng aming slot reservation database—walang unahan at walang mahabang pila.',
+      'Iisang sasakyan lamang ang kasya sa aming pribadong garahe, kaya walang kasabay at walang singitan. Kapag oras ng booking mo, 100% ng atensyon ni Mang Mel ay sa kotse mo lamang.',
     checklist: ['Naka-lock ang schedule para sa iyo', 'Mabilis na turnover at on-time release', 'Maluwag na customer waiting lounge'],
   },
   {
-    icon: <Gauge className="w-6 h-6 text-[#f4581f]" aria-hidden="true" />,
+    icon: <Gauge className="w-6 h-6 text-(--primary) transition-interactive" aria-hidden="true" />,
     badge: 'Tropicalized Quality',
     title: 'Genuine OEM Parts & Extreme-Heat Fluids',
     description:
@@ -50,53 +50,53 @@ export default function WhyChooseUs() {
     <section
       id="about"
       aria-labelledby="why-choose-us-heading"
-      className="motix-why-section"
+      className="mel-why-section"
     >
-      <div className="motix-why-container">
+      <div className="mel-why-container">
         {/* Header */}
-        <div className="motix-why-header">
-          <span className="motix-why-badge">
+        <div className="mel-why-header">
+          <span className="mel-why-badge">
             Bakit Kami Pinagkakatiwalaan
           </span>
           <h2
             id="why-choose-us-heading"
-            className="motix-why-title"
+            className="mel-why-title"
           >
             Alagang Maaasahan sa Bawat Byahe
           </h2>
-          <p className="motix-why-subtitle">
+          <p className="mel-why-subtitle">
             Apat na haligi ng tapat, mabilis, at de-kalidad na serbisyo para sa iyong pamilya at sasakyan.
           </p>
         </div>
 
         {/* 4 Pillars Grid Inspired by Reference Sheets 3 & 4 */}
-        <div className="motix-why-grid">
+        <div className="mel-why-grid">
           {PILLARS.map((pillar, idx) => (
             <ScrollReveal
               key={idx}
               delayMs={idx * 90}
               animation="fade-up"
-              className="motix-pillar-card group"
+              className="mel-pillar-card group"
             >
               <div>
-                <div className="motix-pillar-icon-box">
+                <div className="mel-pillar-icon-box">
                   {pillar.icon}
                 </div>
-                <span className="motix-pillar-badge">
+                <span className="mel-pillar-badge">
                   {pillar.badge}
                 </span>
-                <h3 className="motix-pillar-title">
+                <h3 className="mel-pillar-title">
                   {pillar.title}
                 </h3>
-                <p className="motix-pillar-desc">
+                <p className="mel-pillar-desc">
                   {pillar.description}
                 </p>
               </div>
 
-              <div className="motix-pillar-checklist">
+              <div className="mel-pillar-checklist">
                 {pillar.checklist.map((item, i) => (
-                  <div key={i} className="motix-pillar-check-item">
-                    <Check className="motix-pillar-check-icon" aria-hidden="true" />
+                  <div key={i} className="mel-pillar-check-item">
+                    <Check className="mel-pillar-check-icon" aria-hidden="true" />
                     <span>{item}</span>
                   </div>
                 ))}

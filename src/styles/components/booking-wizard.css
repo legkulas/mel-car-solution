@@ -1,0 +1,1198 @@
+@layer components {
+  /* ==========================================================================
+     Mel Gives Car Solution - Customer Booking Wizard Styles
+     Scoped under @layer components adhering to AI_NORMS.md standards
+     ========================================================================== */
+
+  .mel-wizard-card {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 w-full rounded-3xl overflow-hidden;
+    background-color: var(--surface);
+    border: 2px solid var(--border);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+  }
+
+  .mel-wizard-card-header {
+    @apply -mx-4 sm:-mx-6 px-4 sm:px-6 py-5;
+    background: linear-gradient(to bottom, var(--surface-alt), var(--surface));
+    border-bottom: 2px solid var(--border);
+  }
+
+  .mel-wizard-card-header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+
+  .mel-wizard-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .mel-wizard-logo {
+    position: relative;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--border);
+    background-color: var(--color-black);
+    flex-shrink: 0;
+  }
+
+  .mel-wizard-card-title {
+    font-weight: 800;
+    color: var(--foreground);
+    font-size: 1.125rem;
+    line-height: 1.25;
+  }
+
+  @media (min-width: 640px) {
+    .mel-wizard-card-title {
+      font-size: 1.25rem;
+    }
+  }
+
+  .mel-wizard-card-subtitle {
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .mel-wizard-step-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--foreground);
+    background-color: var(--surface-alt);
+    padding: 0.25rem 0.625rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .mel-wizard-progress-bar {
+    height: 0.5rem;
+    border-radius: 9999px;
+    transition: background-color 800ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 800ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 800ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .mel-wizard-progress-bar-active {
+    background-color: var(--primary);
+  }
+
+  .mel-wizard-progress-bar-inactive {
+    background-color: var(--border);
+  }
+
+  .mel-wizard-body {
+    @apply py-6 sm:py-8;
+  }
+
+  .mel-wizard-alert {
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--danger-text);
+    background-color: var(--danger-bg);
+    border: 2px solid var(--danger-border);
+    border-radius: 0.75rem;
+    font-weight: 500;
+  }
+
+  .mel-wizard-summary-card {
+    background-color: var(--surface-alt);
+    border: 2px solid var(--border);
+    border-radius: 1rem;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    font-size: 0.875rem;
+  }
+
+  .mel-wizard-summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding-bottom: 0.625rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mel-wizard-summary-label {
+    color: var(--muted-foreground);
+    font-weight: 600;
+    font-size: 0.75rem;
+  }
+
+  .mel-wizard-summary-value {
+    font-weight: 700;
+    color: var(--foreground);
+    text-align: right;
+  }
+
+  .mel-wizard-notice-card {
+    background-color: var(--primary-subtle, rgba(206, 127, 32, 0.08));
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    padding: 0.75rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    font-size: 0.75rem;
+    color: var(--foreground);
+  }
+
+  .mel-wizard-footer {
+    padding: 1rem 1.25rem;
+    background-color: var(--surface-alt);
+    border-top: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  @media (min-width: 640px) {
+    .mel-wizard-footer {
+      padding: 1rem 1.5rem;
+    }
+  }
+
+  .mel-wizard-back-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.625rem 1rem;
+    min-height: 44px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--foreground);
+    cursor: pointer;
+    transition: var(--transition-interactive);
+  }
+
+  .mel-wizard-back-btn:hover {
+    color: var(--primary);
+  }
+
+  .mel-wizard-back-btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--primary);
+    border-radius: 0.5rem;
+  }
+
+  .mel-wizard-next-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.75rem 1.5rem;
+    min-height: 44px;
+    border-radius: 0.75rem;
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+    transform: translateY(0) scale(1);
+    transition: var(--transition-interactive);
+  }
+
+  .mel-wizard-next-btn:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 6px 16px -2px rgba(206, 127, 32, 0.35);
+  }
+
+  .mel-wizard-next-btn:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .mel-wizard-next-btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--primary), 0 0 0 5px var(--surface);
+  }
+
+  .mel-wizard-submit-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    min-height: 44px;
+    border-radius: 0.75rem;
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transform: translateY(0) scale(1);
+    transition: var(--transition-interactive);
+  }
+
+  .mel-wizard-submit-btn:hover:not(:disabled) {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 8px 20px -2px rgba(206, 127, 32, 0.4);
+  }
+
+  .mel-wizard-submit-btn:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .mel-wizard-submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .mel-wizard-submit-btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--primary), 0 0 0 5px var(--surface);
+  }
+
+  /* Slot Picker button styles */
+  .mel-slot-btn {
+    min-height: 52px;
+    padding: 0.625rem 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    border-radius: 0.75rem;
+    border: 2px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    cursor: pointer;
+    transition: var(--transition-interactive);
+    transform: scale(1);
+    will-change: transform;
+  }
+
+  .mel-slot-btn:hover:not(:disabled) {
+    transform: scale(1.03);
+    border-color: var(--primary);
+  }
+
+  .mel-slot-btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  .mel-slot-btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--primary), 0 0 0 5px var(--surface);
+  }
+
+  .mel-slot-btn-available {
+    background-color: var(--surface);
+    color: var(--foreground);
+  }
+
+  .mel-slot-btn-selected {
+    background-color: var(--primary) !important;
+    border-color: var(--primary) !important;
+    color: var(--primary-foreground) !important;
+    font-weight: 800;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.15);
+  }
+
+  .mel-slot-btn-disabled {
+    background-color: var(--surface-alt);
+    border-color: var(--border);
+    color: var(--muted-foreground);
+    cursor: not-allowed;
+    text-decoration: line-through;
+    opacity: 0.6;
+  }
+
+  /* Form Elements */
+  .mel-form-input {
+    width: 100%;
+    padding: 0.625rem 0.875rem;
+    min-height: 44px;
+    font-size: 0.875rem;
+    background-color: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 0.75rem;
+    color: var(--foreground);
+    font-weight: 500;
+    transition: border-color 800ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 800ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 800ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .mel-form-input::placeholder {
+    color: var(--muted-foreground);
+  }
+
+  .mel-form-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(206, 127, 32, 0.2);
+  }
+
+  .mel-form-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--foreground);
+    margin-bottom: 0.25rem;
+  }
+
+  /* Booking Confirmation Screen */
+  .mel-booking-confirmed-card {
+    @apply max-w-6xl mx-auto rounded-3xl p-6 sm:p-8 text-center space-y-5;
+    background-color: var(--surface);
+    border: 2px solid var(--border);
+  }
+
+  .mel-booking-confirmed-icon-box {
+    @apply w-16 h-16 rounded-full flex items-center justify-center mx-auto shadow-inner;
+    background-color: var(--primary-subtle, rgba(206, 127, 32, 0.1));
+    color: var(--primary);
+  }
+
+  .mel-booking-confirmed-title {
+    @apply text-xl sm:text-2xl font-black tracking-tight;
+    color: var(--foreground);
+  }
+
+  .mel-booking-confirmed-subtitle {
+    @apply text-xs sm:text-sm max-w-md mx-auto mt-1;
+    color: var(--muted-foreground);
+  }
+
+  .mel-booking-confirmed-details {
+    @apply rounded-2xl p-4 sm:p-5 text-left space-y-3 text-sm;
+    background-color: var(--surface-alt);
+    border: 1px solid var(--border);
+  }
+
+  .mel-booking-confirmed-row {
+    @apply flex justify-between items-center;
+  }
+
+  .mel-booking-confirmed-row-border {
+    @apply flex justify-between items-center pt-3 text-xs;
+    border-top: 1px solid var(--border);
+  }
+
+  .mel-booking-confirmed-label {
+    @apply font-medium text-xs;
+    color: var(--muted-foreground);
+  }
+
+  .mel-booking-confirmed-value {
+    @apply font-bold;
+    color: var(--foreground);
+  }
+
+  .mel-booking-confirmed-price {
+    @apply font-extrabold text-base;
+    color: var(--primary);
+  }
+
+  .mel-booking-confirmed-code {
+    @apply font-mono font-extrabold text-sm px-2 py-0.5 rounded;
+    color: var(--primary);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .mel-booking-confirmed-reminders {
+    @apply rounded-2xl p-4 text-left text-xs space-y-1.5;
+    background-color: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--foreground);
+  }
+
+  .mel-booking-confirmed-reminders-title {
+    @apply font-bold flex items-center gap-1.5;
+    color: var(--foreground);
+  }
+
+  .mel-booking-confirmed-reminders-list {
+    @apply list-disc pl-5 space-y-1 leading-relaxed opacity-90;
+    color: var(--foreground);
+  }
+
+  .mel-booking-confirmed-actions {
+    @apply flex flex-col sm:flex-row gap-3 pt-2;
+  }
+
+  .mel-booking-btn-print {
+    @apply flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl border-2 text-sm font-bold cursor-pointer transition-interactive;
+    border-color: var(--border);
+    color: var(--foreground);
+    background-color: var(--surface);
+    transform: scale(1);
+    will-change: transform;
+  }
+
+  .mel-booking-btn-print:hover {
+    background-color: var(--surface-alt);
+    transform: scale(1.02);
+  }
+
+  .mel-booking-btn-print:active {
+    transform: scale(0.98);
+  }
+
+  .mel-booking-btn-reset {
+    @apply flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-bold shadow-md cursor-pointer transition-interactive;
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    transform: scale(1);
+    will-change: transform;
+  }
+
+  .mel-booking-btn-reset:hover {
+    background-color: var(--primary-hover);
+    transform: scale(1.02);
+  }
+
+  .mel-booking-btn-reset:active {
+    transform: scale(0.98);
+  }
+
+  /* Wizard Step Progress Label Variants */
+  .mel-wizard-step-label {
+    @apply text-[10px] sm:text-xs block truncate font-semibold;
+  }
+
+  .mel-wizard-step-label-active {
+    color: var(--primary);
+    font-weight: 800;
+  }
+
+  .mel-wizard-step-label-completed {
+    color: var(--foreground);
+  }
+
+  .mel-wizard-step-label-pending {
+    color: var(--muted-foreground);
+  }
+
+  /* Step 2 Date Picker */
+  .mel-wizard-dates-group {
+    @apply flex gap-2 overflow-x-auto pb-2;
+  }
+
+  .mel-wizard-date-btn {
+    @apply flex flex-col items-center py-2.5 px-3.5 rounded-2xl border-2 text-xs min-w-19 shrink-0 select-none cursor-pointer focus:outline-none transition-interactive;
+    transform: scale(1);
+    will-change: transform;
+  }
+
+  .mel-wizard-date-btn:hover {
+    transform: scale(1.04);
+  }
+
+  .mel-wizard-date-btn:active {
+    transform: scale(0.97);
+  }
+
+  .mel-wizard-date-btn:focus-visible {
+    box-shadow: 0 0 0 3px var(--primary);
+  }
+
+  .mel-wizard-date-btn-active {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: var(--primary-foreground);
+    font-weight: 700;
+  }
+
+  .mel-wizard-date-btn-inactive {
+    background-color: var(--surface);
+    border-color: var(--border);
+    color: var(--foreground);
+  }
+
+  .mel-wizard-date-btn-inactive:hover {
+    border-color: var(--primary);
+  }
+
+  .mel-wizard-date-weekday {
+    @apply uppercase text-[11px] font-semibold opacity-90;
+  }
+
+  .mel-wizard-date-day {
+    @apply text-sm font-extrabold mt-0.5;
+  }
+
+  /* ==========================================================================
+     Step 2 Google Calendar Month Grid & Quick Chips
+     1-Year Horizon Support (365 Days)
+     ========================================================================== */
+  .mel-calendar-container {
+    @apply flex flex-col gap-3.5 p-3.5 sm:p-5 rounded-2xl border-2 transition-interactive;
+    background-color: var(--surface);
+    border-color: var(--border);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
+  }
+
+  .mel-calendar-quick-chips {
+    @apply flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 scrollbar-none;
+  }
+
+  .mel-calendar-chip-btn {
+    @apply flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold border transition-interactive shrink-0 cursor-pointer select-none focus:outline-none;
+  }
+
+  .mel-calendar-chip-btn-active {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: var(--primary-foreground);
+    font-weight: 700;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .mel-calendar-chip-btn-inactive {
+    background-color: var(--surface-alt);
+    border-color: var(--border);
+    color: var(--foreground);
+  }
+
+  .mel-calendar-chip-btn-inactive:hover {
+    border-color: var(--primary);
+    background-color: var(--surface);
+  }
+
+  .mel-calendar-header {
+    @apply flex items-center justify-between gap-2 pt-1 pb-2 border-b;
+    border-color: var(--border);
+  }
+
+  .mel-calendar-nav-group {
+    @apply flex items-center gap-1.5;
+  }
+
+  .mel-calendar-today-btn {
+    @apply px-2.5 py-1 text-xs font-bold rounded-lg border transition-interactive cursor-pointer select-none focus:outline-none;
+    background-color: var(--surface-alt);
+    border-color: var(--border);
+    color: var(--foreground);
+  }
+
+  .mel-calendar-today-btn:hover {
+    border-color: var(--primary);
+    background-color: var(--surface);
+  }
+
+  .mel-calendar-today-btn:focus-visible {
+    box-shadow: 0 0 0 2px var(--primary);
+  }
+
+  .mel-calendar-nav-btn {
+    @apply w-8 h-8 rounded-lg flex items-center justify-center border transition-interactive cursor-pointer select-none focus:outline-none;
+    background-color: var(--surface-alt);
+    border-color: var(--border);
+    color: var(--foreground);
+  }
+
+  .mel-calendar-nav-btn:hover:not(:disabled) {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    border-color: var(--primary);
+  }
+
+  .mel-calendar-nav-btn:disabled {
+    @apply opacity-30 cursor-not-allowed pointer-events-none;
+  }
+
+  .mel-calendar-nav-btn:focus-visible {
+    box-shadow: 0 0 0 2px var(--primary);
+  }
+
+  .mel-calendar-weekdays {
+    @apply grid grid-cols-7 gap-1 text-center py-1 text-xs font-bold;
+    color: var(--muted-foreground);
+  }
+
+  .mel-calendar-weekday {
+    @apply py-1 select-none text-[11px] sm:text-xs font-bold uppercase tracking-wider;
+  }
+
+  .mel-calendar-grid {
+    @apply grid grid-cols-7 gap-1 sm:gap-1.5;
+  }
+
+  .mel-calendar-day-blank {
+    @apply min-h-10.5 sm:min-h-11.5 rounded-xl pointer-events-none opacity-0;
+  }
+
+  .mel-calendar-day-btn {
+    @apply relative min-h-10.5 sm:min-h-11.5 p-1 rounded-xl flex flex-col items-center justify-center text-xs font-semibold border transition-interactive cursor-pointer select-none focus:outline-none;
+    transform: scale(1);
+    will-change: transform;
+  }
+
+  .mel-calendar-day-default {
+    background-color: var(--surface-alt);
+    border-color: var(--border);
+    color: var(--foreground);
+  }
+
+  .mel-calendar-day-default:hover {
+    border-color: var(--primary);
+    background-color: var(--surface);
+    transform: scale(1.04);
+  }
+
+  .mel-calendar-day-default:active {
+    transform: scale(0.97);
+  }
+
+  .mel-calendar-day-selected {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: var(--primary-foreground);
+    font-weight: 800;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.12), 0 2px 4px -2px rgba(0, 0, 0, 0.08);
+    transform: scale(1.05);
+    z-index: 2;
+  }
+
+  .mel-calendar-day-today {
+    box-shadow: inset 0 0 0 2px var(--primary);
+  }
+
+  .mel-calendar-day-today-badge {
+    @apply text-[9px] font-black uppercase tracking-tight leading-none mt-0.5;
+    color: var(--primary);
+  }
+
+  .mel-calendar-day-selected .mel-calendar-day-today-badge {
+    color: var(--primary-foreground);
+  }
+
+  .mel-calendar-day-disabled {
+    @apply opacity-25 cursor-not-allowed pointer-events-none border-transparent bg-transparent;
+    color: var(--muted-foreground);
+  }
+
+  .mel-calendar-day-btn:focus-visible {
+    box-shadow: 0 0 0 3px var(--primary);
+  }
+
+  .mel-calendar-selected-summary {
+    @apply flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 p-3 rounded-xl border text-xs;
+    background-color: var(--surface-alt);
+    border-color: var(--border);
+  }
+
+  .mel-calendar-advance-notice {
+    @apply flex items-start gap-2.5 p-3 sm:p-3.5 rounded-xl border text-xs;
+    background-color: var(--surface-alt);
+    border-color: var(--primary);
+  }
+
+  /* Step 4 Review & Confirmation Screen */
+  .mel-review-header {
+    @apply space-y-0.5;
+  }
+
+  .mel-review-title {
+    @apply text-sm font-bold uppercase tracking-wide;
+    color: var(--foreground);
+  }
+
+  .mel-review-subtitle {
+    @apply text-xs mt-0.5;
+    color: var(--muted-foreground);
+  }
+
+  .mel-review-card {
+    @apply rounded-2xl p-5 space-y-3.5 text-sm;
+    background-color: var(--surface-alt);
+    border: 2px solid var(--border);
+  }
+
+  .mel-review-row {
+    @apply flex justify-between items-center pb-2.5;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mel-review-row-top {
+    @apply flex justify-between items-start gap-3 pb-2.5;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mel-review-label {
+    @apply font-semibold text-xs;
+    color: var(--muted-foreground);
+  }
+
+  .mel-review-value {
+    @apply font-bold;
+    color: var(--foreground);
+  }
+
+  .mel-review-plate-badge {
+    @apply ml-1 px-1.5 py-0.5 rounded text-xs font-mono;
+    background-color: var(--surface);
+    color: var(--foreground);
+    border: 1px solid var(--border);
+  }
+
+  .mel-review-total-row {
+    @apply flex justify-between items-center pt-1 text-base;
+  }
+
+  .mel-review-total-label {
+    @apply font-bold;
+    color: var(--foreground);
+  }
+
+  .mel-review-total-value {
+    @apply font-extrabold text-lg;
+    color: var(--primary);
+  }
+
+  .mel-review-notice {
+    @apply rounded-xl p-3 flex items-start gap-2.5 text-xs;
+    background-color: var(--primary-subtle, rgba(206, 127, 32, 0.08));
+    border: 1px solid var(--border);
+    color: var(--foreground);
+  }
+
+  .mel-review-notice-title {
+    @apply font-bold;
+    color: var(--foreground);
+  }
+
+  .mel-review-notice-text {
+    @apply mt-0.5 leading-relaxed;
+    color: var(--muted-foreground);
+  }
+
+  /* Booking Slot Picker Classes */
+  .mel-slot-picker-header {
+    @apply flex flex-col sm:flex-row sm:items-center justify-between gap-1;
+  }
+
+  .mel-slot-picker-title {
+    @apply text-sm font-bold flex items-center gap-2;
+    color: var(--foreground);
+  }
+
+  .mel-slot-picker-date-text {
+    @apply text-xs font-semibold;
+    color: var(--muted-foreground);
+  }
+
+  .mel-slot-picker-date-val {
+    @apply font-bold;
+    color: var(--primary);
+  }
+
+  .mel-slot-picker-tip {
+    @apply rounded-xl p-2.5 flex items-start gap-2 text-xs;
+    background-color: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--foreground);
+  }
+
+  .mel-slot-picker-skeleton-grid {
+    @apply grid grid-cols-2 sm:grid-cols-3 gap-3;
+  }
+
+  .mel-slot-picker-skeleton {
+    @apply h-14 animate-pulse rounded-xl border;
+    background-color: var(--surface-alt);
+    border-color: var(--border);
+  }
+
+  .mel-slot-picker-error {
+    @apply flex items-center gap-2 p-3 text-sm rounded-xl border-2 font-medium;
+    color: var(--danger-text);
+    background-color: var(--danger-bg);
+    border-color: var(--danger-border);
+  }
+
+  .mel-slot-picker-empty {
+    @apply text-sm font-medium py-4 text-center rounded-xl border;
+    background-color: var(--surface-alt);
+    border-color: var(--border);
+    color: var(--muted-foreground);
+  }
+
+  .mel-slot-picker-grid {
+    @apply grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3;
+  }
+
+  .mel-slot-btn-status {
+    @apply text-[10px] font-medium mt-0.5;
+  }
+
+  /* Service Selector Classes */
+  .mel-service-grid {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5;
+  }
+
+  .mel-service-option-card {
+    @apply cursor-pointer text-left p-4.5 rounded-2xl border-2 flex flex-col justify-between relative select-none focus:outline-none transition-surface;
+    transform: translateY(0) scale(1);
+    will-change: transform, box-shadow;
+  }
+
+  .mel-service-option-card:hover {
+    transform: translateY(-2px) scale(1.01);
+  }
+
+  .mel-service-option-card:focus-visible {
+    box-shadow: 0 0 0 3px var(--primary);
+  }
+
+  .mel-service-option-card-selected {
+    border-color: var(--primary);
+    background-color: var(--surface-alt);
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  }
+
+  .mel-service-option-card-idle {
+    border-color: var(--border);
+    background-color: var(--surface);
+  }
+
+  .mel-service-option-card-idle:hover {
+    border-color: var(--primary);
+  }
+
+  .mel-service-option-header {
+    @apply flex items-start justify-between w-full gap-2 mb-2.5;
+  }
+
+  .mel-service-icon-box {
+    @apply p-2 rounded-xl flex items-center justify-center;
+    background-color: var(--surface-alt);
+    border: 1px solid var(--border);
+  }
+
+  .mel-service-category-badge {
+    @apply text-[11px] font-bold px-2 py-0.5 rounded-md tracking-tight;
+    background-color: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--foreground);
+  }
+
+  .mel-service-check-active {
+    @apply inline-flex items-center justify-center w-6 h-6 rounded-full shrink-0 shadow-xs;
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  .mel-service-check-idle {
+    @apply w-5 h-5 rounded-full border-2 shrink-0;
+    border-color: var(--border);
+  }
+
+  .mel-service-body {
+    @apply space-y-1.5 flex-1;
+  }
+
+  .mel-service-title {
+    @apply font-bold text-base leading-snug;
+    color: var(--foreground);
+  }
+
+  .mel-service-desc {
+    @apply text-xs leading-relaxed;
+    color: var(--muted-foreground);
+  }
+
+  .mel-service-context-box {
+    @apply text-[11px] rounded-lg px-2 py-1 mt-2 font-medium;
+    background-color: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--foreground);
+  }
+
+  .mel-service-footer {
+    @apply flex items-center justify-end mt-4 pt-3 text-xs;
+    border-top: 1px solid var(--border);
+  }
+
+  .mel-service-price {
+    @apply font-extrabold text-base;
+    color: var(--primary);
+  }
+
+  /* Vehicle Form Elements */
+  .mel-form-fieldset {
+    @apply space-y-3.5 border-0 p-0 m-0;
+  }
+
+  .mel-form-legend {
+    @apply text-sm font-bold flex items-center gap-2 mb-1;
+    color: var(--foreground);
+  }
+
+  .mel-form-hint {
+    @apply text-xs;
+    color: var(--muted-foreground);
+  }
+
+  .mel-form-micro-hint {
+    @apply text-[11px] mt-1;
+    color: var(--muted-foreground);
+  }
+
+  .mel-form-make-picker {
+    @apply flex flex-wrap gap-1.5;
+  }
+
+  .mel-make-chip {
+    @apply px-2.5 py-1 text-xs rounded-lg border font-semibold cursor-pointer transition-interactive;
+    transform: scale(1);
+    will-change: transform;
+  }
+
+  .mel-make-chip:hover {
+    transform: scale(1.04);
+  }
+
+  .mel-make-chip:active {
+    transform: scale(0.97);
+  }
+
+  .mel-make-chip-active {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  .mel-make-chip-idle {
+    background-color: var(--surface-alt);
+    border-color: var(--border);
+    color: var(--foreground);
+  }
+
+  .mel-make-chip-idle:hover {
+    border-color: var(--primary);
+  }
+
+  .mel-form-plate-input {
+    @apply uppercase tracking-wider font-semibold;
+  }
+
+  .mel-form-textarea {
+    @apply min-h-20;
+  }
+
+  /* ==========================================================================
+     Wizard Navigation Footer Controls
+     ========================================================================== */
+  .mel-wizard-footer {
+    @apply px-5 sm:px-6 py-4 border-t-2 flex items-center justify-between transition-surface;
+    background-color: var(--surface-alt);
+    border-top-color: var(--border);
+  }
+
+  .mel-wizard-back-btn {
+    @apply flex items-center gap-1 px-4 py-2.5 text-sm font-bold transition-interactive cursor-pointer focus:outline-none;
+    color: var(--muted-foreground);
+  }
+  .mel-wizard-back-btn:hover {
+    color: var(--foreground);
+  }
+
+  .mel-wizard-next-btn {
+    @apply flex items-center gap-1.5 px-6 py-3 rounded-xl text-sm font-bold shadow-sm transition-interactive cursor-pointer focus:outline-none;
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    transform: translateY(0) scale(1);
+    will-change: transform, box-shadow;
+  }
+  .mel-wizard-next-btn:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 8px 20px -2px rgba(206, 127, 32, 0.35);
+  }
+  .mel-wizard-next-btn:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .mel-wizard-submit-btn {
+    @apply flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold shadow-md disabled:opacity-50 transition-interactive cursor-pointer focus:outline-none;
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    transform: translateY(0) scale(1);
+    will-change: transform, box-shadow;
+  }
+  .mel-wizard-submit-btn:hover:not(:disabled) {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 8px 20px -2px rgba(206, 127, 32, 0.35);
+  }
+  .mel-wizard-submit-btn:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
+  }
+
+  /* ==========================================================================
+     Booking Wizard Fullscreen Modal System (BookingModal)
+     ========================================================================== */
+  html.mel-modal-open,
+  body.mel-modal-open {
+    overflow: hidden !important;
+    scrollbar-width: none !important; /* Firefox */
+    -ms-overflow-style: none !important; /* IE / Edge */
+  }
+
+  html.mel-modal-open::-webkit-scrollbar,
+  body.mel-modal-open::-webkit-scrollbar {
+    display: none !important; /* Chrome, Safari, Edge */
+    width: 0 !important;
+    height: 0 !important;
+  }
+
+  .mel-modal-backdrop {
+    @apply fixed inset-0 z-60 flex items-stretch justify-stretch p-0 overflow-hidden;
+    background-color: var(--background);
+  }
+
+  .mel-modal-backdrop-open {
+    animation: melModalBackdropFadeIn var(--duration-normal, 800ms) var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)) forwards !important;
+    animation-duration: 800ms !important;
+    will-change: opacity;
+  }
+
+  .mel-modal-backdrop-closing {
+    animation: melModalBackdropFadeOut var(--duration-normal, 800ms) var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)) forwards !important;
+    animation-duration: 800ms !important;
+    pointer-events: none;
+    will-change: opacity;
+  }
+
+  .mel-modal-container {
+    @apply relative w-full h-screen h-dvh max-w-none max-h-none rounded-none shadow-none border-0 overflow-hidden flex flex-col;
+    background-color: var(--background);
+  }
+
+  .mel-modal-container-open {
+    animation: melModalFullscreenFadeIn var(--duration-normal, 800ms) var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)) forwards !important;
+    animation-duration: 800ms !important;
+    will-change: opacity, transform;
+  }
+
+  .mel-modal-container-closing {
+    animation: melModalFullscreenFadeOut var(--duration-normal, 800ms) var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)) forwards !important;
+    animation-duration: 800ms !important;
+    pointer-events: none;
+    will-change: opacity, transform;
+  }
+
+  .mel-modal-close-btn {
+    @apply fixed top-4 right-4 sm:top-6 sm:right-8 z-70 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full border transition-interactive cursor-pointer flex items-center justify-center gap-1 shadow-md;
+    background-color: var(--surface-alt);
+    color: var(--foreground);
+    border-color: var(--border);
+  }
+  .mel-modal-close-btn:hover {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    border-color: var(--primary);
+    transform: scale(1.03);
+  }
+  .mel-modal-close-btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--primary);
+  }
+
+  .mel-modal-scroll-area {
+    @apply flex-1 overflow-y-auto px-4 py-8 sm:px-6 sm:py-10 md:px-8 w-full h-full;
+  }
+
+  .mel-modal-content-wrapper {
+    @apply max-w-5xl mx-auto w-full pb-16;
+  }
+
+  .mel-modal-section-header {
+    @apply pt-2 sm:pt-4 pb-6 sm:pb-8 text-center;
+  }
+
+  /* Seamless integration for wizard card inside fullscreen modal */
+  .mel-modal-container .mel-wizard-card {
+    @apply border-0 shadow-none px-0 w-full bg-transparent;
+  }
+
+  .mel-booking-btn-close {
+    @apply flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-bold border transition-interactive cursor-pointer;
+    background-color: var(--surface-alt);
+    color: var(--foreground);
+    border-color: var(--border);
+  }
+  .mel-booking-btn-close:hover {
+    background-color: var(--border);
+    color: var(--foreground);
+  }
+
+  /* Accessibility: For users requesting reduced motion, remove transform sliding but preserve the smooth 800ms opacity fade */
+  @media (prefers-reduced-motion: reduce) {
+    .mel-modal-container-open {
+      animation: melModalBackdropFadeIn var(--duration-normal, 800ms) var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)) forwards !important;
+      animation-duration: 800ms !important;
+      transform: none !important;
+    }
+    .mel-modal-container-closing {
+      animation: melModalBackdropFadeOut var(--duration-normal, 800ms) var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)) forwards !important;
+      animation-duration: 800ms !important;
+      transform: none !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   Booking Wizard Fullscreen Modal Animations (Global Root Keyframes)
+   Adhering to canonical 800ms cubic-bezier(0.16, 1, 0.3, 1) transition tokens
+   ========================================================================== */
+@keyframes melModalBackdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes melModalBackdropFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes melModalFullscreenFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes melModalFullscreenFadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}

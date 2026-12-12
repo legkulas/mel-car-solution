@@ -2,134 +2,189 @@
   /* ==========================================================================
      Why Choose Us Pillars Section (WhyChooseUs)
      ========================================================================== */
-  .motix-why-section {
-    @apply py-14 bg-white border-t border-gray-200 scroll-mt-28;
+  .mel-why-section {
+    @apply w-full min-h-dvh flex flex-col justify-center py-16 sm:py-24 border-t scroll-mt-28 transition-colors;
+    background-color: var(--background);
+    border-top-color: var(--border);
   }
 
-  .motix-why-container {
-    @apply max-w-6xl mx-auto px-4 sm:px-6;
+  .mel-why-container {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 w-full;
   }
 
-  .motix-why-header {
+  .mel-why-header {
     @apply text-center max-w-2xl mx-auto mb-10;
   }
 
-  .motix-why-badge {
-    @apply text-xs font-extrabold uppercase tracking-widest text-[#f4581f] bg-[#fff3ed] px-3 py-1 rounded-full border border-[#fed5c2];
+  .mel-why-badge {
+    @apply text-xs font-extrabold uppercase tracking-widest px-3 py-1 rounded-full border transition-interactive inline-block;
+    background-color: var(--badge-bg);
+    color: var(--badge-text);
+    border-color: var(--badge-border);
+    transform: scale(1);
+    will-change: transform;
+  }
+  .mel-why-badge:hover {
+    border-color: var(--primary);
+    transform: scale(1.04);
   }
 
-  .motix-why-title {
-    @apply text-2xl sm:text-3xl md:text-4xl font-black text-slate-950 tracking-tight mt-3;
+  .mel-why-title {
+    @apply text-2xl sm:text-3xl md:text-4xl font-black tracking-tight mt-3;
+    color: var(--foreground);
   }
 
-  .motix-why-subtitle {
-    @apply text-xs sm:text-sm text-slate-600 mt-2 font-medium;
+  .mel-why-subtitle {
+    @apply text-xs sm:text-sm mt-2 font-medium;
+    color: var(--muted-foreground);
   }
 
-  .motix-why-grid {
+  .mel-why-grid {
     @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6;
   }
 
-  .motix-pillar-card {
-    @apply bg-white rounded-2xl border-2 border-slate-200 hover:border-[#f4581f] hover:shadow-lg transition-surface hover:-translate-y-0.5 p-6 flex flex-col justify-between;
+  .mel-pillar-card {
+    @apply rounded-2xl border-2 p-6 flex flex-col justify-between cursor-pointer transition-surface;
+    background-color: var(--card-bg);
+    border-color: var(--card-border);
+    transform: translateY(0) scale(1);
+    will-change: transform, box-shadow, border-color;
+  }
+  .mel-pillar-card:hover {
+    border-color: var(--card-hover-border);
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 14px 28px -4px rgba(0, 0, 0, 0.12), 0 6px 12px -2px rgba(0, 0, 0, 0.08);
   }
 
-  .motix-pillar-icon-box {
-    @apply w-12 h-12 rounded-xl bg-[#fff3ed] border border-[#fed5c2] flex items-center justify-center mb-4 group-hover:scale-105 transition-interactive;
+  .mel-pillar-icon-box {
+    @apply w-12 h-12 rounded-xl border flex items-center justify-center mb-4 transition-interactive;
+    background-color: var(--surface-alt);
+    border-color: var(--border);
+    color: var(--primary);
+    transform: scale(1);
+    will-change: transform;
+  }
+  .mel-pillar-card:hover .mel-pillar-icon-box,
+  .mel-pillar-card.group:hover .mel-pillar-icon-box {
+    transform: scale(1.12);
+    border-color: var(--primary);
+    background-color: var(--surface);
+    box-shadow: 0 4px 12px -2px rgba(206, 127, 32, 0.25);
   }
 
-  .motix-pillar-badge {
-    @apply text-[10px] font-bold uppercase tracking-wider text-[#f4581f] bg-[#fff3ed] px-2 py-0.5 rounded-md inline-block mb-1 border border-[#fed5c2];
+  .mel-pillar-badge {
+    @apply text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md inline-block mb-1 border transition-interactive;
+    background-color: var(--badge-bg);
+    color: var(--badge-text);
+    border-color: var(--badge-border);
+  }
+  .mel-pillar-card:hover .mel-pillar-badge {
+    border-color: var(--primary);
+    background-color: var(--surface-alt);
   }
 
-  .motix-pillar-title {
-    @apply font-extrabold text-slate-900 text-base leading-snug;
+  .mel-pillar-title {
+    @apply font-extrabold text-base leading-snug transition-interactive;
+    color: var(--foreground);
+  }
+  .mel-pillar-card:hover .mel-pillar-title {
+    color: var(--primary);
   }
 
-  .motix-pillar-desc {
-    @apply text-xs text-slate-600 mt-2 leading-relaxed;
+  .mel-pillar-desc {
+    @apply text-xs mt-2 leading-relaxed;
+    color: var(--muted-foreground);
   }
 
-  .motix-pillar-checklist {
-    @apply mt-5 pt-3 border-t border-slate-100 space-y-1.5;
+  .mel-pillar-checklist {
+    @apply mt-5 pt-3 border-t space-y-1.5;
+    border-top-color: var(--border);
   }
 
-  .motix-pillar-check-item {
-    @apply flex items-center gap-1.5 text-[11px] text-slate-700 font-medium;
+  .mel-pillar-check-item {
+    @apply flex items-center gap-1.5 text-[11px] font-medium transition-interactive;
+    color: var(--foreground);
   }
 
-  .motix-pillar-check-icon {
-    @apply w-3.5 h-3.5 text-[#f4581f] shrink-0;
+  .mel-pillar-check-icon {
+    @apply w-3.5 h-3.5 shrink-0 transition-interactive;
+    color: var(--accent);
+    transform: scale(1);
+    will-change: transform;
+  }
+  .mel-pillar-card:hover .mel-pillar-check-icon {
+    transform: scale(1.18);
   }
 
   /* ==========================================================================
-     Testimonials Section (TestimonialsSection)
+     Stats Banner Component (StatsBanner)
      ========================================================================== */
-  .motix-testimonials-section {
-    @apply py-14 bg-gradient-to-b from-[#f5f5f5] via-slate-50 to-white border-t border-gray-200 scroll-mt-28;
+  .mel-stats-section {
+    @apply py-10 border-b;
+    background: linear-gradient(to bottom, var(--surface-alt), var(--background));
+    border-bottom-color: var(--border);
   }
 
-  .motix-testimonials-container {
+  .mel-stats-container {
     @apply max-w-6xl mx-auto px-4 sm:px-6;
   }
 
-  .motix-testimonials-header {
-    @apply text-center max-w-2xl mx-auto mb-10;
+  .mel-stats-grid {
+    @apply grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6;
   }
 
-  .motix-testimonials-badge {
-    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fff3ed] text-[#f4581f] text-xs font-bold mb-2 border border-[#fed5c2];
+  .mel-stats-card {
+    @apply rounded-2xl p-4 sm:p-5 border-2 shadow-xs flex flex-col justify-between transition-surface;
+    background-color: var(--card-bg);
+    border-color: var(--card-border);
+    transform: translateY(0) scale(1);
+    will-change: transform, box-shadow;
   }
 
-  .motix-testimonials-title {
-    @apply text-2xl sm:text-3xl md:text-4xl font-black text-slate-950 tracking-tight;
+  .mel-stats-card:hover {
+    border-color: var(--card-hover-border);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 10px 24px -4px rgba(0, 0, 0, 0.1), 0 4px 8px -2px rgba(0, 0, 0, 0.06);
   }
 
-  .motix-testimonials-subtitle {
-    @apply text-xs sm:text-sm text-slate-600 mt-2 font-medium;
-  }
-
-  .motix-testimonials-grid {
-    @apply grid grid-cols-1 md:grid-cols-2 gap-6;
-  }
-
-  .motix-testimonial-card {
-    @apply bg-white rounded-2xl border-2 border-slate-200 hover:border-[#f4581f] p-6 shadow-xs hover:shadow-md transition-surface hover:-translate-y-0.5 flex flex-col justify-between;
-  }
-
-  .motix-testimonial-card-top {
+  .mel-stats-card-header {
     @apply flex items-center justify-between mb-3;
   }
 
-  .motix-testimonial-card-stars {
-    @apply flex items-center gap-0.5 text-[#f4581f];
+  .mel-stats-icon-box {
+    @apply p-2 rounded-xl border transition-interactive;
+    background-color: var(--surface-alt);
+    border-color: var(--border);
+    transform: scale(1);
+    will-change: transform;
+  }
+  .mel-stats-card:hover .mel-stats-icon-box {
+    transform: scale(1.1);
+    border-color: var(--primary);
   }
 
-  .motix-testimonial-card-verified {
-    @apply text-[11px] font-bold text-[#f4581f] bg-[#fff3ed] px-2 py-0.5 rounded-md border border-[#fed5c2];
+  .mel-stats-badge {
+    @apply text-[11px] font-bold px-2 py-0.5 rounded-md border transition-interactive;
+    background-color: var(--badge-bg);
+    color: var(--badge-text);
+    border-color: var(--badge-border);
+  }
+  .mel-stats-card:hover .mel-stats-badge {
+    border-color: var(--primary);
   }
 
-  .motix-testimonial-card-quote {
-    @apply text-xs sm:text-sm text-slate-700 leading-relaxed italic relative;
+  .mel-stats-value {
+    @apply block text-2xl sm:text-3xl font-black tracking-tight;
+    color: var(--foreground);
   }
 
-  .motix-testimonial-card-footer {
-    @apply mt-5 pt-3 border-t border-slate-100 flex items-center justify-between gap-3;
+  .mel-stats-label {
+    @apply block text-xs sm:text-sm font-extrabold mt-0.5;
+    color: var(--foreground);
   }
 
-  .motix-testimonial-card-name {
-    @apply font-black text-slate-950 text-xs sm:text-sm;
-  }
-
-  .motix-testimonial-card-location {
-    @apply text-[11px] text-slate-500 font-medium;
-  }
-
-  .motix-testimonial-card-vehicle {
-    @apply inline-block text-[11px] font-bold text-slate-800 bg-slate-100 px-2.5 py-1 rounded-md;
-  }
-
-  .motix-testimonial-card-service {
-    @apply block text-[10px] text-slate-500 font-medium mt-0.5;
+  .mel-stats-sublabel {
+    @apply text-[11px] sm:text-xs mt-1 leading-snug;
+    color: var(--muted-foreground);
   }
 }

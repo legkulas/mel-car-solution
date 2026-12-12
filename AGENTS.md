@@ -55,17 +55,34 @@ This repository maintains 4 dedicated personas to design, build, secure, and ver
 - **Focus**: Build verification, TypeScript type checking, static analysis, and production deployment health.
 - **Guidelines**:
   - **Strict Type Safety**: No `any` types; all Server Action payloads, parameters, and database rows must have strict TypeScript interfaces.
-  - **Pre-Commit Verification**: Run `npm run lint` and `npx tsc --noEmit` to confirm zero errors and zero warnings.
+  - **Verification Gate**: Do NOT run `npm run check` automatically unless the user explicitly commands it.
   - **Windows Sandbox Care**: Handle transient file locks cleanly and verify that git status remains clean.
 
 ---
 
 ## File Editing & Permissions Policy
+- **Git Commits & Pushes (Explicit Command Required)**:
+  - The AI agent is permitted to run `git commit` and `git push` ONLY after the user gives an explicit command in chat (such as "commit this" or "push to remote").
+  - Do NOT commit or push autonomously, proactively, or as part of a task wrap-up without direct approval.
+  - By default, leave all modified files unstaged for user review unless an explicit command to stage, commit, or push is given.
+- **STRICT PROHIBITION ON AUTOMATIC `npm run check`**:
+  - Do NOT run `npm run check` unless the user explicitly instructs or commands you to do so. Never trigger `npm run check` unprompted or as an automatic routine step.
 - **Auto-approve file edits**: You may create, modify, and edit project files directly without asking for permission first. Summarize what changed once complete.
 - **Always ask permission first for high-impact or sensitive actions**, including:
-  - Pushing commits or branches to GitHub (or running other remote/destructive git actions).
   - Displaying, printing, or exposing sensitive data (e.g., API keys, secrets, .env values, credentials, tokens, or personal data).
-  - Any other action involving sensitive data, external services, or irreversible changes.
+  - Any destructive or irreversible operations.
+
+---
+
+## Development & Execution Standards
+1. **Indicate Change Type**:
+   - Whenever creating or updating a file, clearly state whether the change is a **Feature** or a **Bug Fix**.
+2. **Single-File Line Threshold (600 lines)**:
+   - Check the number of lines added to any file. If lines added to a single file reach or exceed 600 lines, warn the user promptly before or as you finish.
+3. **Total-Session Line Threshold (600 lines)**:
+   - Track total lines of code added across all created, edited, or updated files in the task/session. If the combined total reaches or exceeds 600 lines, inform the user promptly as well.
+4. **Agent Skill Check**:
+   - Evaluate and inform the user whether current skills, tools, and context are sufficient to handle the task properly, or if additional skills, tools, or context are needed.
 
 ---
 

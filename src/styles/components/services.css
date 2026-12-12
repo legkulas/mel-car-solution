@@ -1,120 +1,375 @@
 @layer components {
   /* ==========================================================================
-     Services Section (MotixServicesSection)
+     Services Section (MelServicesSection)
      ========================================================================== */
-  .motix-services-section {
-    @apply py-16 sm:py-24 bg-white border-b border-gray-200 scroll-mt-28;
+  .mel-services-section {
+    @apply w-full min-h-dvh flex flex-col justify-center py-16 sm:py-24 border-b scroll-mt-28 transition-colors;
+    background-color: var(--background);
+    border-bottom-color: var(--border);
   }
 
-  .motix-services-container {
-    @apply max-w-6xl mx-auto px-4 sm:px-6;
+  .mel-services-container {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 w-full;
   }
 
-  .motix-services-grid {
+  .mel-services-grid {
     @apply grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start;
   }
 
-  .motix-services-aside {
+  .mel-services-aside {
     @apply lg:col-span-4 lg:sticky lg:top-28 space-y-4;
   }
 
-  .motix-services-heading {
-    @apply text-3xl sm:text-4xl lg:text-5xl font-black text-slate-950 tracking-tight leading-tight;
+  .mel-services-heading {
+    @apply text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight;
+    color: var(--foreground);
   }
 
-  .motix-services-desc {
-    @apply text-sm sm:text-base text-slate-600 font-medium leading-relaxed;
+  .mel-services-desc {
+    @apply text-sm sm:text-base font-medium leading-relaxed;
+    color: var(--muted-foreground);
   }
 
-  .motix-services-aside-actions {
+  .mel-services-aside-actions {
     @apply pt-4 space-y-3;
   }
 
-  .motix-services-reserve-btn {
-    @apply inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#f4581f] hover:bg-[#dc450e] active:bg-[#c43c0c] text-white font-extrabold text-xs sm:text-sm shadow-md shadow-[#f4581f]/20 transition-interactive hover:scale-[1.02] active:scale-[0.98];
+  .mel-services-reserve-btn {
+    @apply inline-flex items-center gap-2 px-5 py-3 rounded-lg font-extrabold text-xs sm:text-sm shadow-md transition-interactive cursor-pointer select-none;
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    transform: translateY(0) scale(1);
+    will-change: transform, box-shadow;
+  }
+  .mel-services-reserve-btn:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 10px 24px -4px rgba(206, 127, 32, 0.38), 0 4px 10px -2px rgba(0, 0, 0, 0.15);
+  }
+  .mel-services-reserve-btn:active {
+    transform: translateY(0) scale(0.98);
   }
 
-  .motix-services-contact-row {
-    @apply text-xs text-slate-500 font-semibold flex flex-wrap items-center gap-2;
+  .mel-services-contact-row {
+    @apply text-xs font-semibold flex flex-wrap items-center gap-2;
+    color: var(--muted-foreground);
   }
 
-  .motix-services-contact-item {
+  .mel-services-contact-item {
     @apply inline-flex items-center gap-1.5;
   }
 
-  .motix-services-phone-link {
-    @apply text-[#f4581f] font-bold underline hover:text-[#dc450e] transition-interactive;
+  .mel-services-phone-icon {
+    @apply w-3.5 h-3.5 inline shrink-0 opacity-85;
+  }
+  [data-theme="theme-dark"] .mel-services-phone-icon {
+    filter: brightness(0) invert(1);
   }
 
-  .motix-services-cloud-box {
-    @apply pt-3 border-t border-gray-100;
+  .mel-services-phone-link {
+    @apply font-bold no-underline transition-interactive;
+    color: var(--primary);
+  }
+  .mel-services-phone-link:hover {
+    opacity: 0.85;
   }
 
-  .motix-services-cloud-label {
-    @apply text-[11px] font-extrabold uppercase tracking-wider text-slate-900 block mb-2;
+  .mel-services-cloud-box {
+    @apply pt-3 border-t;
+    border-top-color: var(--border);
   }
 
-  .motix-services-cloud-pills {
-    @apply flex flex-wrap gap-1.5 text-[11px] font-bold text-slate-700;
+  .mel-services-cloud-label {
+    @apply text-[11px] font-extrabold uppercase tracking-wider block mb-2;
+    color: var(--foreground);
   }
 
-  .motix-services-cloud-pill {
-    @apply px-2 py-0.5 rounded-md bg-slate-100 text-slate-800 border border-slate-200;
+  .mel-services-cloud-pills {
+    @apply flex flex-wrap gap-1.5 text-[11px] font-bold;
+    color: var(--foreground);
   }
 
-  .motix-services-cards-list {
-    @apply lg:col-span-8 divide-y divide-gray-200;
+  .mel-services-cloud-pill {
+    @apply px-2 py-0.5 rounded-md border transition-interactive;
+    background-color: var(--surface-alt);
+    color: var(--foreground);
+    border-color: var(--border);
+    transform: translateY(0);
+    will-change: transform;
+  }
+  .mel-services-cloud-pill:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateY(-1px);
   }
 
-  .motix-service-card {
-    @apply py-6 sm:py-8 first:pt-0 last:pb-0 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 hover:bg-slate-50/70 p-3 sm:p-4 rounded-2xl transition-surface hover:shadow-xs;
+  .mel-services-cards-list {
+    @apply lg:col-span-8 divide-y;
+    border-color: var(--border);
+  }
+  .mel-services-cards-list > * + * {
+    border-top-color: var(--border);
   }
 
-  .motix-service-card-body {
+  .mel-service-card {
+    @apply px-3.5 py-5 sm:px-4 sm:py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 rounded-2xl transition-surface;
+    transform: translateY(0);
+    will-change: transform, background-color, box-shadow;
+  }
+  .mel-service-card:hover {
+    background-color: var(--surface-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -4px rgba(0, 0, 0, 0.08);
+  }
+
+  .mel-service-card-body {
     @apply flex-1 space-y-1.5;
   }
 
-  .motix-service-card-category {
-    @apply text-xs font-black uppercase tracking-wider text-[#f4581f] block;
+  .mel-service-card-category {
+    @apply text-xs font-black uppercase tracking-wider block;
+    color: var(--primary);
   }
 
-  .motix-service-card-title {
-    @apply text-lg sm:text-xl font-black text-slate-950 group-hover:text-[#f4581f] transition-interactive;
+  .mel-service-card-title {
+    @apply text-lg sm:text-xl font-black transition-interactive;
+    color: var(--foreground);
+  }
+  .group:hover .mel-service-card-title,
+  .mel-service-card:hover .mel-service-card-title {
+    color: var(--primary);
   }
 
-  .motix-service-card-desc {
-    @apply text-xs sm:text-sm text-slate-600 leading-relaxed max-w-md;
+  .mel-service-card-desc {
+    @apply text-xs sm:text-sm leading-relaxed max-w-md;
+    color: var(--muted-foreground);
   }
 
-  .motix-service-card-meta {
-    @apply pt-2 flex items-center gap-4;
+  .mel-service-card-meta {
+    @apply pt-2 flex items-center;
   }
 
-  .motix-service-card-price {
-    @apply text-sm font-black text-slate-900;
+  .mel-service-card-book-btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-lg sm:rounded-xl font-extrabold text-xs sm:text-sm shadow-md transition-interactive cursor-pointer select-none touch-manipulation;
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    transform: translateY(0) scale(1);
+    will-change: transform, box-shadow;
+  }
+  .mel-service-card-book-btn:hover {
+    background-color: var(--primary-hover);
+    color: var(--primary-foreground);
+    box-shadow: 0 8px 20px -2px rgba(206, 127, 32, 0.35), 0 4px 10px -2px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px) scale(1.03);
+  }
+  .mel-service-card-book-btn:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.15);
+  }
+  .mel-service-card-book-btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--primary);
   }
 
-  .motix-service-card-separator {
-    @apply text-xs text-slate-400;
+  .mel-service-card-book-icon {
+    @apply w-4 h-4 transition-interactive;
+    transform: translateX(0);
+  }
+  .mel-service-card-book-btn:hover .mel-service-card-book-icon {
+    transform: translateX(4px);
   }
 
-  .motix-service-card-duration {
-    @apply text-xs text-slate-500 font-medium;
+  .mel-service-card-thumbnail {
+    @apply relative w-full sm:w-44 h-36 sm:h-28 rounded-xl overflow-hidden shrink-0 border shadow-2xs transition-surface;
+    border-color: var(--border);
+  }
+  .mel-service-card:hover .mel-service-card-thumbnail,
+  .mel-service-card-thumbnail:hover {
+    border-color: var(--primary);
+    box-shadow: 0 10px 25px -4px rgba(0, 0, 0, 0.18), 0 4px 10px -2px rgba(0, 0, 0, 0.12);
   }
 
-  .motix-service-card-book-btn {
-    @apply text-xs font-extrabold text-[#f4581f] hover:text-[#dc450e] underline flex items-center gap-1 cursor-pointer transition-interactive;
+  .mel-service-card-img {
+    @apply object-cover transition-surface;
+    transform: scale(1);
+    transform-origin: center center;
+    will-change: transform;
+  }
+  .mel-service-card:hover .mel-service-card-img,
+  .mel-service-card-thumbnail:hover .mel-service-card-img,
+  .group:hover .mel-service-card-img {
+    transform: scale(1.08);
   }
 
-  .motix-service-card-book-icon {
-    @apply w-3.5 h-3.5 group-hover:translate-x-1 transition-interactive;
+  /* ==========================================================================
+     Service Showcase Component (ServiceShowcase)
+     ========================================================================== */
+  .mel-showcase-section {
+    @apply py-14;
+    background: linear-gradient(to bottom, var(--background), var(--surface-alt), var(--background));
   }
 
-  .motix-service-card-thumbnail {
-    @apply relative w-full sm:w-44 h-36 sm:h-28 rounded-xl overflow-hidden shrink-0 border border-gray-200 shadow-2xs group-hover:shadow-md transition-surface;
+  .mel-showcase-container {
+    @apply max-w-6xl mx-auto px-4 sm:px-6;
   }
 
-  .motix-service-card-img {
-    @apply object-cover group-hover:scale-105 transition-surface;
+  .mel-showcase-header {
+    @apply text-center max-w-2xl mx-auto mb-8;
+  }
+
+  .mel-showcase-badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold mb-2 border;
+    background-color: var(--badge-bg);
+    color: var(--badge-text);
+    border-color: var(--badge-border);
+  }
+
+  .mel-showcase-title {
+    @apply text-2xl sm:text-3xl md:text-4xl font-black tracking-tight;
+    color: var(--foreground);
+  }
+
+  .mel-showcase-subtitle {
+    @apply text-xs sm:text-sm mt-2 font-medium;
+    color: var(--muted-foreground);
+  }
+
+  .mel-showcase-tabs {
+    @apply flex flex-wrap items-center justify-center gap-2 mb-8;
+  }
+
+  .mel-showcase-tab {
+    @apply px-4 py-2 rounded-xl text-xs font-bold cursor-pointer transition-interactive;
+    transform: scale(1);
+    will-change: transform;
+  }
+  .mel-showcase-tab:hover {
+    transform: scale(1.02);
+  }
+  .mel-showcase-tab:active {
+    transform: scale(0.98);
+  }
+
+  .mel-showcase-tab-active {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  }
+
+  .mel-showcase-tab-idle {
+    background-color: var(--surface);
+    color: var(--foreground);
+    border: 1px solid var(--border);
+  }
+
+  .mel-showcase-tab-idle:hover {
+    border-color: var(--primary);
+    background-color: var(--surface-alt);
+  }
+
+  .mel-showcase-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6;
+  }
+
+  .mel-showcase-card {
+    @apply rounded-2xl border-2 flex flex-col justify-between overflow-hidden transition-surface;
+    background-color: var(--card-bg);
+    border-color: var(--card-border);
+    transform: translateY(0) scale(1);
+    will-change: transform, box-shadow;
+  }
+
+  .mel-showcase-card:hover {
+    border-color: var(--card-hover-border);
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 14px 28px -4px rgba(0, 0, 0, 0.12), 0 6px 12px -2px rgba(0, 0, 0, 0.08);
+  }
+
+  .mel-showcase-card-body {
+    @apply p-5 sm:p-6 pb-4;
+  }
+
+  .mel-showcase-card-top {
+    @apply flex items-start justify-between gap-2 mb-3;
+  }
+
+  .mel-showcase-card-tag {
+    @apply inline-block px-2.5 py-1 rounded-md text-[11px] font-extrabold uppercase tracking-wide border;
+    background-color: var(--badge-bg);
+    color: var(--badge-text);
+    border-color: var(--badge-border);
+  }
+
+  .mel-showcase-card-duration {
+    @apply flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-md;
+    background-color: var(--surface-alt);
+    color: var(--muted-foreground);
+  }
+
+  .mel-showcase-card-title {
+    @apply font-black text-lg line-clamp-2 transition-interactive;
+    color: var(--foreground);
+  }
+
+  .mel-showcase-card:hover .mel-showcase-card-title {
+    color: var(--primary);
+  }
+
+  .mel-showcase-card-price-box {
+    @apply mt-3 flex items-baseline gap-2;
+  }
+
+  .mel-showcase-card-price {
+    @apply text-3xl font-black tracking-tight;
+    color: var(--primary);
+  }
+
+  .mel-showcase-card-price-sub {
+    @apply text-xs font-medium;
+    color: var(--muted-foreground);
+  }
+
+  .mel-showcase-card-desc {
+    @apply text-xs mt-2.5 leading-relaxed;
+    color: var(--muted-foreground);
+  }
+
+  .mel-showcase-card-highlights {
+    @apply px-5 sm:px-6 py-3 border-y space-y-2 text-xs;
+    background-color: var(--surface-alt);
+    border-top-color: var(--border);
+    border-bottom-color: var(--border);
+  }
+
+  .mel-showcase-card-highlight-item {
+    @apply flex items-start gap-2;
+    color: var(--foreground);
+  }
+
+  .mel-showcase-card-highlight-item-center {
+    @apply flex items-center gap-2;
+    color: var(--foreground);
+  }
+
+  .mel-showcase-card-footer {
+    @apply p-4 sm:p-5 pt-3;
+    background-color: var(--card-bg);
+  }
+
+  .mel-showcase-card-btn {
+    @apply w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-extrabold text-xs sm:text-sm shadow-md cursor-pointer transition-interactive;
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    transform: translateY(0) scale(1);
+    will-change: transform;
+  }
+
+  .mel-showcase-card-btn:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px) scale(1.02);
+  }
+
+  .mel-showcase-card-btn:active {
+    transform: translateY(0) scale(0.98);
   }
 }
