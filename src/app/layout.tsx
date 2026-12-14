@@ -5,6 +5,7 @@
 
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
+import { LanguageProvider } from '@/context/LanguageContext';
 
 export const metadata: Metadata = {
   title: 'Mel Gives Car Solution | Iwas-Tirik Car Maintenance & Online Scheduling',
@@ -36,10 +37,10 @@ export default function RootLayout({
   return (
     <html lang="en" className="mel-html-root" suppressHydrationWarning>
       <head>
-        {/* Anti-FOUC immediate theme hydration script with legacy migration */}
+        {/* Anti-FOUC immediate theme & language hydration script with legacy migration */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('mel-theme');if(t==='theme-2'||t==='mel-coal-prussian'){t='theme-light';localStorage.setItem('mel-theme','theme-light');}else if(t==='theme-4'||t==='mel-vintage'){t='theme-dark';localStorage.setItem('mel-theme','theme-dark');}if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();`,
+            __html: `(function(){try{var t=localStorage.getItem('mel-theme');if(t==='theme-2'||t==='mel-coal-prussian'){t='theme-light';localStorage.setItem('mel-theme','theme-light');}else if(t==='theme-4'||t==='mel-vintage'){t='theme-dark';localStorage.setItem('mel-theme','theme-dark');}if(t){document.documentElement.setAttribute('data-theme',t);}var l=localStorage.getItem('mel-language');if(l==='TL'){document.documentElement.setAttribute('lang','fil-PH');}else if(l==='EN'){document.documentElement.setAttribute('lang','en-PH');}}catch(e){}})();`,
           }}
         />
       </head>
@@ -48,7 +49,9 @@ export default function RootLayout({
         <a href="#main-content" className="mel-skip-link">
           Skip to main content
         </a>
-        {children}
+        <LanguageProvider>
+          {children}
+        </LanguageProvider>
       </body>
     </html>
   );

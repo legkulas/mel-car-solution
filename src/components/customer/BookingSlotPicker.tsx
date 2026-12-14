@@ -11,18 +11,22 @@
 
 import React, { useState, useEffect } from 'react';
 import { AppointmentTimeSlot } from '@/types/booking';
-import { Clock, AlertCircle, Sparkles } from 'lucide-react';
+import { Clock, AlertCircle, Sparkles, ShieldCheck } from 'lucide-react';
 
 interface BookingSlotPickerProps {
   selectedCalendarDate: string; // Formatted 'YYYY-MM-DD'
   selectedSlotStartTimeIso: string | null;
   onSlotSelected: (chosenTimeSlot: AppointmentTimeSlot) => void;
+  serviceDurationMinutes?: number;
+  serviceName?: string;
 }
 
 export default function BookingSlotPicker({
   selectedCalendarDate,
   selectedSlotStartTimeIso,
   onSlotSelected,
+  serviceDurationMinutes,
+  serviceName,
 }: BookingSlotPickerProps) {
   const [retrievedTimeSlots, setRetrievedTimeSlots] = useState<AppointmentTimeSlot[]>([]);
   const [isLoadingTimeSlots, setIsLoadingTimeSlots] = useState<boolean>(true);
@@ -91,6 +95,15 @@ export default function BookingSlotPicker({
           <strong>Tip para iwas-traffic:</strong> Inirerekomenda ang <strong>8:00 AM – 10:00 AM</strong> slots para maiwasan ang tirik ng araw at rush hour sa kalsada.
         </p>
       </div>
+
+      {serviceDurationMinutes && (
+        <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-semibold">
+          <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" aria-hidden="true" />
+          <span>
+            Naka-lock ang bay para sa <strong>{serviceName || 'serbisyo'} (~{serviceDurationMinutes} mins)</strong> — solo ang slot.
+          </span>
+        </div>
+      )}
 
       {isLoadingTimeSlots && (
         <div

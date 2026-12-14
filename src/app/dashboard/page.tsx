@@ -16,12 +16,21 @@ import {
   PlayCircle,
   XCircle,
   ChevronLeft,
+  Phone,
+  MessageSquare,
+  PauseCircle,
+  Power,
+  Calendar,
 } from 'lucide-react';
 import { AppointmentLifecycleStatus } from '@/types/booking';
 import ThemeSelector from '@/components/customer/ThemeSelector';
 
+type DayBucketOption = 'yesterday' | 'today' | 'tomorrow' | 'upcoming';
+type GarageOperationalStatus = 'open' | 'lunch_pause' | 'day_closed';
+
 interface DashboardAppointmentItem {
   appointmentId: string;
+  dayBucket: DayBucketOption;
   formattedTimeWindow: string;
   customerFullName: string;
   customerPhoneNumber: string;
@@ -34,7 +43,20 @@ interface DashboardAppointmentItem {
 
 const INITIAL_SCHEDULED_APPOINTMENTS: DashboardAppointmentItem[] = [
   {
+    appointmentId: 'appt-000',
+    dayBucket: 'yesterday',
+    formattedTimeWindow: '02:00 PM - 03:30 PM',
+    customerFullName: 'Ramon Bautista',
+    customerPhoneNumber: '+63 917 111 2233',
+    vehicleDescription: '2018 Toyota Fortuner 2.4 G',
+    vehicleLicensePlate: 'NBV 4321',
+    requestedServiceName: 'Underchassis Bushing & Stabilizer Link Replacement',
+    currentStatus: 'completed',
+    customerSymptomNotes: 'Nawala na ang kalampag sa lubak. Released to customer.',
+  },
+  {
     appointmentId: 'appt-001',
+    dayBucket: 'today',
     formattedTimeWindow: '08:00 AM - 09:00 AM',
     customerFullName: 'Mark Reyes',
     customerPhoneNumber: '+63 917 234 8901',
@@ -46,6 +68,7 @@ const INITIAL_SCHEDULED_APPOINTMENTS: DashboardAppointmentItem[] = [
   },
   {
     appointmentId: 'appt-002',
+    dayBucket: 'today',
     formattedTimeWindow: '09:00 AM - 10:30 AM',
     customerFullName: 'Grace Santos',
     customerPhoneNumber: '+63 918 890 1234',
@@ -58,6 +81,7 @@ const INITIAL_SCHEDULED_APPOINTMENTS: DashboardAppointmentItem[] = [
   },
   {
     appointmentId: 'appt-003',
+    dayBucket: 'today',
     formattedTimeWindow: '11:00 AM - 12:00 PM',
     customerFullName: 'Carlo Mendoza',
     customerPhoneNumber: '+63 922 456 7890',
@@ -70,6 +94,7 @@ const INITIAL_SCHEDULED_APPOINTMENTS: DashboardAppointmentItem[] = [
   },
   {
     appointmentId: 'appt-004',
+    dayBucket: 'today',
     formattedTimeWindow: '01:00 PM - 02:00 PM',
     customerFullName: 'Lorna Del Rosario',
     customerPhoneNumber: '+63 919 789 0123',
@@ -79,6 +104,30 @@ const INITIAL_SCHEDULED_APPOINTMENTS: DashboardAppointmentItem[] = [
     currentStatus: 'confirmed',
     customerSymptomNotes:
       'Mahina ang lamig ng aircon kapag naka-idle sa trapiko sa tanghali.',
+  },
+  {
+    appointmentId: 'appt-005',
+    dayBucket: 'tomorrow',
+    formattedTimeWindow: '08:30 AM - 10:00 AM',
+    customerFullName: 'Dennis Padilla',
+    customerPhoneNumber: '+63 920 333 4455',
+    vehicleDescription: '2020 Isuzu D-Max 3.0 4x4',
+    vehicleLicensePlate: 'NFA 9876',
+    requestedServiceName: 'Heavy PMS & Fuel Filter Replacement',
+    currentStatus: 'confirmed',
+    customerSymptomNotes: 'Pre-ordered genuine Isuzu fuel filter and differential gear oil.',
+  },
+  {
+    appointmentId: 'appt-006',
+    dayBucket: 'tomorrow',
+    formattedTimeWindow: '10:30 AM - 11:30 AM',
+    customerFullName: 'Patricia Tan',
+    customerPhoneNumber: '+63 915 678 9988',
+    vehicleDescription: '2023 Suzuki Jimny GLX',
+    vehicleLicensePlate: 'NGG 5432',
+    requestedServiceName: 'Change Oil & 30-Point Safety Audit',
+    currentStatus: 'confirmed',
+    customerSymptomNotes: '10,000 km PMS checkup.',
   },
 ];
 
@@ -91,6 +140,10 @@ export default function MechanicDashboard() {
 
   const [activeFilterTab, setActiveFilterTab] =
     useState<StatusFilterOption>('all');
+  const [activeDayBucket, setActiveDayBucket] =
+    useState<DayBucketOption>('today');
+  const [garageStatus, setGarageStatus] =
+    useState<GarageOperationalStatus>('open');
 
   const handleUpdateAppointmentStatus = (
     targetAppointmentId: string,
@@ -107,10 +160,17 @@ export default function MechanicDashboard() {
 
   const filteredAppointmentsList = scheduledAppointments.filter(
     (appointment) => {
+      if (appointment.dayBucket !== activeDayBucket) return false;
       if (activeFilterTab === 'all') return true;
       return appointment.currentStatus === activeFilterTab;
     }
   );
+
+  const appointmentsByDayCount = {
+    yesterday: scheduledAppointments.filter((a) => a.dayBucket === 'yesterday').length,
+    today: scheduledAppointments.filter((a) => a.dayBucket === 'today').length,
+    tomorrow: scheduledAppointments.filter((a) => a.dayBucket === 'tomorrow').length,
+  };
 
   function renderStatusBadge(status: AppointmentLifecycleStatus) {
     switch (status) {
@@ -168,7 +228,7 @@ export default function MechanicDashboard() {
 
             <div className="mel-dashboard-logo-box">
               <Image
-                src="/logo.jpg"
+                src="/logo.webp"
                 alt="Mel Gives Car Solution emblem"
                 fill
                 sizes="40px"
@@ -186,8 +246,28 @@ export default function MechanicDashboard() {
 
           <div className="mel-dashboard-header-actions">
             <ThemeSelector />
+            <div className="flex items-center gap-1.5">
+              {garageStatus === 'open' && (
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
+                  <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
+                  Bukas ang Garahe
+                </span>
+              )}
+              {garageStatus === 'lunch_pause' && (
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300">
+                  <PauseCircle className="w-3.5 h-3.5 text-amber-700" />
+                  Lunch Break (1-Hr Pause)
+                </span>
+              )}
+              {garageStatus === 'day_closed' && (
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-red-100 text-red-800 border border-red-300">
+                  <Power className="w-3.5 h-3.5 text-red-700" />
+                  Sarado Ngayong Araw
+                </span>
+              )}
+            </div>
             <span className="mel-dashboard-date-badge hidden sm:inline-flex" suppressHydrationWarning>
-              Today: {currentDateDisplayString}
+              {currentDateDisplayString}
             </span>
           </div>
         </div>
@@ -195,7 +275,102 @@ export default function MechanicDashboard() {
 
       {/* Main Content Area */}
       <main id="main-content" role="main" className="mel-dashboard-main">
-        {/* Daily Bay Metrics Section */}
+        {/* Garage Availability Controls (1-Tap Workshop Status) */}
+        <section aria-label="1-Tap Garage Status Controls" className="p-3.5 rounded-2xl border bg-(--surface) flex flex-wrap items-center justify-between gap-3 shadow-xs">
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-bold text-(--foreground) flex items-center gap-1.5">
+              <Calendar className="w-4 h-4 text-[#CE7F20]" aria-hidden="true" />
+              <span>Status ng Garahe ni Kuya Mel:</span>
+            </span>
+            <span className="text-xs text-(--muted-foreground) hidden sm:inline">
+              (1-tap para i-pause ang online reservations)
+            </span>
+          </div>
+
+          <div className="flex items-center gap-1.5 flex-wrap">
+            <button
+              type="button"
+              onClick={() => setGarageStatus('open')}
+              className={`px-3 py-1.5 text-xs font-bold rounded-xl border transition-interactive ${
+                garageStatus === 'open'
+                  ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
+                  : 'bg-(--surface) text-(--foreground) border-(--border) hover:bg-(--surface-alt)'
+              }`}
+            >
+              🟢 Bukas (Open)
+            </button>
+            <button
+              type="button"
+              onClick={() => setGarageStatus('lunch_pause')}
+              className={`px-3 py-1.5 text-xs font-bold rounded-xl border transition-interactive ${
+                garageStatus === 'lunch_pause'
+                  ? 'bg-amber-600 text-white border-amber-600 shadow-xs'
+                  : 'bg-(--surface) text-(--foreground) border-(--border) hover:bg-(--surface-alt)'
+              }`}
+            >
+              🥪 Lunch Break
+            </button>
+            <button
+              type="button"
+              onClick={() => setGarageStatus('day_closed')}
+              className={`px-3 py-1.5 text-xs font-bold rounded-xl border transition-interactive ${
+                garageStatus === 'day_closed'
+                  ? 'bg-red-600 text-white border-red-600 shadow-xs'
+                  : 'bg-(--surface) text-(--foreground) border-(--border) hover:bg-(--surface-alt)'
+              }`}
+            >
+              🛑 Sarado Muna
+            </button>
+          </div>
+        </section>
+
+        {/* Day Navigation Strip (Yesterday / Today / Tomorrow) */}
+        <section aria-label="Bay schedule day navigator" className="flex items-center gap-2 overflow-x-auto pb-1">
+          <button
+            type="button"
+            onClick={() => setActiveDayBucket('yesterday')}
+            className={`px-4 py-2 min-h-11 rounded-xl text-xs font-bold inline-flex items-center gap-2 border transition-interactive shrink-0 ${
+              activeDayBucket === 'yesterday'
+                ? 'bg-[#533416] text-white border-[#533416] shadow-xs'
+                : 'bg-(--surface) text-(--foreground) border-(--border) hover:bg-(--surface-alt)'
+            }`}
+          >
+            <span>Kahapon</span>
+            <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-white/20 font-extrabold">
+              {appointmentsByDayCount.yesterday}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveDayBucket('today')}
+            className={`px-4 py-2 min-h-11 rounded-xl text-xs font-bold inline-flex items-center gap-2 border transition-interactive shrink-0 ${
+              activeDayBucket === 'today'
+                ? 'bg-[#CE7F20] text-white border-[#CE7F20] shadow-xs'
+                : 'bg-(--surface) text-(--foreground) border-(--border) hover:bg-(--surface-alt)'
+            }`}
+          >
+            <span>🟢 NGAYON (Today)</span>
+            <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-white/20 font-extrabold">
+              {appointmentsByDayCount.today}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveDayBucket('tomorrow')}
+            className={`px-4 py-2 min-h-11 rounded-xl text-xs font-bold inline-flex items-center gap-2 border transition-interactive shrink-0 ${
+              activeDayBucket === 'tomorrow'
+                ? 'bg-[#533416] text-white border-[#533416] shadow-xs'
+                : 'bg-(--surface) text-(--foreground) border-(--border) hover:bg-(--surface-alt)'
+            }`}
+          >
+            <span>Bukas (Tomorrow)</span>
+            <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-white/20 font-extrabold">
+              {appointmentsByDayCount.tomorrow}
+            </span>
+          </button>
+        </section>
         <section aria-labelledby="daily-metrics-heading">
           <h2 id="daily-metrics-heading" className="sr-only">
             Daily Service Bay Metrics
@@ -254,7 +429,14 @@ export default function MechanicDashboard() {
             {(['all', 'confirmed', 'in_progress', 'completed'] as const).map(
               (filterTabIdentifier) => {
                 const isTabActive = activeFilterTab === filterTabIdentifier;
-                const tabDisplayLabel = filterTabIdentifier.replace('_', ' ');
+                const tabDisplayLabel =
+                  filterTabIdentifier === 'all'
+                    ? 'Lahat (All)'
+                    : filterTabIdentifier === 'confirmed'
+                    ? 'Papasok (Queue)'
+                    : filterTabIdentifier === 'in_progress'
+                    ? 'Nasa Garahe'
+                    : 'Tapos Na';
 
                 return (
                   <button
@@ -276,17 +458,9 @@ export default function MechanicDashboard() {
             )}
           </div>
 
-          <button
-            type="button"
-            onClick={() =>
-              alert(
-                'To reserve a bay blackout interval, insert a row in the blocked_slots database table or use the blackout dialogue.'
-              )
-            }
-            className="mel-dashboard-blockout-btn"
-          >
-            + Block Out Bay Time
-          </button>
+          <div className="text-xs text-(--muted-foreground) font-semibold">
+            {filteredAppointmentsList.length} sasakyan sa listahan
+          </div>
         </section>
 
         {/* Chronological Daily Agenda */}
@@ -379,7 +553,7 @@ export default function MechanicDashboard() {
                     </div>
                   )}
 
-                  {/* Workflow Action Buttons */}
+                  {/* Workflow Action Buttons with Grease-Friendly Touch Targets & Direct Phone Triggers */}
                   <div className="mel-dashboard-actions-row">
                     {appointmentItem.currentStatus !== 'in_progress' &&
                       appointmentItem.currentStatus !== 'completed' && (
@@ -393,7 +567,8 @@ export default function MechanicDashboard() {
                           }
                           className="mel-dashboard-action-btn-start"
                         >
-                          Pull Into Bay / Start Service
+                          <PlayCircle className="w-4 h-4 mr-1.5 shrink-0" aria-hidden="true" />
+                          <span>I-pasok sa Garahe (Start)</span>
                         </button>
                       )}
 
@@ -408,9 +583,29 @@ export default function MechanicDashboard() {
                         }
                         className="mel-dashboard-action-btn-complete"
                       >
-                        Mark Service Complete
+                        <CheckCircle className="w-4 h-4 mr-1.5 shrink-0" aria-hidden="true" />
+                        <span>Tapos Na (Release Car)</span>
                       </button>
                     )}
+
+                    {/* Direct Quick Customer Communication */}
+                    <a
+                      href={`tel:${appointmentItem.customerPhoneNumber}`}
+                      className="px-3.5 py-1.5 min-h-11 rounded-xl border text-xs font-bold inline-flex items-center justify-center bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100 transition-interactive"
+                      aria-label={`Tawagan si ${appointmentItem.customerFullName}`}
+                    >
+                      <Phone className="w-3.5 h-3.5 mr-1.5 shrink-0 text-emerald-700" aria-hidden="true" />
+                      <span>Tawagan</span>
+                    </a>
+
+                    <a
+                      href={`sms:${appointmentItem.customerPhoneNumber}?body=Magandang%20araw%20po%20mula%20sa%20Mel%20Gives%20Car%20Solution.%20Tungkol%20po%20sa%20inyong%20appointment%3A`}
+                      className="px-3.5 py-1.5 min-h-11 rounded-xl border text-xs font-bold inline-flex items-center justify-center bg-(--surface) text-(--foreground) border-(--border) hover:bg-(--surface-alt) transition-interactive"
+                      aria-label={`Mag-SMS kay ${appointmentItem.customerFullName}`}
+                    >
+                      <MessageSquare className="w-3.5 h-3.5 mr-1.5 shrink-0 text-[#CE7F20]" aria-hidden="true" />
+                      <span>Mag-SMS</span>
+                    </a>
 
                     {appointmentItem.currentStatus !== 'cancelled' && (
                       <button
@@ -421,9 +616,10 @@ export default function MechanicDashboard() {
                             'cancelled'
                           )
                         }
-                        className="mel-dashboard-action-btn-cancel"
+                        className="mel-dashboard-action-btn-cancel ml-auto"
                       >
-                        Cancel Appointment
+                        <XCircle className="w-3.5 h-3.5 mr-1 shrink-0 text-red-600" aria-hidden="true" />
+                        <span>Kanselahin</span>
                       </button>
                     )}
                   </div>

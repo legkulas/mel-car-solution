@@ -190,6 +190,29 @@ export default function BookingWizard({
     setConfirmedAppointmentReferenceId(null);
   }
 
+  const [showFullMonthCalendar, setShowFullMonthCalendar] = useState<boolean>(false);
+
+  // 7-Day Quick Touch Strip (Next 7 Days)
+  const upcomingSevenDays = useMemo(() => {
+    return Array.from({ length: 7 }, (_, i) => {
+      const d = new Date(todayDateObj);
+      d.setDate(d.getDate() + i);
+      const iso = toLocalIsoDateString(d);
+      const dayOfWeek = d.getDay();
+      const dayNamesShort = ['Linggo', 'Lunes', 'Martes', 'Miyerkules', 'Huwebes', 'Biyernes', 'Sabado'];
+      const monthNamesShort = ['Ene', 'Peb', 'Mar', 'Abr', 'May', 'Hun', 'Hul', 'Ago', 'Set', 'Okt', 'Nob', 'Dis'];
+      const label = i === 0 ? 'Ngayon' : i === 1 ? 'Bukas' : dayNamesShort[dayOfWeek];
+      return {
+        iso,
+        label,
+        dayNumber: d.getDate(),
+        monthName: monthNamesShort[d.getMonth()],
+        offsetDays: i,
+        isSunday: dayOfWeek === 0,
+      };
+    });
+  }, [todayDateObj]);
+
   // Calendar month boundary navigation guards
   const canNavigateToPrevMonth =
     calendarViewYear > todayDateObj.getFullYear() ||
@@ -563,7 +586,7 @@ export default function BookingWizard({
           <div className="mel-wizard-brand">
             <div className="mel-wizard-logo">
               <Image
-                src="/logo.jpg"
+                src="/logo.webp"
                 alt="Mel Gives Car Solution shop emblem"
                 fill
                 sizes="48px"
@@ -659,7 +682,61 @@ export default function BookingWizard({
                 Pumili ng araw mula ngayon hanggang sa susunod na 365 na araw. Naka-lock ang oras upang matiyak na walang singitan sa talyer.
               </p>
 
-              {/* Google Calendar-Style 1-Year Date Picker */}
+              {/* Primary 7-Day Quick Touch Strip (Next 7 Days) */}
+              <div className="space-y-2">
+                <span className="text-xs font-bold text-(--foreground) flex items-center gap-1.5">
+                  <CalendarDays className="w-3.5 h-3.5 text-[#CE7F20]" aria-hidden="true" />
+                  <span>Pumili ng Araw ngayong Linggo (Next 7 Days):</span>
+                </span>
+                <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2">
+                  {upcomingSevenDays.map((day) => {
+                    const isSelected = selectedCalendarDateIso === day.iso;
+                    return (
+                      <button
+                        key={day.iso}
+                        type="button"
+                        onClick={() => {
+                          setSelectedCalendarDateIso(day.iso);
+                          setChosenAppointmentTimeSlot(null);
+                        }}
+                        className={`p-2.5 rounded-xl border text-center transition-interactive min-h-11 flex flex-col items-center justify-center cursor-pointer ${
+                          isSelected
+                            ? 'bg-[#CE7F20] text-white border-[#CE7F20] shadow-md ring-2 ring-[#CE7F20]/30'
+                            : 'bg-(--surface) text-(--foreground) border-(--border) hover:bg-(--surface-alt)'
+                        }`}
+                      >
+                        <span className={`text-[11px] font-bold ${isSelected ? 'text-white' : 'text-[#CE7F20]'}`}>
+                          {day.label}
+                        </span>
+                        <span className="text-base font-extrabold leading-tight">
+                          {day.dayNumber}
+                        </span>
+                        <span className={`text-[10px] ${isSelected ? 'text-white/90' : 'text-(--muted-foreground)'}`}>
+                          {day.monthName}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setShowFullMonthCalendar((prev) => !prev)}
+                    className="text-xs font-semibold text-[#CE7F20] hover:underline inline-flex items-center gap-1.5 cursor-pointer py-1"
+                  >
+                    <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>
+                      {showFullMonthCalendar
+                        ? 'Itago ang buong kalendaryo ▲'
+                        : 'Pumili ng ibang buwan o mas malayong petsa (Up to 1 Year Ahead) ▼'}
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Expandable Google Calendar-Style 1-Year Date Picker */}
+              {(showFullMonthCalendar || !upcomingSevenDays.some((d) => d.iso === selectedCalendarDateIso)) && (
               <div className="mel-calendar-container" aria-label="Appointment date selector">
                 {/* Quick Date Shortcut Chips */}
                 <div
@@ -827,6 +904,7 @@ export default function BookingWizard({
                   </div>
                 )}
               </div>
+              )}
             </fieldset>
 
             <BookingSlotPicker
@@ -835,6 +913,8 @@ export default function BookingWizard({
                 chosenAppointmentTimeSlot?.startDateTimeIso || null
               }
               onSlotSelected={(slot) => setChosenAppointmentTimeSlot(slot)}
+              serviceDurationMinutes={selectedAutomotiveService?.durationInMinutes}
+              serviceName={selectedAutomotiveService?.name}
             />
           </div>
         )}

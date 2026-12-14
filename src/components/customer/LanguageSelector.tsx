@@ -1,0 +1,210 @@
+'use client';
+
+/**
+ * LanguageSelector Component
+ * Accessible, W3C WAI-ARIA compliant language dropdown selector.
+ * Provides instant switching between:
+ * - EN (English)
+ * - TL (Taglish)
+ *
+ * Implements keyboard navigation, outside-click detection,
+ * and canonical Tailwind v4 styling with high-contrast active indicators.
+ */
+
+import React, { useState, useRef, useEffect, KeyboardEvent } from 'react';
+import { Globe, ChevronDown, Check } from 'lucide-react';
+import { AVAILABLE_LANGUAGES, SupportedLanguage } from '@/types/language';
+import { useLanguage } from '@/context/LanguageContext';
+
+export interface LanguageSelectorProps {
+  /** Optional custom CSS classes for custom positioning */
+  className?: string;
+  /** Optional compact mode flag (e.g. For tight mobile viewports) */
+  compact?: boolean;
+}
+
+export default function LanguageSelector({
+  className = '',
+  compact = false,
+}: LanguageSelectorProps) {
+  const { language, setLanguage } = useLanguage();
+  const [isOpen, setIsOpen] = useState(false);
+  const [focusedIndex, setFocusedIndex] = useState<number>(-1);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const optionRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const activeOption =
+    AVAILABLE_LANGUAGES.find((opt) => opt.code === language) ||
+    AVAILABLE_LANGUAGES[0];
+
+  // Close dropdown on outside click
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsOpen(false);
+      }
+    }
+
+    if (isOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [isOpen]);
+
+  // Handle focus when navigating options via keyboard
+  useEffect(() => {
+    if (isOpen && focusedIndex >= 0 && optionRefs.current[focusedIndex]) {
+      optionRefs.current[focusedIndex]?.focus();
+    }
+  }, [isOpen, focusedIndex]);
+
+  const handleSelectLanguage = (code: SupportedLanguage) => {
+    setLanguage(code);
+    setIsOpen(false);
+    triggerRef.current?.focus();
+  };
+
+  const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      setIsOpen(false);
+      triggerRef.current?.focus();
+      return;
+    }
+
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (!isOpen) {
+        setIsOpen(true);
+        setFocusedIndex(0);
+      } else {
+        setFocusedIndex((prev) =>
+          prev < AVAILABLE_LANGUAGES.length - 1 ? prev + 1 : 0
+        );
+      }
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (!isOpen) {
+        setIsOpen(true);
+        setFocusedIndex(AVAILABLE_LANGUAGES.length - 1);
+      } else {
+        setFocusedIndex((prev) =>
+          prev > 0 ? prev - 1 : AVAILABLE_LANGUAGES.length - 1
+        );
+      }
+    }
+  };
+
+  return (
+    <div
+      ref={dropdownRef}
+      onKeyDown={handleKeyDown}
+      className={`relative inline-block text-left ${className}`}
+    >
+      {/* Trigger Button */}
+      <button
+        ref={triggerRef}
+        type="button"
+        id="mel-language-selector-trigger"
+        aria-haspopup="listbox"
+        aria-expanded={isOpen}
+        aria-controls="mel-language-selector-menu"
+        aria-label={`Select language. Current: ${activeOption.name} (${activeOption.code})`}
+        onClick={() => {
+          setIsOpen((prev) => !prev);
+          if (!isOpen) {
+            const currentIndex = AVAILABLE_LANGUAGES.findIndex(
+              (o) => o.code === language
+            );
+            setFocusedIndex(currentIndex >= 0 ? currentIndex : 0);
+          }
+        }}
+        className="group inline-flex items-center gap-1.5 h-7 px-2.5 rounded-md text-xs font-semibold tracking-wide transition-all duration-200 border border-black/10 dark:border-white/15 bg-white/75 dark:bg-zinc-800/80 hover:bg-white dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-100 shadow-xs hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 cursor-pointer"
+      >
+        <Globe
+          className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0 transition-transform group-hover:rotate-12"
+          aria-hidden="true"
+        />
+        <span className="font-bold tracking-wider">{activeOption.code}</span>
+        {!compact && (
+          <span className="hidden sm:inline opacity-75 font-normal text-[11px]">
+            · {activeOption.name}
+          </span>
+        )}
+        <ChevronDown
+          className={`w-3.5 h-3.5 opacity-60 transition-transform duration-200 ${
+            isOpen ? 'rotate-180 opacity-100' : ''
+          }`}
+          aria-hidden="true"
+        />
+      </button>
+
+      {/* Dropdown Menu */}
+      {isOpen && (
+        <div
+          id="mel-language-selector-menu"
+          role="listbox"
+          aria-labelledby="mel-language-selector-trigger"
+          tabIndex={-1}
+          className="absolute left-0 mt-1.5 w-48 rounded-lg py-1 shadow-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 z-50 text-xs focus:outline-none animate-in fade-in zoom-in-95 duration-150"
+        >
+          <div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-400 border-b border-zinc-100 dark:border-zinc-800">
+            Language / Wika
+          </div>
+          {AVAILABLE_LANGUAGES.map((option, index) => {
+            const isSelected = option.code === language;
+            return (
+              <button
+                key={option.code}
+                ref={(el) => {
+                  optionRefs.current[index] = el;
+                }}
+                type="button"
+                role="option"
+                aria-selected={isSelected}
+                tabIndex={0}
+                onClick={() => handleSelectLanguage(option.code)}
+                className={`w-full flex items-center justify-between px-2.5 py-2 text-left transition-colors cursor-pointer ${
+                  isSelected
+                    ? 'bg-amber-500/10 text-amber-900 dark:text-amber-200 font-semibold'
+                    : 'text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+                } focus-visible:outline-none focus-visible:bg-amber-500/15`}
+              >
+                <div className="flex items-center gap-2">
+                  <span
+                    className={`inline-flex items-center justify-center w-6 h-5 rounded text-[10px] font-extrabold tracking-wide uppercase ${
+                      isSelected
+                        ? 'bg-amber-600 text-white shadow-xs'
+                        : 'bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-200'
+                    }`}
+                  >
+                    {option.code}
+                  </span>
+                  <div>
+                    <span className="block font-medium">{option.name}</span>
+                    <span className="block text-[10px] opacity-70">
+                      {option.description}
+                    </span>
+                  </div>
+                </div>
+
+                {isSelected && (
+                  <Check
+                    className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 ml-1"
+                    aria-hidden="true"
+                  />
+                )}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}

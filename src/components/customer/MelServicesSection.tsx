@@ -22,6 +22,7 @@ interface ServiceDisplayItem {
   priceInPhp: number;
   durationMins: number;
   imageUrl: string;
+  imageAlt: string;
 }
 
 const Mel_DISPLAY_SERVICES: ServiceDisplayItem[] = [
@@ -33,7 +34,8 @@ const Mel_DISPLAY_SERVICES: ServiceDisplayItem[] = [
       'Major periodic maintenance: complete fluids flush (brake, coolant, gear oil), all filters, belts inspection, spark plugs, and underchassis retorque.',
     priceInPhp: 5200,
     durationMins: 120,
-    imageUrl: '/images/services/toyota-innova.jpg',
+    imageUrl: '/images/services/kuya-mel-pms-inspection.webp',
+    imageAlt: 'Kuya Mel with an LED inspection light and clipboard examining an SUV engine bay fluid levels and belts in his neighborhood talyer',
   },
   {
     id: 'service-engine-overhaul',
@@ -43,7 +45,8 @@ const Mel_DISPLAY_SERVICES: ServiceDisplayItem[] = [
       'Complete teardown, cylinder head gasket, piston ring replacement, valve seating, and precision block rebuild for engines with severe oil burning or power loss.',
     priceInPhp: 16500,
     durationMins: 120,
-    imageUrl: '/images/services/toyota-hilux.jpg',
+    imageUrl: '/images/services/kuya-mel-engine-overhaul.webp',
+    imageAlt: 'Kuya Mel using a calibrated torque wrench on an exposed cylinder head during an engine overhaul in his local Filipino workshop',
   },
   {
     id: 'service-change-oil',
@@ -53,7 +56,8 @@ const Mel_DISPLAY_SERVICES: ServiceDisplayItem[] = [
       'Engine flush, fresh high-grade synthetic/regular motor oil, genuine OEM filter replacement, fluid top-offs, and 30-point safety audit.',
     priceInPhp: 2200,
     durationMins: 45,
-    imageUrl: '/images/services/toyota-vios.jpg',
+    imageUrl: '/images/services/kuya-mel-change-oil.webp',
+    imageAlt: 'Kuya Mel pouring fresh golden synthetic motor oil through a clean funnel during a 30-point safety PMS at his local garage',
   },
   {
     id: 'service-brake-repair-rotation',
@@ -63,7 +67,8 @@ const Mel_DISPLAY_SERVICES: ServiceDisplayItem[] = [
       'Pad & shoe replacement, caliper lubrication, fluid bleeding, computerized wheel balancing, and 4-wheel rotation for safe stopping power.',
     priceInPhp: 2400,
     durationMins: 60,
-    imageUrl: '/images/services/honda-city.jpg',
+    imageUrl: '/images/services/kuya-mel-brake-repair.webp',
+    imageAlt: 'Kuya Mel inspecting a disc brake rotor and caliper assembly on a car raised on jack stands in his authentic talyer',
   },
   {
     id: 'service-underchassis',
@@ -73,7 +78,8 @@ const Mel_DISPLAY_SERVICES: ServiceDisplayItem[] = [
       'Replacement of tie rod ends, ball joints, rack ends, suspension bushings, stabilizer links, and shock absorbers for high-pothole city roads.',
     priceInPhp: 3200,
     durationMins: 90,
-    imageUrl: '/images/services/toyota-fortuner.jpg',
+    imageUrl: '/images/services/kuya-mel-underchassis-repair.webp',
+    imageAlt: 'Kuya Mel using a work lamp to inspect suspension control arms and bushings under a car to fix kalampag in his local shop',
   },
   {
     id: 'service-scan',
@@ -83,7 +89,8 @@ const Mel_DISPLAY_SERVICES: ServiceDisplayItem[] = [
       'Digital scanner readout of Check Engine, ABS, SRS airbag, and AT/CVT fault codes, freeze-frame inspection, and fault code resetting.',
     priceInPhp: 750,
     durationMins: 30,
-    imageUrl: '/images/services/honda-civic.jpg',
+    imageUrl: '/images/services/kuya-mel-obd2-diagnostics.webp',
+    imageAlt: 'Kuya Mel seated in a vehicle operating a rugged touchscreen OBD-II diagnostic scanner in his open-air neighborhood garage',
   },
   {
     id: 'service-painting-body',
@@ -93,7 +100,8 @@ const Mel_DISPLAY_SERVICES: ServiceDisplayItem[] = [
       'Dent pulling (PDR & panel beating), scratch & collision repair, anti-rust primer coat, polyurethane oven-baked automotive painting, and mirror buffing.',
     priceInPhp: 3500,
     durationMins: 120,
-    imageUrl: '/images/services/mitsubishi-montero.jpg',
+    imageUrl: '/images/services/kuya-mel-body-paint-repair.webp',
+    imageAlt: 'Kuya Mel inspecting the mirror-like glossy clear coat on a freshly painted car door panel in his local auto body shop',
   },
 ];
 
@@ -158,7 +166,7 @@ export default function MelServicesSection({
                 suppressHydrationWarning
               >
                 <Calendar className="w-4 h-4" aria-hidden="true" />
-                <span>Magpa-schedule kay Kuya Mel!</span>
+                <span>Magpa-schedule na kay Kuya Mel!</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
 
@@ -269,7 +277,7 @@ export default function MelServicesSection({
                 <div className="mel-service-card-thumbnail">
                   <Image
                     src={item.imageUrl}
-                    alt={item.title}
+                    alt={item.imageAlt || item.title}
                     fill
                     sizes="(max-width: 640px) 100vw, 176px"
                     className="mel-service-card-img"

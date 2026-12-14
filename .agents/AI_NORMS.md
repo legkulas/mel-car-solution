@@ -56,6 +56,8 @@ This document outlines the core AI norms, team workflow, coding standards, and v
   3. **WAI-ARIA & Keyboard Navigation**: Dynamic choices must declare state via `aria-pressed`, `aria-expanded`, or `role="radiogroup"`. All interactive elements must show a distinct `:focus-visible` ring.
   4. **Touch Target Sizing**: Mobile touch targets must measure at least **44 × 44 pixels** to support drivers operating mobile devices.
   5. **Hydration Hygiene**: Preserve `suppressHydrationWarning` on `<html>` and `<body>` in root layouts to defend against third-party browser extensions (e.g. ColorZilla, password managers).
+  6. **Authentic Automotive Visual Direction**: Service visual assets must authentically portray Filipino automotive technicians performing the specific repair or maintenance procedure in a well-equipped workshop. Generic exterior vehicle stock photos are strictly prohibited for service representations.
+  7. **Canonical Tailwind Sizing & Pixel Elimination**: Eliminating arbitrary pixel notation in favor of canonical Tailwind v4 utilities (e.g. `min-h-11` instead of `min-h-[44px]`, `h-70` instead of `h-[280px]`).
 
 ### 1.3 JV — Database & Concurrency Engineer
 * **Primary Scope**: Relational schemas, concurrency constraints, RLS security, and transactions.
@@ -296,11 +298,50 @@ To maintain clean, readable JSX templates and reusable, semantic styling across 
 
 8. **Enforce Canonical Tailwind v4 Utility Naming (`tailwindcss(suggestCanonicalClasses)`)**:
    - In accordance with Tailwind CSS v4 and the Tailwind CSS Language Server diagnostic engine (`suggestCanonicalClasses`), all stylesheet `@apply` directives and JSX `className` definitions must use official canonical utility syntax. Legacy v3 syntax and overly verbose arbitrary expressions must be avoided:
-     1. **Linear Gradients**: Use `bg-linear-to-{dir}` (`bg-linear-to-r`, `bg-linear-to-b`, `bg-linear-to-t`, etc.) instead of legacy `bg-gradient-to-{dir}`. This generates canonical color-space progressive enhancement (`@supports (background-image: linear-gradient(in lab, red, red)) { --tw-gradient-position: ... in oklab; }`) with automatic fallback.
-     2. **CSS Custom Property Shorthand**: Use `bg-(--var-name)`, `text-(--var-name)`, `border-(--var-name)` instead of verbose arbitrary wrapper notation `bg-[var(--var-name)]`, `text-[var(--var-name)]`.
-     3. **Bare Integers for Dimensions & Indices**: Use bare integer utilities for scales that support dynamic numbers in v4, such as z-index (`z-55`, `z-60`, `z-70` instead of `z-[55]`, `z-[60]`, `z-[70]`) and SVG stroke widths (`stroke-3` instead of `stroke-[3]`).
-     4. **Flexbox & Overflow Shorthands**: Use modern standard shorthands `shrink` / `shrink-0` and `grow` / `grow-0` instead of deprecated `flex-shrink` and `flex-grow`; use `text-ellipsis` instead of `overflow-ellipsis`.
+     1. **Dimension Bracket Elimination & Fractional Scales**: Always replace arbitrary pixel brackets with canonical scale steps whenever a match exists (multiples of 4px = 0.25rem, or 2px = 0.5 step).
+        - Heights: `min-h-[44px]` -> `min-h-11`, `h-[44px]` -> `h-11`, `min-h-[42px]` -> `min-h-10.5`, `h-[280px]` -> `h-70`, `max-h-[320px]` -> `max-h-80`.
+        - Widths: `min-w-[44px]` -> `min-w-11`, `w-[44px]` -> `w-11`, `min-w-[76px]` -> `min-w-19`, `w-[240px]` -> `w-60`.
+        - Spacing: `p-[16px]` -> `p-4`, `gap-[12px]` -> `gap-3`.
+     2. **Linear Gradients**: Use `bg-linear-to-{dir}` (`bg-linear-to-r`, `bg-linear-to-b`, `bg-linear-to-t`, etc.) instead of legacy `bg-gradient-to-{dir}`. This generates canonical color-space progressive enhancement (`@supports (background-image: linear-gradient(in lab, red, red)) { --tw-gradient-position: ... in oklab; }`) with automatic fallback.
+     3. **CSS Custom Property Shorthand**: Use `bg-(--var-name)`, `text-(--var-name)`, `border-(--var-name)` instead of verbose arbitrary wrapper notation `bg-[var(--var-name)]`, `text-[var(--var-name)]`.
+     4. **Bare Integers for Dimensions & Indices**: Use bare integer utilities for scales that support dynamic numbers in v4, such as z-index (`z-55`, `z-60`, `z-70` instead of `z-[55]`, `z-[60]`, `z-[70]`) and SVG stroke widths (`stroke-3` instead of `stroke-[3]`).
+     5. **Flexbox & Overflow Shorthands**: Use modern standard shorthands `shrink` / `shrink-0` and `grow` / `grow-0` instead of deprecated `flex-shrink` and `flex-grow`; use `text-ellipsis` instead of `overflow-ellipsis`.
    - **Linting & CI Guardrail**: Any pull request or component update triggering `tailwindcss(suggestCanonicalClasses)` must be refactored to its canonical equivalent prior to deployment.
+
+---
+
+### 2.7 Authentic Service Visual Assets & Accessibility Standards (Jasmin & Jennifer)
+Automotive service visuals are central to customer trust, conversion rate, and visual clarity. Generic vehicle photos fail to communicate what the customer is actually purchasing.
+
+1. **Service Action Alignment Mandate**:
+   - Every service card, banner, or promotional asset must depict the **specific mechanical procedure or diagnostic action** matching the service title:
+     - **Heavy PMS & Multi-Point Inspection**: Technician inspecting engine bay fluids, belts, and hoses with an LED inspection light and clipboard.
+     - **Engine Overhaul**: Specialist torquing a cylinder head or assembling valve trains on an engine rebuild stand.
+     - **Change Oil & Filter**: Close-up action shot pouring golden synthetic oil via funnel into the engine filler neck.
+     - **Brake Repair**: Servicing disc rotors, ceramic pads, and hydraulic calipers with the wheel off on a lift.
+     - **Underchassis & Suspension**: Low-angle view looking upward beneath a raised vehicle inspecting tie rods, ball joints, and control arm bushings.
+     - **OBD-II Diagnostics**: In-cabin over-the-shoulder view of a specialist operating a rugged touchscreen scanner displaying live ECU telemetry waveforms.
+     - **Body & Paint Collision**: Technician in full spray suit and dual-cartridge respirator applying clear coat with an HVLP spray gun inside a spray booth.
+
+2. **Cultural & Workshop Authenticity**:
+   - Visuals must portray **Filipino automotive mechanics and technicians** working in a clean, brightly lit, professional auto shop.
+   - Mechanics must wear professional workwear (e.g. navy blue mechanic uniforms, branded shop shirts) and standard PPE (nitrile gloves, safety glasses, respirators during painting).
+   - Workshop equipment should reflect standard professional gear (two-post hydraulic lifts, calibrated torque wrenches, digital OBD-II diagnostic tablets, oil drain pans).
+
+3. **Strict Prohibition on Generic Stock Vehicle Exteriors**:
+   - Do **NOT** use generic exterior photos of cars or SUVs (e.g. standard stock photos of a parked Toyota Innova, Hilux, Vios, or Fortuner) as the primary image for a service card. The focus must be the mechanic's craftsmanship and active procedure.
+
+4. **Mandatory Accessibility Alt Text (`imageAlt`)**:
+   - Every service image must include a rich, descriptive `imageAlt` property explaining:
+     1. The role/persona of the technician (e.g., *"Filipino mechanic in navy uniform"*).
+     2. The specific tool or equipment in use (e.g., *"using an LED inspection light"*, *"calibrated torque wrench"*).
+     3. The exact vehicle component or area being serviced (e.g., *"cylinder head on an engine rebuild stand"*, *"disc brake rotor and caliper assembly"*).
+     4. The context of the service (e.g., *"during a 30-point safety PMS inspection"*).
+   - This ensures full compliance with WCAG 2.2 Level AA accessibility standards for screen-reader users and improves visual SEO indexing.
+
+5. **Semantic File Naming & Directory Convention**:
+   - Store all service imagery in `public/images/services/`.
+   - Use kebab-case descriptive filenames based on the service slug (e.g. `pms-inspection.png`, `engine-overhaul.png`, `change-oil.png`, `brake-repair.png`, `underchassis-repair.png`, `obd2-diagnostics.png`, `body-paint-repair.png`). Avoid vehicle model names in filenames.
 
 ---
 
@@ -350,10 +391,10 @@ To maintain clean, readable JSX templates and reusable, semantic styling across 
 
 ### Definition of Done (DoD) Checklist
 Before any feature or fix is declared complete:
-- [ ] **Jennifer**: All Server and Client component boundaries comply with RSC rules.
-- [ ] **Jasmin**: Semantic HTML validated; inputs have associated labels; zero hydration errors.
+- [ ] **Jennifer**: All Server and Client component boundaries comply with RSC rules; data models specify required visual and metadata contracts.
+- [ ] **Jasmin**: Semantic HTML validated; inputs have associated labels; zero hydration errors; all service visuals depict authentic procedural actions with rich `imageAlt` accessibility text; all Tailwind classes follow canonical syntax (`suggestCanonicalClasses`).
 - [ ] **JV**: Concurrency locks tested; RLS policies configured; foreign keys use UUIDs.
-- [ ] **Jeanelle**: Code verified clean for user review (git commit/push only upon explicit user command; agent NEVER runs `npm run check` unless explicitly told by user).
+- [ ] **Jeanelle**: Code verified clean for user review (git commit/push only upon explicit user command; agent NEVER runs `npm run check` unless explicitly told by user; zero canonical class warnings or asset mismatches).
 
 ---
 

@@ -110,7 +110,7 @@ export default function Home() {
               <div className="mel-footer-brand-header">
                 <div className="mel-footer-brand-logo-frame">
                   <Image
-                    src="/logo.jpg"
+                    src="/logo.webp"
                     alt="Mel Gives Car Solution emblem"
                     fill
                     sizes="40px"
@@ -127,7 +127,7 @@ export default function Home() {
                 </div>
               </div>
               <p className="mel-footer-brand-desc">
-                Tapat na serbisyo para sa bawat motorista. 1-kotse lang sa garahe na may malinaw na presyo at garantisadong walang singitan.
+                Tapat na serbisyo para sa bawat motorista. First come first serve basis na may malinaw na presyo at de-kalidad na gawa.
               </p>
               <ul className="mel-footer-why-list" aria-label="Bakit Kami Pinagkakatiwalaan highlights">
                 <li className="mel-footer-why-item">
@@ -140,7 +140,7 @@ export default function Home() {
                 </li>
                 <li className="mel-footer-why-item">
                   <Check className="mel-footer-why-icon" aria-hidden="true" />
-                  <span>1-Car at a time — Walang singitan</span>
+                  <span>First Come First Serve Basis</span>
                 </li>
                 <li className="mel-footer-why-item">
                   <Check className="mel-footer-why-icon" aria-hidden="true" />

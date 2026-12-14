@@ -16,6 +16,8 @@ export interface AutomotiveService {
   categoryTag?: string;
   idealForContext?: string;
   mileageInterval?: string;
+  imageUrl?: string;
+  imageAlt?: string;
 }
 
 /** Represents a 1-hour appointment window */

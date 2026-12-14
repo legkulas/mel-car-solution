@@ -33,7 +33,12 @@ npm run build
 ```
 - If a transient Windows `EPERM` error occurs on directory creation during static prerendering, clean the `.next` directory and re-run.
 
-## Step 4: Verification Check & Handoff
+## Step 4: Canonical CSS & Visual Asset Integrity Audit
+Before handoff, audit modified stylesheets and UI components:
+- Confirm that stylesheet classes and JSX `className`s trigger zero `suggestCanonicalClasses` warnings from the Tailwind CSS Language Server (e.g., check for `min-h-11` instead of `min-h-[44px]`, `h-70` instead of `h-[280px]`).
+- Confirm all service cards link to authentic action photography with non-empty, descriptive `imageAlt` accessibility text.
+
+## Step 5: Verification Check & Handoff
 Review working directory status:
 ```powershell
 git status

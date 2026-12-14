@@ -1,5 +1,5 @@
 import React from 'react';
-import { Banknote, Wrench, ShieldCheck, Gauge, Check } from 'lucide-react';
+import { Banknote, Wrench, Clock, Gauge, Check } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
 
 interface Pillar {
@@ -28,12 +28,12 @@ const PILLARS: Pillar[] = [
     checklist: ['Digital OBD-II scanner health report', '15+ taon ng aktwal na repair experience', 'Pina-paliwanag sa may-ari bawat papalitan'],
   },
   {
-    icon: <ShieldCheck className="w-6 h-6 text-(--primary) transition-interactive" aria-hidden="true" />,
-    badge: 'Solo ang Garahe',
-    title: '1-Kotse Lang sa Garahe — Walang Kasabay, Walang Singitan',
+    icon: <Clock className="w-6 h-6 text-(--primary) transition-interactive" aria-hidden="true" />,
+    badge: 'First Come, First Served',
+    title: 'First Come First Serve Basis',
     description:
-      'Iisang sasakyan lamang ang kasya sa aming pribadong garahe, kaya walang kasabay at walang singitan. Kapag oras ng booking mo, 100% ng atensyon ni Mang Mel ay sa kotse mo lamang.',
-    checklist: ['Naka-lock ang schedule para sa iyo', 'Mabilis na turnover at on-time release', 'Maluwag na customer waiting lounge'],
+      'First come, first serve basis sa pagtanggap at pagseserbisyo sa mga sasakyan sa garahe. Unang dating, unang aasikasuhin para sa patas, maayos, at mabilis na turnover.',
+    checklist: ['Unang dating, unang aasikasuhin sa garahe', 'Patas at organisadong queue ng serbisyo', 'Mabilis na turnover at on-time release'],
   },
   {
     icon: <Gauge className="w-6 h-6 text-(--primary) transition-interactive" aria-hidden="true" />,

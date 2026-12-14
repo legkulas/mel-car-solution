@@ -98,7 +98,24 @@ ALTER TABLE vehicles ENABLE ROW LEVEL SECURITY;
 ALTER TABLE blocked_slots ENABLE ROW LEVEL SECURITY;
 ALTER TABLE appointments ENABLE ROW LEVEL SECURITY;
 
--- Public read policies for booking flow
+-- 1. Services Policies
 CREATE POLICY "Public can view active services" ON services FOR SELECT USING (is_active = TRUE);
-CREATE POLICY "Public can read appointment times for slot calculation" ON appointments FOR SELECT USING (status != 'cancelled');
+
+-- 2. Customers Policies (Public booking flow)
+CREATE POLICY "Public can insert customers" ON customers FOR INSERT WITH CHECK (true);
+CREATE POLICY "Public can read customers" ON customers FOR SELECT USING (true);
+
+-- 3. Vehicles Policies (Public booking flow)
+CREATE POLICY "Public can insert vehicles" ON vehicles FOR INSERT WITH CHECK (true);
+CREATE POLICY "Public can read vehicles" ON vehicles FOR SELECT USING (true);
+
+-- 4. Blocked Slots Policies
 CREATE POLICY "Public can read blocked slots" ON blocked_slots FOR SELECT USING (TRUE);
+CREATE POLICY "Public can insert blocked slots" ON blocked_slots FOR INSERT WITH CHECK (true);
+CREATE POLICY "Public can delete blocked slots" ON blocked_slots FOR DELETE USING (true);
+
+-- 5. Appointments Policies
+CREATE POLICY "Public can read appointment times for slot calculation" ON appointments FOR SELECT USING (status != 'cancelled');
+CREATE POLICY "Public can read appointments" ON appointments FOR SELECT USING (true);
+CREATE POLICY "Public can insert appointments" ON appointments FOR INSERT WITH CHECK (true);
+CREATE POLICY "Public can update appointments" ON appointments FOR UPDATE USING (true) WITH CHECK (true);

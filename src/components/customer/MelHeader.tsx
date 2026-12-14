@@ -6,9 +6,11 @@ import Link from 'next/link';
 import ThemeSelector from './ThemeSelector';
 import { smoothScrollTo } from '@/utils/smoothScroll';
 import { Home, Wrench, Info, Phone } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function MelHeader() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const { translations } = useLanguage();
 
   useEffect(() => {
     let animationFrameId: number | null = null;
@@ -68,7 +70,7 @@ export default function MelHeader() {
         <Link href="/" className="mel-header-brand-link group">
           <div className="mel-header-logo-frame">
             <Image
-              src="/logo.jpg"
+              src="/logo.webp"
               alt="Mel Gives Car Solution official logo"
               fill
               sizes="48px"
@@ -98,7 +100,7 @@ export default function MelHeader() {
               className="mel-header-nav-link"
             >
               <Home className="mel-header-nav-icon svg-icon-home" aria-hidden="true" />
-              <span>Home</span>
+              <span>{translations.header.navHome}</span>
             </a>
             <a
               href="#services"
@@ -106,7 +108,7 @@ export default function MelHeader() {
               className="mel-header-nav-link"
             >
               <Wrench className="mel-header-nav-icon svg-icon-services" aria-hidden="true" />
-              <span>Services</span>
+              <span>{translations.header.navServices}</span>
             </a>
             <a
               href="#about"
@@ -114,7 +116,7 @@ export default function MelHeader() {
               className="mel-header-nav-link"
             >
               <Info className="mel-header-nav-icon svg-icon-about" aria-hidden="true" />
-              <span>About Us</span>
+              <span>{translations.header.navAbout}</span>
             </a>
             <a
               href="#contact"
@@ -122,7 +124,7 @@ export default function MelHeader() {
               className="mel-header-nav-link"
             >
               <Phone className="mel-header-nav-icon svg-icon-contact" aria-hidden="true" />
-              <span>Contact</span>
+              <span>{translations.header.navContact}</span>
             </a>
           </nav>
 

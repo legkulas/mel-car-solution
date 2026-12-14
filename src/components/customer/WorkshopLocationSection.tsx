@@ -146,7 +146,7 @@ export default function WorkshopLocationSection({
                   }}
                   className="mel-location-book-btn"
                 >
-                  <span>Magpa-schedule kay Kuya Mel!</span>
+                  <span>Magpa-schedule na kay Kuya Mel!</span>
                 </a>
               </div>
             </ScrollReveal>

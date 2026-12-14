@@ -24,6 +24,7 @@ import {
   ShieldAlert,
   Car,
   Settings,
+  Sparkles,
 } from 'lucide-react';
 
 export const CATALOG_AUTOMOTIVE_SERVICES: AutomotiveService[] = [
@@ -202,10 +203,48 @@ interface ServiceSelectorProps {
   onServiceSelectionChange: (selectedService: AutomotiveService) => void;
 }
 
+type ServiceCategoryFilter = 'all' | 'pms' | 'underchassis' | 'major';
+
+interface ServiceCategoryTab {
+  id: ServiceCategoryFilter;
+  label: string;
+}
+
 export default function ServiceSelector({
   currentlySelectedServiceId,
   onServiceSelectionChange,
 }: ServiceSelectorProps) {
+  const [activeCategory, setActiveCategory] = React.useState<ServiceCategoryFilter>('all');
+
+  const scanService = CATALOG_AUTOMOTIVE_SERVICES.find((s) => s.id === 'service-scan');
+  const isScanSelected = currentlySelectedServiceId === 'service-scan';
+
+  const categoryTabs: ServiceCategoryTab[] = [
+    { id: 'all', label: 'Lahat (14 Serbisyo)' },
+    { id: 'pms', label: '🔧 PMS & Change Oil (3)' },
+    { id: 'underchassis', label: '🛞 Preno at Kalampag (4)' },
+    { id: 'major', label: '⚡ Engine & Diagnostics (7)' },
+  ];
+
+  const filteredServices = React.useMemo(() => {
+    switch (activeCategory) {
+      case 'pms':
+        return CATALOG_AUTOMOTIVE_SERVICES.filter((s) =>
+          ['service-heavy-pms', 'service-change-oil', 'service-tune-up'].includes(s.id)
+        );
+      case 'underchassis':
+        return CATALOG_AUTOMOTIVE_SERVICES.filter((s) =>
+          ['service-brake-repair-rotation', 'service-brake-clearing', 'service-underchassis', 'service-eps-repair'].includes(s.id)
+        );
+      case 'major':
+        return CATALOG_AUTOMOTIVE_SERVICES.filter((s) =>
+          ['service-scan', 'service-engine-diagnose', 'service-engine-overhaul', 'service-clutch-repair', 'service-electrical', 'service-ecu-repair', 'service-painting-body'].includes(s.id)
+        );
+      case 'all':
+      default:
+        return CATALOG_AUTOMOTIVE_SERVICES;
+    }
+  }, [activeCategory]);
   function renderServiceCategoryIcon(serviceIdentifier: string) {
     const iconBaseClasses = 'w-5 h-5 shrink-0';
     switch (serviceIdentifier) {
@@ -247,16 +286,119 @@ export default function ServiceSelector({
       <legend className="mel-form-legend uppercase tracking-wide">
         Hakbang 1: Select Your Service / Piliin ang Serbisyo
       </legend>
-      <p className="mel-form-hint mb-3">
+      <p className="mel-form-hint mb-4">
         Tailored for Philippine road conditions—heavy traffic, rainy season, high heat, and long provincial byahe.
       </p>
+
+      {/* Hero Intent Card for Patrons who aren't sure */}
+      {scanService && (
+        <div
+          role="button"
+          tabIndex={0}
+          onClick={() => onServiceSelectionChange(scanService)}
+          onKeyDown={(e) => {
+            if (e.key === ' ' || e.key === 'Enter') {
+              e.preventDefault();
+              onServiceSelectionChange(scanService);
+            }
+          }}
+          className={`mb-5 p-4 sm:p-5 rounded-2xl border-2 cursor-pointer transition-all ${
+            isScanSelected
+              ? 'bg-amber-500/10 border-[#CE7F20] shadow-sm ring-2 ring-[#CE7F20]/30'
+              : 'bg-[var(--surface-alt)] border-[var(--border)] hover:border-[#CE7F20]/60 hover:bg-[var(--surface)]'
+          }`}
+        >
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-start gap-3">
+              <div className="w-10 h-10 rounded-xl bg-amber-500/15 flex items-center justify-center shrink-0 mt-0.5 text-[#CE7F20]">
+                <Sparkles className="w-5 h-5" aria-hidden="true" />
+              </div>
+              <div>
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-[#CE7F20]">
+                    Hindi Sigurado sa Sira?
+                  </span>
+                  <span className="text-xs text-[var(--muted-foreground)]">~30 mins scan & visual audit</span>
+                </div>
+                <h4 className="font-bold text-base text-[var(--foreground)] mt-1">
+                  Magsimula sa Computer Scan & Health Check (OBD-II)
+                </h4>
+                <p className="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
+                  I-scan ang Check Engine light at tignan ang ilalim para malaman ang totoong problema bago gumastos sa piyesa.
+                </p>
+              </div>
+            </div>
+            <div className="flex sm:flex-col items-center sm:items-end justify-between shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-[var(--border)]">
+              <span className="text-base sm:text-lg font-extrabold text-[#CE7F20]">Est. ₱750</span>
+              <span
+                className={`text-xs font-semibold px-3 py-1 rounded-full ${
+                  isScanSelected
+                    ? 'bg-[#CE7F20] text-white'
+                    : 'bg-[var(--surface)] border border-[var(--border)] text-[var(--foreground)]'
+                }`}
+              >
+                {isScanSelected ? '✓ Napili Mo Na' : 'Piliin Ito'}
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Category Intent Tabs */}
+      <div className="mb-4">
+        <div
+          className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none"
+          role="tablist"
+          aria-label="Kategorya ng Serbisyo"
+        >
+          {categoryTabs.map((tab) => {
+            const isActive = activeCategory === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveCategory(tab.id)}
+                className={`min-h-11 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 shrink-0 ${
+                  isActive
+                    ? 'bg-[#CE7F20] text-white shadow-sm'
+                    : 'bg-[var(--surface-alt)] text-[var(--foreground)] border border-[var(--border)] hover:bg-[var(--surface)]'
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Reminder if currently selected service is in another category */}
+      {currentlySelectedServiceId &&
+        !filteredServices.some((s) => s.id === currentlySelectedServiceId) && (
+          <div className="mb-3 px-3.5 py-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs flex items-center justify-between">
+            <span className="text-[var(--foreground)]">
+              Napiling serbisyo:{' '}
+              <strong>
+                {CATALOG_AUTOMOTIVE_SERVICES.find((s) => s.id === currentlySelectedServiceId)?.name}
+              </strong>
+            </span>
+            <button
+              type="button"
+              onClick={() => setActiveCategory('all')}
+              className="font-bold text-[#CE7F20] hover:underline shrink-0 ml-2"
+            >
+              Ipakita ang Lahat
+            </button>
+          </div>
+        )}
 
       <div
         role="radiogroup"
         aria-label="Available auto repair and PMS services for Philippine drivers"
         className="mel-service-grid"
       >
-        {CATALOG_AUTOMOTIVE_SERVICES.map((automotiveService) => {
+        {filteredServices.map((automotiveService) => {
           const isServiceSelected =
             currentlySelectedServiceId === automotiveService.id;
 

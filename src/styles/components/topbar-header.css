@@ -10,7 +10,15 @@
   }
 
   .mel-topbar-container {
-    @apply max-w-6xl mx-auto flex flex-wrap items-center justify-end gap-x-3 gap-y-1;
+    @apply max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5;
+  }
+
+  .mel-topbar-left {
+    @apply flex items-center gap-2 shrink-0;
+  }
+
+  .mel-topbar-right {
+    @apply flex flex-wrap items-center justify-end gap-x-3 gap-y-1;
   }
 
   .mel-topbar-label {

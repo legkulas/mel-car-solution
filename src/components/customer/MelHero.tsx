@@ -4,12 +4,14 @@ import React from 'react';
 import Image from 'next/image';
 import { ArrowRight, Calendar } from 'lucide-react';
 import { useParallax } from '@/hooks/useParallax';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface MelHeroProps {
   onOpenBookingModal?: (options?: { serviceId?: string; step: number }) => void;
 }
 
 export default function MelHero({ onOpenBookingModal }: MelHeroProps = {}) {
+  const { translations } = useLanguage();
   const parallaxBgRef = useParallax<HTMLDivElement>({
     speed: 0.35,
     maxOffset: 160,
@@ -23,20 +25,33 @@ export default function MelHero({ onOpenBookingModal }: MelHeroProps = {}) {
       aria-labelledby="hero-heading"
       className="mel-hero-section"
     >
-      {/* Background Hero Image with GPU Parallax */}
+      {/* Background Hero Media with GPU Parallax & Video Integration */}
       <div className="mel-hero-bg-wrapper">
         <div
           ref={parallaxBgRef}
           className="mel-hero-parallax-element"
         >
-          <Image
-            src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1800&q=85"
-            alt="Professional automotive technician inspecting vehicle underchassis on hydraulic hoist"
-            fill
-            sizes="100vw"
-            priority
-            className="object-cover object-center"
-          />
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            poster="/images/services/kuya-mel-obd2-diagnostics.webp"
+            className="absolute inset-0 w-full h-full object-cover object-center"
+            aria-hidden="true"
+          >
+            <source src="/videos/kuya-mel-obd2-loop.mp4" type="video/mp4" />
+            {/* Fallback image if HTML5 video is unsupported */}
+            <Image
+              src="/images/services/kuya-mel-obd2-diagnostics.webp"
+              alt="Kuya Mel, authentic Filipino automotive mechanic, operating a digital OBD-II diagnostic scanner in his auto shop"
+              fill
+              sizes="100vw"
+              priority
+              className="object-cover object-center"
+            />
+          </video>
           {/* Dark High-Contrast Gradient Overlay Inspired by Mel */}
           <div className="mel-hero-overlay" />
         </div>
@@ -50,12 +65,12 @@ export default function MelHero({ onOpenBookingModal }: MelHeroProps = {}) {
             id="hero-heading"
             className="mel-hero-heading"
           >
-            Your Local Auto Repair Workshop
+            {translations.hero.title}
           </h1>
 
           {/* Subtitle */}
           <p className="mel-hero-subtitle">
-            Our certified mechanics quickly diagnose and fix engine, brake, and flood issues using proper tools. Pribadong 1-car garage—<strong>walang singitan, walang kasabay</strong>.
+            {translations.hero.subtitle}
           </p>
 
           {/* CTA with Unified Transitions */}
@@ -71,7 +86,7 @@ export default function MelHero({ onOpenBookingModal }: MelHeroProps = {}) {
               className="mel-hero-cta-primary"
             >
               <Calendar className="w-4 h-4" aria-hidden="true" />
-              <span>Magpa-schedule kay Kuya Mel!</span>
+              <span>{translations.hero.ctaBook}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </a>
           </div>
@@ -86,7 +101,7 @@ export default function MelHero({ onOpenBookingModal }: MelHeroProps = {}) {
           aria-label="Scroll down to automotive services"
         >
           <span className="mel-hero-scroll-label">
-            Scroll to Explore
+            {translations.hero.scrollPrompt}
           </span>
           <div className="mel-hero-scroll-mouse">
             <div className="mel-hero-scroll-wheel" />

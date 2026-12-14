@@ -46,18 +46,35 @@ export async function submitCustomerAppointmentBooking(
 
     const supabaseAdmin = getSupabaseServerAdministrativeClient();
 
+    // Normalize phone and email (ensures NOT NULL constraint is satisfied for Philippine phone-first patrons)
+    const customerPhone = bookingPayload.customerContact.customerPhoneNumber?.trim() || '';
+    const cleanPhoneDigits = customerPhone.replace(/\D/g, '');
+    const customerEmail =
+      bookingPayload.customerContact.customerEmailAddress?.trim() ||
+      (cleanPhoneDigits
+        ? `${cleanPhoneDigits}@customer.melgivescarsolution.ph`
+        : 'patron@melgivescarsolution.ph');
+
     // 1. Retrieve or register the customer in the database
     let customerDatabaseId: string | null = null;
+    let existingCustomerRecord: { id: string } | null = null;
 
-    const { data: existingCustomerRecord, error: customerLookupError } =
-      await supabaseAdmin
+    if (customerPhone) {
+      const { data: recordByPhone } = await supabaseAdmin
         .from('customers')
         .select('id')
-        .eq('email', bookingPayload.customerContact.customerEmailAddress)
+        .eq('phone', customerPhone)
         .maybeSingle();
+      existingCustomerRecord = recordByPhone;
+    }
 
-    if (customerLookupError) {
-      console.error('Customer lookup query error:', customerLookupError);
+    if (!existingCustomerRecord && bookingPayload.customerContact.customerEmailAddress?.trim()) {
+      const { data: recordByEmail } = await supabaseAdmin
+        .from('customers')
+        .select('id')
+        .eq('email', bookingPayload.customerContact.customerEmailAddress.trim())
+        .maybeSingle();
+      existingCustomerRecord = recordByEmail;
     }
 
     if (existingCustomerRecord) {
@@ -69,14 +86,19 @@ export async function submitCustomerAppointmentBooking(
       } = await supabaseAdmin
         .from('customers')
         .insert({
-          full_name: bookingPayload.customerContact.customerFullName,
-          email: bookingPayload.customerContact.customerEmailAddress,
-          phone: bookingPayload.customerContact.customerPhoneNumber,
+          full_name: bookingPayload.customerContact.customerFullName?.trim() || 'Valued Patron',
+          email: customerEmail,
+          phone: customerPhone,
         })
         .select('id')
         .single();
 
       if (customerRegistrationError) {
+        if (customerRegistrationError.message.includes('row-level security')) {
+          throw new Error(
+            `Database RLS Violation: Hindi ma-save ang customer dahil naka-lock ang Row Level Security sa Supabase nang walang INSERT policy para sa anon role. Pakipagana ang mga policy sa supabase-fix-rls.sql sa iyong Supabase SQL Editor, o idagdag ang SUPABASE_SERVICE_ROLE_KEY sa .env.`
+          );
+        }
         throw new Error(
           `Failed to register customer: ${customerRegistrationError.message}`
         );
@@ -85,14 +107,19 @@ export async function submitCustomerAppointmentBooking(
     }
 
     // 2. Insert the vehicle record associated with this customer
+    const currentCalendarYear = new Date().getFullYear();
+    const vehicleYear = bookingPayload.customerVehicle.modelYear || currentCalendarYear;
+    const vehicleMake = bookingPayload.customerVehicle.manufacturerMake?.trim() || 'Vehicle';
+    const vehicleModel = bookingPayload.customerVehicle.modelName?.trim() || 'Standard';
+
     const { data: registeredVehicleRecord, error: vehicleRegistrationError } =
       await supabaseAdmin
         .from('vehicles')
         .insert({
           customer_id: customerDatabaseId,
-          year: bookingPayload.customerVehicle.modelYear,
-          make: bookingPayload.customerVehicle.manufacturerMake,
-          model: bookingPayload.customerVehicle.modelName,
+          year: vehicleYear,
+          make: vehicleMake,
+          model: vehicleModel,
           license_plate:
             bookingPayload.customerVehicle.licensePlateNumber?.trim() || null,
         })
@@ -100,9 +127,60 @@ export async function submitCustomerAppointmentBooking(
         .single();
 
     if (vehicleRegistrationError) {
+      if (vehicleRegistrationError.message.includes('row-level security')) {
+        throw new Error(
+          `Database RLS Violation: Hindi ma-save ang vehicle dahil naka-lock ang Row Level Security sa Supabase. Pakipagana ang supabase-fix-rls.sql sa Supabase SQL Editor.`
+        );
+      }
       throw new Error(
         `Failed to register vehicle: ${vehicleRegistrationError.message}`
       );
+    }
+
+    // Resolve service_id: if not a UUID, query services table or fetch default
+    let resolvedServiceId = bookingPayload.selectedServiceId;
+    const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(resolvedServiceId);
+
+    if (!isUuid) {
+      const KEYWORD_MAP: Record<string, string> = {
+        'service-heavy-pms': 'Heavy PMS',
+        'service-engine-overhaul': 'Engine Overhaul',
+        'service-change-oil': 'Change Oil',
+        'service-tune-up': 'Tune Up',
+        'service-clutch-repair': 'Clutch',
+        'service-brake-repair-rotation': 'Brake Repair',
+        'service-brake-clearing': 'Brake Clearing',
+        'service-engine-diagnose': 'Engine Diagnostics',
+        'service-electrical': 'Electrical',
+        'service-underchassis': 'Underchassis',
+        'service-eps-repair': 'EPS',
+        'service-scan': 'OBD-II',
+        'service-ecu-repair': 'ECU',
+        'service-painting-body': 'Painting',
+      };
+
+      const searchKeyword = KEYWORD_MAP[resolvedServiceId] || resolvedServiceId;
+      const { data: matchedDbService } = await supabaseAdmin
+        .from('services')
+        .select('id')
+        .ilike('name', `%${searchKeyword}%`)
+        .limit(1)
+        .maybeSingle();
+
+      if (matchedDbService?.id) {
+        resolvedServiceId = matchedDbService.id;
+      } else {
+        const { data: defaultService } = await supabaseAdmin
+          .from('services')
+          .select('id')
+          .eq('is_active', true)
+          .limit(1)
+          .maybeSingle();
+
+        if (defaultService?.id) {
+          resolvedServiceId = defaultService.id;
+        }
+      }
     }
 
     // 3. Atomically book the appointment
@@ -114,7 +192,7 @@ export async function submitCustomerAppointmentBooking(
       .insert({
         customer_id: customerDatabaseId,
         vehicle_id: registeredVehicleRecord.id,
-        service_id: bookingPayload.selectedServiceId,
+        service_id: resolvedServiceId,
         start_time: bookingPayload.appointmentStartDateTimeIso,
         end_time: bookingPayload.appointmentEndDateTimeIso,
         customer_notes:

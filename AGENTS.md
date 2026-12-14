@@ -36,6 +36,8 @@ This repository maintains 4 dedicated personas to design, build, secure, and ver
   - **WAI-ARIA Attributes**: Use `aria-pressed`, `aria-busy`, `aria-expanded`, and proper radiogroups.
   - **Hydration Hygiene**: Keep `suppressHydrationWarning` on `<html>` and `<body>` to safeguard against browser extensions.
   - **Mobile-First UX**: Optimize slot picking and booking forms for drivers on mobile devices.
+  - **Canonical Tailwind v4 Utilities**: Strictly enforce canonical utilities (`suggestCanonicalClasses`); eliminate arbitrary brackets (e.g. `min-h-11` instead of `min-h-[44px]`, `h-70` instead of `h-[280px]`).
+  - **Authentic Service Imagery**: Service cards must portray Filipino mechanics performing the exact mechanical procedure in a clean shop (never generic vehicle exterior stock shots), with rich `imageAlt` accessibility text.
 
 ---
 
@@ -57,6 +59,7 @@ This repository maintains 4 dedicated personas to design, build, secure, and ver
   - **Strict Type Safety**: No `any` types; all Server Action payloads, parameters, and database rows must have strict TypeScript interfaces.
   - **Verification Gate**: Do NOT run `npm run check` automatically unless the user explicitly commands it.
   - **Windows Sandbox Care**: Handle transient file locks cleanly and verify that git status remains clean.
+  - **CSS & Visual Asset Verification**: Verify zero `suggestCanonicalClasses` warnings in modified stylesheets and confirm that all service images and `imageAlt` tags are populated.
 
 ---
 
@@ -83,6 +86,12 @@ This repository maintains 4 dedicated personas to design, build, secure, and ver
    - Track total lines of code added across all created, edited, or updated files in the task/session. If the combined total reaches or exceeds 600 lines, inform the user promptly as well.
 4. **Agent Skill Check**:
    - Evaluate and inform the user whether current skills, tools, and context are sufficient to handle the task properly, or if additional skills, tools, or context are needed.
+5. **Canonical Tailwind Classes (`suggestCanonicalClasses`)**:
+   - Always prefer canonical Tailwind v4 utilities over arbitrary pixel brackets (e.g., `min-h-11` instead of `min-h-[44px]`, `min-w-11` instead of `min-w-[44px]`, `h-70` instead of `h-[280px]`). Eliminate arbitrary bracket values whenever a scale or fractional step exists.
+6. **Authentic Service Visuals & Accessibility Alt Text**:
+   - Service imagery must authentically portray Filipino automotive technicians performing the specific repair or maintenance procedure in a clean, professional auto shop.
+   - Never use generic stock car exterior photos for service cards.
+   - Every service image must provide a rich, descriptive `imageAlt` accessibility attribute detailing the technician's action, equipment, and vehicle component.
 
 ---
 
