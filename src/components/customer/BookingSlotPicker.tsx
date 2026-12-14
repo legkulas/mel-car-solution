@@ -81,17 +81,7 @@ export default function BookingSlotPicker({
   }, [selectedCalendarDate, t.errorLoading]);
 
   return (
-    <div className="space-y-3.5">
-      <div className="mel-slot-picker-header">
-        <h3 className="mel-slot-picker-title">
-          <Clock className="w-4 h-4 text-[#CE7F20]" aria-hidden="true" />
-          <span>{t.title}</span>
-        </h3>
-        <span className="mel-slot-picker-date-text">
-          {t.dateLabel} <span className="mel-slot-picker-date-val">{selectedCalendarDate}</span>
-        </span>
-      </div>
-
+    <div className="mel-slot-picker-container">
       <div className="mel-slot-picker-tip">
         <Sparkles className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" aria-hidden="true" />
         <p className="leading-snug">
@@ -100,13 +90,23 @@ export default function BookingSlotPicker({
       </div>
 
       {serviceDurationMinutes && (
-        <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-semibold">
-          <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" aria-hidden="true" />
-          <span>
+        <div className="mel-slot-bay-lock-notice">
+          <ShieldCheck className="mel-slot-bay-lock-icon" aria-hidden="true" />
+          <span className="mel-slot-bay-lock-text">
             {t.bayLockNotice(serviceName || 'service', serviceDurationMinutes)}
           </span>
         </div>
       )}
+
+      <div className="mel-slot-picker-header">
+        <h3 className="mel-slot-picker-title">
+          <Clock className="w-4 h-4 text-brand-primary" aria-hidden="true" />
+          <span>{t.title}</span>
+        </h3>
+        <span className="mel-slot-picker-date-text">
+          {t.dateLabel} <span className="mel-slot-picker-date-val">{selectedCalendarDate}</span>
+        </span>
+      </div>
 
       {isLoadingTimeSlots && (
         <div
@@ -116,7 +116,7 @@ export default function BookingSlotPicker({
           className="mel-slot-picker-skeleton-grid"
         >
           <span className="sr-only">{t.loadingSr(selectedCalendarDate)}</span>
-          {[...Array(6)].map((_, placeholderIndex) => (
+          {[...Array(12)].map((_, placeholderIndex) => (
             <div
               key={placeholderIndex}
               className="mel-slot-picker-skeleton"
@@ -174,7 +174,7 @@ export default function BookingSlotPicker({
                     : 'mel-slot-btn-available'
                 }`}
               >
-                <span>{candidateSlot.formattedDisplayLabel}</span>
+                <span className="mel-slot-btn-label">{candidateSlot.formattedDisplayLabel}</span>
                 <span className={`mel-slot-btn-status ${
                   !candidateSlot.isAvailableForBooking
                     ? 'text-muted-foreground'

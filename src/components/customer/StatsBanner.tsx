@@ -56,7 +56,7 @@ export default function StatsBanner() {
                   Verified
                 </span>
               </div>
-              <div>
+              <div className="mel-stats-content">
                 <span className="mel-stats-value">
                   {stat.value}
                 </span>

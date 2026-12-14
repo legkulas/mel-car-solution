@@ -25,7 +25,9 @@ export function smoothScrollTo(
   target: HTMLElement | string | number,
   options: SmoothScrollOptions = {}
 ): void {
-  if (typeof window === 'undefined') return;
+  if (typeof window === 'undefined') {
+    return;
+  }
 
   // Immediately cancel any active in-flight smooth scroll animation
   if (activeCancel) {
@@ -53,7 +55,11 @@ export function smoothScrollTo(
       targetY = 0;
     } else {
       const el = document.getElementById(cleanId);
-      if (!el) return;
+
+      if (!el) {
+        return;
+      }
+
       const rect = el.getBoundingClientRect();
       targetY = rect.top + window.scrollY - headerOffset;
     }
@@ -107,6 +113,7 @@ export function smoothScrollTo(
     if (performance.now() - startTime < GRACE_PERIOD_MS) {
       return;
     }
+
     isCancelled = true;
     cleanup();
   };
@@ -141,7 +148,9 @@ export function smoothScrollTo(
   const easeOutQuart = (t: number) => 1 - Math.pow(1 - t, 4);
 
   const step = (currentTime: number) => {
-    if (isCancelled) return;
+    if (isCancelled) {
+      return;
+    }
 
     const elapsed = currentTime - startTime;
     const progress = Math.min(1, elapsed / computedDuration);

@@ -17,13 +17,22 @@ export default function SmoothScrollManager() {
     const handleDocumentClick = (e: MouseEvent) => {
       // Find closest anchor tag
       const anchor = (e.target as HTMLElement)?.closest('a');
-      if (!anchor) return;
+
+      if (!anchor) {
+        return;
+      }
 
       const href = anchor.getAttribute('href');
-      if (!href || !href.startsWith('#')) return;
+
+      if (!href || !href.startsWith('#')) {
+        return;
+      }
 
       const targetId = href.replace(/^#/, '');
-      if (!targetId) return;
+
+      if (!targetId) {
+        return;
+      }
 
       // Handle top of page or main content
       if (targetId === 'main-content' || targetId === 'top') {
@@ -49,6 +58,7 @@ export default function SmoothScrollManager() {
     if (window.location.hash) {
       const initialTargetId = window.location.hash.replace(/^#/, '');
       const initialElement = document.getElementById(initialTargetId);
+
       if (initialElement) {
         const timer = setTimeout(() => {
           smoothScrollTo(initialElement, {

@@ -8,6 +8,7 @@
 @import "../styles/components/location-faq.css";
 @import "../styles/components/booking-wizard.css";
 @import "../styles/components/dashboard.css";
+@import "../styles/components/not-found.css";
 
 html {
   scroll-behavior: smooth;

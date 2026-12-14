@@ -11,7 +11,13 @@
  * - Predictable state initialization across trigger switches
  */
 
-import React, { useEffect, useState, useRef, useCallback } from 'react';
+import React, {
+  useEffect,
+  useState,
+  useRef,
+  useCallback,
+  useSyncExternalStore,
+} from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import BookingWizard from './BookingWizard';
@@ -19,29 +25,44 @@ import { useLanguage } from '@/context/LanguageContext';
 
 const MODAL_ANIMATION_DURATION_MS = 800;
 
+export type ModalSize = 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full';
+
 export interface BookingModalProps {
   isOpen: boolean;
   onClose: () => void;
   initialServiceId?: string;
   initialStep?: number;
+  size?: ModalSize;
 }
+
+const MODAL_SIZE_CLASSES: Record<ModalSize, string> = {
+  sm: 'mel-modal-size-sm',
+  md: 'mel-modal-size-md',
+  lg: 'mel-modal-size-lg',
+  xl: 'mel-modal-size-xl',
+  '2xl': 'mel-modal-size-2xl',
+  full: 'mel-modal-size-full',
+};
+
+const emptySubscribe = () => () => {};
 
 export default function BookingModal({
   isOpen,
   onClose,
   initialServiceId,
   initialStep = 1,
+  size = 'xl',
 }: BookingModalProps) {
   const { translations } = useLanguage();
   const t = translations.modal;
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
   const [shouldRender, setShouldRender] = useState(isOpen);
   const [isClosing, setIsClosing] = useState(false);
+  const [footerContainer, setFooterContainer] = useState<HTMLElement | null>(null);
   const closeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const prevIsOpenRef = useRef(isOpen);
 
   useEffect(() => {
-    setMounted(true);
     return () => {
       if (closeTimeoutRef.current) {
         clearTimeout(closeTimeoutRef.current);
@@ -51,10 +72,16 @@ export default function BookingModal({
 
   // Smooth dismiss handler with fade-out
   const handleRequestClose = useCallback(() => {
-    if (isClosing) return;
+    if (isClosing) {
+      return;
+    }
 
     setIsClosing(true);
-    if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
+
+    if (closeTimeoutRef.current) {
+      clearTimeout(closeTimeoutRef.current);
+    }
+
     closeTimeoutRef.current = setTimeout(() => {
       setIsClosing(false);
       setShouldRender(false);
@@ -78,7 +105,11 @@ export default function BookingModal({
     } else if (!isOpen && prevIsOpen && shouldRender && !isClosing) {
       // External transition from open to closed (e.g. browser back button)
       setIsClosing(true);
-      if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
+
+      if (closeTimeoutRef.current) {
+        clearTimeout(closeTimeoutRef.current);
+      }
+
       closeTimeoutRef.current = setTimeout(() => {
         setShouldRender(false);
         setIsClosing(false);
@@ -88,7 +119,9 @@ export default function BookingModal({
 
   // Escape key dismiss handler
   useEffect(() => {
-    if (!shouldRender || isClosing) return;
+    if (!shouldRender || isClosing) {
+      return;
+    }
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -102,7 +135,9 @@ export default function BookingModal({
 
   // Lock body & root document scroll and hide scrollbar when modal is active
   useEffect(() => {
-    if (!shouldRender) return;
+    if (!shouldRender) {
+      return;
+    }
 
     const rootElement = document.documentElement;
     const bodyElement = document.body;
@@ -123,11 +158,17 @@ export default function BookingModal({
     };
   }, [shouldRender]);
 
-  if (!mounted || !shouldRender) return null;
+  if (!mounted || !shouldRender) {
+    return null;
+  }
+
+  const isFullscreen = size === 'full';
 
   return createPortal(
     <div
       className={`mel-modal-backdrop ${
+        isFullscreen ? 'mel-modal-backdrop-fullscreen' : 'mel-modal-backdrop-floating'
+      } ${
         isClosing ? 'mel-modal-backdrop-closing' : 'mel-modal-backdrop-open'
       }`}
       onClick={(e) => {
@@ -141,30 +182,15 @@ export default function BookingModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="booking-modal-title"
-        className={`mel-modal-container ${
+        className={`mel-modal-container ${MODAL_SIZE_CLASSES[size] || 'mel-modal-size-xl'} ${
           isClosing ? 'mel-modal-container-closing' : 'mel-modal-container-open'
         }`}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Floating Fullscreen Modal Close Button */}
-        <button
-          type="button"
-          onClick={handleRequestClose}
-          aria-label={t.closeAria}
-          title={t.closeTitle}
-          className="mel-modal-close-btn"
-          suppressHydrationWarning
-        >
-          <X className="w-5 h-5" aria-hidden="true" />
-          <span className="hidden sm:inline-block ml-1.5 text-xs font-bold uppercase tracking-wider">
-            {t.closeBtn}
-          </span>
-        </button>
-
-        {/* Modal Scroll Area for Full Screen Responsiveness */}
+        {/* Modal Scroll Area enabling the header and body to scroll naturally together */}
         <div className="mel-modal-scroll-area">
-          <div className="mel-modal-content-wrapper">
-            {/* Header moved from .mel-wizard-section */}
+          {/* Header Section of the Modal: scrolls naturally with the modal */}
+          <header className="mel-modal-header">
             <div className="mel-wizard-section-header mel-modal-section-header">
               <span className="mel-wizard-section-badge">
                 {t.badge}
@@ -177,14 +203,38 @@ export default function BookingModal({
               </p>
             </div>
 
-            {/* Interactive Booking Wizard Workflow */}
-            <BookingWizard
-              initialServiceId={initialServiceId}
-              initialStep={initialStep}
-              onClose={handleRequestClose}
-              isModal
-            />
+            {/* Icon-Only Close Button in the Header Section */}
+            <button
+              type="button"
+              onClick={handleRequestClose}
+              aria-label={t.closeAria}
+              title={t.closeTitle}
+              className="mel-modal-close-btn"
+              suppressHydrationWarning
+            >
+              <X className="mel-modal-close-icon" aria-hidden="true" />
+            </button>
+          </header>
+
+          {/* Modal Body Container: Nested below the header in the scroll area */}
+          <div className="mel-modal-body mel-modal-body-container">
+            <div className="mel-modal-content-wrapper">
+              {/* Interactive Booking Wizard Workflow */}
+              <BookingWizard
+                initialServiceId={initialServiceId}
+                initialStep={initialStep}
+                onClose={handleRequestClose}
+                isModal
+                footerContainer={footerContainer}
+              />
+            </div>
           </div>
+
+          {/* Modal Wizard Footer: Direct sibling of header and body at the same DOM nesting level */}
+          <footer
+            ref={setFooterContainer}
+            className="mel-wizard-footer"
+          />
         </div>
       </div>
     </div>,

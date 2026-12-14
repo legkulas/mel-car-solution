@@ -7,7 +7,6 @@ import { CATALOG_AUTOMOTIVE_SERVICES } from './ServiceSelector';
 import { ArrowRight, Calendar } from 'lucide-react';
 import CopyPhoneNumberButton from './CopyPhoneNumberButton';
 import ScrollReveal from './ScrollReveal';
-import { smoothScrollTo } from '@/utils/smoothScroll';
 import { useLanguage } from '@/context/LanguageContext';
 
 interface MelServicesSectionProps {
@@ -169,9 +168,9 @@ export default function MelServicesSection({
                 className="mel-services-reserve-btn"
                 suppressHydrationWarning
               >
-                <Calendar className="w-4 h-4" aria-hidden="true" />
+                <Calendar className="mel-services-reserve-icon w-4 h-4" aria-hidden="true" />
                 <span>{t.reserveCta}</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                <ArrowRight className="mel-services-reserve-arrow w-4 h-4" aria-hidden="true" />
               </button>
 
               <div className="mel-services-contact-row">
@@ -195,7 +194,7 @@ export default function MelServicesSection({
                   </a>
                   <CopyPhoneNumberButton phoneNumber="+63 906 359 8012" variant="badge" />
                 </div>
-                <span className="text-slate-400 select-none">/</span>
+                <span className="mel-services-phone-separator text-slate-400 select-none">/</span>
                 <div className="mel-services-contact-item">
                   <a
                     href="tel:+639332610344"
@@ -283,7 +282,7 @@ export default function MelServicesSection({
                     src={item.imageUrl}
                     alt={item.imageAlt || item.title}
                     fill
-                    sizes="(max-width: 640px) 100vw, 176px"
+                    sizes="(max-width: 640px) calc(100vw - 3.5rem), 176px"
                     className="mel-service-card-img"
                   />
                 </div>

@@ -9,9 +9,10 @@
 import React, {
   createContext,
   useContext,
-  useState,
   useEffect,
   useCallback,
+  useMemo,
+  useSyncExternalStore,
   ReactNode,
 } from 'react';
 import {
@@ -31,58 +32,79 @@ interface LanguageContextValue {
 
 const LanguageContext = createContext<LanguageContextValue | undefined>(undefined);
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<SupportedLanguage>(DEFAULT_LANGUAGE);
+function subscribeLanguage(callback: () => void): () => void {
+  if (typeof window === 'undefined') {
+    return () => {};
+  }
 
-  // Synchronize from client storage after mount for hydration safety
-  useEffect(() => {
-    try {
-      const stored = localStorage.getItem('mel-language') as SupportedLanguage | null;
-      if (stored && (stored === 'EN' || stored === 'TL')) {
-        setLanguageState(stored);
-        document.documentElement.lang = stored === 'TL' ? 'fil-PH' : 'en-PH';
-      } else {
-        document.documentElement.lang = DEFAULT_LANGUAGE === 'TL' ? 'fil-PH' : 'en-PH';
-      }
-    } catch {
-      // localStorage may be disabled or inaccessible
+  window.addEventListener('storage', callback);
+  window.addEventListener('mel-language-change', callback);
+
+  return () => {
+    window.removeEventListener('storage', callback);
+    window.removeEventListener('mel-language-change', callback);
+  };
+}
+
+function getLanguageSnapshot(): SupportedLanguage {
+  if (typeof window === 'undefined') {
+    return DEFAULT_LANGUAGE;
+  }
+
+  try {
+    const stored = localStorage.getItem('mel-language');
+
+    if (stored === 'EN' || stored === 'TL') {
+      return stored;
     }
+  } catch {
+    // localStorage may be disabled or inaccessible
+  }
 
-    const handleExternalChange = (e: Event) => {
-      const customEvent = e as CustomEvent<{ language: SupportedLanguage }>;
-      if (customEvent.detail?.language && (customEvent.detail.language === 'EN' || customEvent.detail.language === 'TL')) {
-        setLanguageState(customEvent.detail.language);
-      }
-    };
+  return DEFAULT_LANGUAGE;
+}
 
-    window.addEventListener('mel-language-change', handleExternalChange);
-    return () => {
-      window.removeEventListener('mel-language-change', handleExternalChange);
-    };
-  }, []);
+function getLanguageServerSnapshot(): SupportedLanguage {
+  return DEFAULT_LANGUAGE;
+}
+
+export function LanguageProvider({ children }: { children: ReactNode }) {
+  const language = useSyncExternalStore(
+    subscribeLanguage,
+    getLanguageSnapshot,
+    getLanguageServerSnapshot
+  );
+
+  // Synchronize HTML lang attribute whenever language changes
+  useEffect(() => {
+    document.documentElement.lang = language === 'TL' ? 'fil-PH' : 'en-PH';
+  }, [language]);
 
   const setLanguage = useCallback((newLang: SupportedLanguage) => {
-    if (newLang !== 'EN' && newLang !== 'TL') return;
-    setLanguageState(newLang);
+    if (newLang !== 'EN' && newLang !== 'TL') {
+      return;
+    }
+
     try {
       localStorage.setItem('mel-language', newLang);
-      document.documentElement.lang = newLang === 'TL' ? 'fil-PH' : 'en-PH';
     } catch {
       // ignore storage errors
     }
+
     if (typeof window !== 'undefined') {
-      window.dispatchEvent(
-        new CustomEvent('mel-language-change', {
-          detail: { language: newLang },
-        })
-      );
+      window.dispatchEvent(new Event('mel-language-change'));
     }
   }, []);
 
   const translations = DICTIONARY[language] || DICTIONARY[DEFAULT_LANGUAGE];
 
+  const contextValue = useMemo(
+    () => ({ language, setLanguage, translations }),
+    [language, setLanguage, translations]
+  );
+
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, translations }}>
+    <LanguageContext.Provider value={contextValue}>
       {children}
     </LanguageContext.Provider>
   );
@@ -90,6 +112,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
 export function useLanguage(): LanguageContextValue {
   const context = useContext(LanguageContext);
+
   if (!context) {
     return {
       language: DEFAULT_LANGUAGE,
@@ -97,5 +120,6 @@ export function useLanguage(): LanguageContextValue {
       translations: DICTIONARY[DEFAULT_LANGUAGE],
     };
   }
+
   return context;
 }

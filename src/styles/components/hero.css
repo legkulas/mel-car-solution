@@ -27,7 +27,7 @@
   }
 
   .mel-hero-heading {
-    @apply text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.12];
+    @apply text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight;
   }
 
   .mel-hero-subtitle {
@@ -63,7 +63,7 @@
   }
 
   .mel-hero-scroll-label {
-    @apply text-[10px] font-black uppercase tracking-widest transition-interactive;
+    @apply text-3xs font-black uppercase tracking-widest transition-interactive;
     color: var(--border);
   }
   .mel-hero-scroll-link:hover .mel-hero-scroll-label {

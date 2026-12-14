@@ -54,6 +54,7 @@ export default function ScrollReveal({
     }
 
     const currentTarget = containerRef.current;
+
     if (!currentTarget) {
       return;
     }
@@ -81,9 +82,14 @@ export default function ScrollReveal({
   }, [threshold, rootMargin]);
 
   let animationClass = 'reveal-on-scroll';
-  if (animation === 'slide-left') animationClass = 'reveal-slide-left';
-  if (animation === 'slide-right') animationClass = 'reveal-slide-right';
-  if (animation === 'scale-up') animationClass = 'reveal-scale-up';
+
+  if (animation === 'slide-left') {
+    animationClass = 'reveal-slide-left';
+  } else if (animation === 'slide-right') {
+    animationClass = 'reveal-slide-right';
+  } else if (animation === 'scale-up') {
+    animationClass = 'reveal-scale-up';
+  }
 
   return (
     <Component

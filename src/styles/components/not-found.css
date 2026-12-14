@@ -1,0 +1,178 @@
+@layer components {
+  /* ==========================================================================
+     404 Not Found Page Component Styles
+     Theme-aware layout, responsive spacing, and automotive design tokens
+     ========================================================================== */
+  .mel-notfound-page {
+    @apply min-h-screen flex flex-col;
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+
+  .mel-notfound-main {
+    @apply flex-1 flex items-center justify-center py-12 sm:py-16 px-4 sm:px-6 lg:px-8;
+  }
+
+  .mel-notfound-card {
+    @apply max-w-xl w-full p-6 sm:p-10 rounded-3xl text-center space-y-6 shadow-xl;
+    background-color: var(--surface);
+    border: 2px solid var(--border);
+  }
+
+  .mel-notfound-compass-frame {
+    @apply w-20 h-20 mx-auto rounded-3xl flex items-center justify-center shadow-inner;
+    background-color: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: #CE7F20;
+  }
+
+  .mel-notfound-compass-icon {
+    @apply w-10 h-10 animate-pulse;
+  }
+
+  .mel-notfound-badge-slot {
+    @apply flex justify-center;
+  }
+
+  .mel-notfound-header-group {
+    @apply space-y-2;
+  }
+
+  .mel-notfound-badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider;
+    background-color: rgba(206, 127, 32, 0.12);
+    color: #CE7F20;
+    border: 1px solid rgba(206, 127, 32, 0.3);
+  }
+
+  .mel-notfound-badge-icon {
+    @apply w-3.5 h-3.5 shrink-0;
+  }
+
+  .mel-notfound-badge-text {
+    @apply inline-block;
+  }
+
+  .mel-notfound-title {
+    @apply text-2xl sm:text-3xl font-black tracking-tight;
+    color: var(--foreground);
+  }
+
+  .mel-notfound-desc {
+    @apply text-sm sm:text-base leading-relaxed max-w-md mx-auto;
+    color: var(--muted-foreground);
+  }
+
+  .mel-notfound-reasons-card {
+    @apply p-4 rounded-2xl text-left space-y-2;
+    background-color: var(--surface-alt);
+    border: 1px solid var(--border);
+  }
+
+  .mel-notfound-reasons-title {
+    @apply text-xs font-bold uppercase tracking-wider flex items-center gap-1.5;
+    color: var(--muted-foreground);
+  }
+
+  .mel-notfound-reasons-title-text {
+    @apply inline-block;
+  }
+
+  .mel-notfound-reasons-list {
+    @apply space-y-1.5 text-xs list-disc list-inside;
+    color: var(--foreground);
+  }
+
+  .mel-notfound-reasons-item {
+    @apply leading-relaxed;
+  }
+
+  .mel-notfound-reasons-text {
+    @apply inline-block;
+  }
+
+  .mel-notfound-actions {
+    @apply flex flex-col sm:flex-row items-center justify-center gap-3 pt-2;
+  }
+
+  .mel-notfound-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-sm text-white shadow-md transition-interactive min-h-11 w-full sm:w-auto;
+    background-color: #CE7F20;
+  }
+
+  .mel-notfound-btn-primary:hover {
+    background-color: #B36B18;
+  }
+
+  .mel-notfound-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-interactive min-h-11 w-full sm:w-auto;
+    background-color: var(--surface-alt);
+    color: var(--foreground);
+    border: 1px solid var(--border);
+  }
+
+  .mel-notfound-btn-secondary:hover {
+    border-color: #CE7F20;
+    color: #CE7F20;
+  }
+
+  .mel-notfound-btn-back {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs transition-interactive min-h-11 cursor-pointer w-full sm:w-auto;
+    color: var(--muted-foreground);
+  }
+
+  .mel-notfound-btn-back:hover {
+    color: var(--foreground);
+  }
+
+  .mel-notfound-btn-icon {
+    @apply w-4 h-4 shrink-0;
+  }
+
+  .mel-notfound-btn-icon-accent {
+    @apply w-4 h-4 shrink-0;
+    color: #CE7F20;
+  }
+
+  .mel-notfound-btn-label {
+    @apply inline-block;
+  }
+
+  .mel-notfound-support-channel {
+    @apply pt-4 flex flex-col sm:flex-row items-center justify-center gap-2 text-xs;
+    border-top: 1px solid var(--border);
+    color: var(--muted-foreground);
+  }
+
+  .mel-notfound-phone-icon {
+    @apply w-3.5 h-3.5 shrink-0;
+    color: #CE7F20;
+  }
+
+  .mel-notfound-phone-contact-group {
+    @apply inline-flex items-center gap-1.5 font-bold;
+  }
+
+  .mel-notfound-support-text {
+    @apply inline-block;
+  }
+
+  .mel-notfound-support-link {
+    @apply font-bold inline-flex items-center gap-1;
+    color: #CE7F20;
+  }
+
+  .mel-notfound-support-link:hover {
+    text-decoration: underline;
+  }
+
+  .mel-notfound-footer {
+    @apply py-6 px-4 text-center text-xs;
+    border-top: 1px solid var(--border);
+    color: var(--muted-foreground);
+  }
+
+  .mel-notfound-copyright {
+    @apply m-0;
+  }
+}

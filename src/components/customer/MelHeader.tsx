@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import ThemeSelector from './ThemeSelector';
 import { smoothScrollTo } from '@/utils/smoothScroll';
 import { Home, Wrench, Info, Phone } from 'lucide-react';
@@ -10,13 +11,17 @@ import { useLanguage } from '@/context/LanguageContext';
 
 export default function MelHeader() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const router = useRouter();
   const { translations } = useLanguage();
 
   useEffect(() => {
     let animationFrameId: number | null = null;
 
     const handleScroll = () => {
-      if (animationFrameId !== null) return;
+      if (animationFrameId !== null) {
+        return;
+      }
+
       animationFrameId = window.requestAnimationFrame(() => {
         animationFrameId = null;
         setIsScrolled(window.scrollY > 12);
@@ -36,6 +41,12 @@ export default function MelHeader() {
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
     e.preventDefault();
+
+    if (typeof window !== 'undefined' && window.location.pathname !== '/') {
+      router.push(targetId === 'hero' || targetId === 'top' ? '/' : `/#${targetId}`);
+      return;
+    }
+
     if (targetId === 'hero' || targetId === 'top') {
       smoothScrollTo(0, {
         headerOffset: 0,
@@ -48,6 +59,7 @@ export default function MelHeader() {
       });
       return;
     }
+
     smoothScrollTo(targetId, {
       headerOffset: 88,
       updateHash: true,

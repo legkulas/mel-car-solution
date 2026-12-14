@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 const fs = require('fs');
 const path = require('path');
 const sharp = require('sharp');
@@ -17,12 +18,18 @@ async function optimizeImages() {
   let totalAvif = 0;
 
   for (const dir of TARGET_DIRS) {
-    if (!fs.existsSync(dir)) continue;
+    if (!fs.existsSync(dir)) {
+      continue;
+    }
+
     const files = fs.readdirSync(dir);
 
     for (const file of files) {
       const ext = path.extname(file).toLowerCase();
-      if (ext !== '.png' && ext !== '.jpg' && ext !== '.jpeg') continue;
+
+      if (ext !== '.png' && ext !== '.jpg' && ext !== '.jpeg') {
+        continue;
+      }
 
       const baseName = path.basename(file, ext);
       const inputPath = path.join(dir, file);

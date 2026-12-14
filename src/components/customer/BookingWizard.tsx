@@ -12,6 +12,7 @@
  */
 
 import React, { useState, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import { useLanguage } from '@/context/LanguageContext';
 import {
@@ -31,6 +32,7 @@ import {
   CheckCircle2,
   ChevronRight,
   ChevronLeft,
+  ChevronDown,
   AlertTriangle,
   Loader2,
   ShieldCheck,
@@ -68,21 +70,20 @@ const MONTH_NAMES = [
   { en: 'December', fil: 'Disyembre' },
 ];
 
-const WEEKDAY_NAMES = [
-  { short: 'Lin', en: 'Sun', full: 'Linggo (Sunday)' },
-  { short: 'Lun', en: 'Mon', full: 'Lunes (Monday)' },
-  { short: 'Mar', en: 'Tue', full: 'Martes (Tuesday)' },
-  { short: 'Miy', en: 'Wed', full: 'Miyerkules (Wednesday)' },
-  { short: 'Huw', en: 'Thu', full: 'Huwebes (Thursday)' },
-  { short: 'Biy', en: 'Fri', full: 'Biyernes (Friday)' },
-  { short: 'Sab', en: 'Sat', full: 'Sabado (Saturday)' },
-];
+type ValidationErrorKind =
+  | 'service'
+  | 'slot'
+  | 'contact'
+  | 'make'
+  | 'custom'
+  | null;
 
 export interface BookingWizardProps {
   initialServiceId?: string;
   initialStep?: number;
   onClose?: () => void;
   isModal?: boolean;
+  footerContainer?: HTMLElement | null;
 }
 
 export default function BookingWizard({
@@ -90,6 +91,7 @@ export default function BookingWizard({
   initialStep = 1,
   onClose,
   isModal = false,
+  footerContainer,
 }: BookingWizardProps = {}) {
   const { language, translations } = useLanguage();
   const t = translations.wizard;
@@ -100,8 +102,12 @@ export default function BookingWizard({
   ] = useState<AutomotiveService | null>(() => {
     if (initialServiceId) {
       const match = CATALOG_AUTOMOTIVE_SERVICES.find((s) => s.id === initialServiceId);
-      if (match) return match;
+
+      if (match) {
+        return match;
+      }
     }
+
     const heavyPmsMatch = CATALOG_AUTOMOTIVE_SERVICES.find((s) => s.id === 'service-heavy-pms');
     return heavyPmsMatch || CATALOG_AUTOMOTIVE_SERVICES[0];
   });
@@ -164,14 +170,33 @@ export default function BookingWizard({
 
   const [isSubmittingAppointment, setIsSubmittingAppointment] =
     useState<boolean>(false);
-  const [
-    bookingValidationErrorMessage,
-    setBookingValidationErrorMessage,
-  ] = useState<string | null>(null);
+  const [validationErrorKind, setValidationErrorKind] =
+    useState<ValidationErrorKind>(null);
+  const [customValidationErrorMessage, setCustomValidationErrorMessage] =
+    useState<string | null>(null);
+  const [hasAttemptedStep3Validation, setHasAttemptedStep3Validation] =
+    useState<boolean>(false);
   const [
     confirmedAppointmentReferenceId,
     setConfirmedAppointmentReferenceId,
   ] = useState<string | null>(null);
+
+  const bookingValidationErrorMessage = useMemo(() => {
+    switch (validationErrorKind) {
+      case 'service':
+        return t.validationService;
+      case 'slot':
+        return t.validationSlot;
+      case 'contact':
+        return t.validationContact;
+      case 'make':
+        return t.validationMake;
+      case 'custom':
+        return customValidationErrorMessage;
+      default:
+        return null;
+    }
+  }, [validationErrorKind, customValidationErrorMessage, t]);
 
   // Synchronize internal state when props change across trigger invocations
   if (initialServiceId !== prevInitialServiceId || initialStep !== prevInitialStep) {
@@ -189,7 +214,9 @@ export default function BookingWizard({
     if (initialStep !== undefined) {
       setCurrentWizardStep(initialStep);
     }
-    setBookingValidationErrorMessage(null);
+    setValidationErrorKind(null);
+    setCustomValidationErrorMessage(null);
+    setHasAttemptedStep3Validation(false);
     setConfirmedAppointmentReferenceId(null);
   }
 
@@ -229,7 +256,10 @@ export default function BookingWizard({
       calendarViewMonth < maxSelectableDateObj.getMonth());
 
   const handlePrevMonth = () => {
-    if (!canNavigateToPrevMonth) return;
+    if (!canNavigateToPrevMonth) {
+      return;
+    }
+
     if (calendarViewMonth === 0) {
       setCalendarViewYear((prev) => prev - 1);
       setCalendarViewMonth(11);
@@ -239,7 +269,10 @@ export default function BookingWizard({
   };
 
   const handleNextMonth = () => {
-    if (!canNavigateToNextMonth) return;
+    if (!canNavigateToNextMonth) {
+      return;
+    }
+
     if (calendarViewMonth === 11) {
       setCalendarViewYear((prev) => prev + 1);
       setCalendarViewMonth(0);
@@ -378,30 +411,133 @@ export default function BookingWizard({
     }
   }, [selectedCalendarDateIso, language]);
 
+  const handleServiceSelect = (chosenService: AutomotiveService) => {
+    setSelectedAutomotiveService(chosenService);
+    if (validationErrorKind === 'service') {
+      setValidationErrorKind(null);
+    }
+  };
+
+  const handleSlotSelect = (slot: AppointmentTimeSlot) => {
+    if (chosenAppointmentTimeSlot?.startDateTimeIso === slot.startDateTimeIso) {
+      setChosenAppointmentTimeSlot(null);
+      return;
+    }
+
+    setChosenAppointmentTimeSlot(slot);
+
+    if (validationErrorKind === 'slot') {
+      setValidationErrorKind(null);
+    }
+  };
+
+  const isEmailValid = (email?: string): boolean => {
+    if (!email) {
+      return false;
+    }
+
+    const trimmed = email.trim();
+    return trimmed.length > 0 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed);
+  };
+
+  const isStep3Valid = useMemo(() => {
+    const hasValidFullName = Boolean(
+      customerContactDetails.customerFullName &&
+      customerContactDetails.customerFullName.trim().length > 0
+    );
+    const hasValidPhoneNumber = Boolean(
+      customerContactDetails.customerPhoneNumber &&
+      customerContactDetails.customerPhoneNumber.trim().length > 0
+    );
+    const hasValidEmail = isEmailValid(
+      customerContactDetails.customerEmailAddress
+    );
+
+    return hasValidFullName && hasValidPhoneNumber && hasValidEmail;
+  }, [customerContactDetails]);
+
+  const isStep2Valid = Boolean(chosenAppointmentTimeSlot);
+
+  const isNextButtonDisabled = useMemo(() => {
+    if (currentWizardStep === 2) {
+      return !isStep2Valid;
+    }
+
+    if (currentWizardStep === 3) {
+      return !isStep3Valid;
+    }
+
+    return false;
+  }, [currentWizardStep, isStep2Valid, isStep3Valid]);
+
+  const handleCustomerContactChange = (
+    updatedFields: Partial<CustomerContactInformation>
+  ) => {
+    const nextContact = { ...customerContactDetails, ...updatedFields };
+    setCustomerContactDetails(nextContact);
+
+    const hasValidFullName = Boolean(
+      nextContact.customerFullName &&
+      nextContact.customerFullName.trim().length > 0
+    );
+    const hasValidPhoneNumber = Boolean(
+      nextContact.customerPhoneNumber &&
+      nextContact.customerPhoneNumber.trim().length > 0
+    );
+    const hasValidEmail = isEmailValid(nextContact.customerEmailAddress);
+
+    if (hasValidFullName && hasValidPhoneNumber && hasValidEmail) {
+      // Immediately hide or clear this error message once Full Name, Mobile, and Email have valid data entered.
+      if (validationErrorKind === 'contact') {
+        setValidationErrorKind(null);
+      }
+    } else if (hasAttemptedStep3Validation) {
+      setValidationErrorKind('contact');
+    }
+  };
+
+  const handleCustomerVehicleChange = (
+    updatedFields: Partial<CustomerVehicleInformation>
+  ) => {
+    const nextVehicle = { ...customerVehicleDetails, ...updatedFields };
+    setCustomerVehicleDetails(nextVehicle);
+
+    if (
+      nextVehicle.manufacturerMake &&
+      nextVehicle.manufacturerMake.trim().length > 0
+    ) {
+      if (validationErrorKind === 'make') {
+        setValidationErrorKind(null);
+      }
+    }
+  };
+
   const handleAdvanceToNextStep = () => {
-    setBookingValidationErrorMessage(null);
+    setValidationErrorKind(null);
+    setCustomValidationErrorMessage(null);
 
     if (currentWizardStep === 1 && !selectedAutomotiveService) {
-      setBookingValidationErrorMessage(t.validationService);
+      setValidationErrorKind('service');
       return;
     }
 
     if (currentWizardStep === 2 && !chosenAppointmentTimeSlot) {
-      setBookingValidationErrorMessage(t.validationSlot);
+      setValidationErrorKind('slot');
       return;
     }
 
     if (currentWizardStep === 3) {
-      if (
-        !customerContactDetails.customerFullName.trim() ||
-        !customerContactDetails.customerPhoneNumber.trim()
-      ) {
-        setBookingValidationErrorMessage(t.validationContact);
+      if (!isStep3Valid) {
+        setHasAttemptedStep3Validation(true);
+        setValidationErrorKind('contact');
         return;
       }
 
-      if (!customerVehicleDetails.manufacturerMake.trim()) {
-        setBookingValidationErrorMessage(t.validationMake);
+      if (
+        !customerVehicleDetails.manufacturerMake ||
+        !customerVehicleDetails.manufacturerMake.trim()
+      ) {
+        setValidationErrorKind('make');
         return;
       }
     }
@@ -410,7 +546,9 @@ export default function BookingWizard({
   };
 
   const handleReturnToPreviousStep = () => {
-    setBookingValidationErrorMessage(null);
+    setValidationErrorKind(null);
+    setCustomValidationErrorMessage(null);
+    setHasAttemptedStep3Validation(false);
     setCurrentWizardStep((previousStep) => Math.max(1, previousStep - 1));
   };
 
@@ -420,7 +558,8 @@ export default function BookingWizard({
     }
 
     setIsSubmittingAppointment(true);
-    setBookingValidationErrorMessage(null);
+    setValidationErrorKind(null);
+    setCustomValidationErrorMessage(null);
 
     const bookingResult = await submitCustomerAppointmentBooking({
       selectedServiceId: selectedAutomotiveService.id,
@@ -436,9 +575,10 @@ export default function BookingWizard({
     if (bookingResult.isSuccess && bookingResult.appointmentReferenceId) {
       setConfirmedAppointmentReferenceId(bookingResult.appointmentReferenceId);
     } else {
-      setBookingValidationErrorMessage(
+      setCustomValidationErrorMessage(
         bookingResult.userFacingErrorMessage || t.submissionError
       );
+      setValidationErrorKind('custom');
     }
   };
 
@@ -447,7 +587,7 @@ export default function BookingWizard({
     return (
       <section
         aria-labelledby="booking-confirmation-heading"
-        className="max-w-xl mx-auto mel-booking-confirmed-card shadow-xl"
+        className="mel-booking-confirmed-card"
       >
         <div
           className="mel-booking-confirmed-icon-box"
@@ -457,12 +597,12 @@ export default function BookingWizard({
         </div>
 
         <div>
-          <span className="text-xs uppercase font-extrabold tracking-wider text-emerald-800 bg-emerald-100 px-3.5 py-1 rounded-full border border-emerald-300">
+          <span className="mel-booking-confirmed-badge">
             {t.successBadge}
           </span>
           <h2
             id="booking-confirmation-heading"
-            className="mel-booking-confirmed-title mt-3"
+            className="mel-booking-confirmed-title"
           >
             {t.successTitle}
           </h2>
@@ -475,7 +615,7 @@ export default function BookingWizard({
         <div className="mel-booking-confirmed-details">
           <div className="mel-booking-confirmed-row">
             <span className="mel-booking-confirmed-label">{t.reviewServiceLabel}</span>
-            <span className="mel-booking-confirmed-value text-right">
+            <span className="mel-booking-confirmed-value mel-review-value-right">
               {selectedAutomotiveService?.name}
             </span>
           </div>
@@ -498,7 +638,7 @@ export default function BookingWizard({
                 .filter(Boolean)
                 .join(' ')}
               {customerVehicleDetails.licensePlateNumber && (
-                <span className="mel-review-plate-badge ml-1.5">
+                <span className="mel-review-plate-badge">
                   {customerVehicleDetails.licensePlateNumber}
                 </span>
               )}
@@ -513,7 +653,7 @@ export default function BookingWizard({
           </div>
 
           <div className="mel-booking-confirmed-row-border">
-            <span className="mel-booking-confirmed-label font-semibold">{t.referenceCodeLabel}</span>
+            <span className="mel-booking-confirmed-label">{t.referenceCodeLabel}</span>
             <span className="mel-booking-confirmed-code">
               {confirmedAppointmentReferenceId}
             </span>
@@ -596,7 +736,7 @@ export default function BookingWizard({
             </div>
           </div>
 
-          <div className="text-right">
+          <div className="mel-wizard-step-badge-wrapper">
             <span className="mel-wizard-step-badge">
               {t.stepPrefix(currentWizardStep, 4)}
             </span>
@@ -605,14 +745,14 @@ export default function BookingWizard({
 
         {/* Step Progress List (W3C Accessible Breadcrumb Pattern) */}
         <nav aria-label="Booking process progress">
-          <ol className="grid grid-cols-4 gap-2 list-none p-0 m-0">
+          <ol className="mel-wizard-progress-track">
             {stepLabels.map((stepTitle, stepIndex) => {
               const stepNumber = stepIndex + 1;
               const isCurrentStep = currentWizardStep === stepNumber;
               const isCompletedStep = currentWizardStep > stepNumber;
 
               return (
-                <li key={stepTitle} className="space-y-1">
+                <li key={stepTitle} className="mel-wizard-progress-item">
                   <div
                     className={`mel-wizard-progress-bar ${
                       isCompletedStep || isCurrentStep
@@ -655,31 +795,29 @@ export default function BookingWizard({
         {currentWizardStep === 1 && (
           <ServiceSelector
             currentlySelectedServiceId={selectedAutomotiveService?.id || null}
-            onServiceSelectionChange={(chosenService) =>
-              setSelectedAutomotiveService(chosenService)
-            }
+            onServiceSelectionChange={handleServiceSelect}
           />
         )}
 
         {/* STEP 2: Date & Slot Picker */}
         {currentWizardStep === 2 && (
-          <div className="space-y-5">
-            <fieldset className="border-0 p-0 m-0">
-              <legend className="text-sm font-bold text-[#533416] mb-1 flex items-center gap-2">
+          <div className="mel-date-picker-step-wrapper">
+            <fieldset className="mel-date-picker-fieldset">
+              <legend className="mel-date-picker-legend">
                 <Calendar className="w-4 h-4 text-[#CE7F20]" aria-hidden="true" />
                 <span>{t.step2Title}</span>
               </legend>
-              <p className="text-xs text-gray-600 mb-3">
+              <p className="mel-date-picker-subtitle">
                 {t.step2Subtitle}
               </p>
 
               {/* Primary 7-Day Quick Touch Strip (Next 7 Days) */}
-              <div className="space-y-2">
-                <span className="text-xs font-bold text-(--foreground) flex items-center gap-1.5">
-                  <CalendarDays className="w-3.5 h-3.5 text-[#CE7F20]" aria-hidden="true" />
+              <div className="mel-week-strip-wrapper">
+                <span className="mel-week-strip-header">
+                  <CalendarDays className="mel-week-strip-icon" aria-hidden="true" />
                   <span>{t.upcomingWeekTitle}</span>
                 </span>
-                <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2">
+                <div className="mel-week-strip-grid">
                   {upcomingSevenDays.map((day) => {
                     const isSelected = selectedCalendarDateIso === day.iso;
                     return (
@@ -690,19 +828,19 @@ export default function BookingWizard({
                           setSelectedCalendarDateIso(day.iso);
                           setChosenAppointmentTimeSlot(null);
                         }}
-                        className={`p-2.5 rounded-xl border text-center transition-interactive min-h-11 flex flex-col items-center justify-center cursor-pointer ${
+                        className={`mel-week-strip-day-btn ${
                           isSelected
-                            ? 'bg-[#CE7F20] text-white border-[#CE7F20] shadow-md ring-2 ring-[#CE7F20]/30'
-                            : 'bg-(--surface) text-(--foreground) border-(--border) hover:bg-(--surface-alt)'
+                            ? 'mel-week-strip-day-btn-selected'
+                            : 'mel-week-strip-day-btn-unselected'
                         }`}
                       >
-                        <span className={`text-[11px] font-bold ${isSelected ? 'text-white' : 'text-[#CE7F20]'}`}>
+                        <span className={`mel-week-strip-day-label ${isSelected ? 'mel-week-strip-day-label-selected' : 'mel-week-strip-day-label-unselected'}`}>
                           {day.label}
                         </span>
-                        <span className="text-base font-extrabold leading-tight">
+                        <span className="mel-week-strip-day-number">
                           {day.dayNumber}
                         </span>
-                        <span className={`text-[10px] ${isSelected ? 'text-white/90' : 'text-(--muted-foreground)'}`}>
+                        <span className={`mel-week-strip-day-month ${isSelected ? 'mel-week-strip-day-month-selected' : 'mel-week-strip-day-month-unselected'}`}>
                           {day.monthName}
                         </span>
                       </button>
@@ -710,32 +848,70 @@ export default function BookingWizard({
                   })}
                 </div>
 
-                <div className="pt-1">
+                <div className="mel-calendar-toggle-wrapper">
                   <button
                     type="button"
-                    onClick={() => setShowFullMonthCalendar((prev) => !prev)}
-                    className="text-xs font-semibold text-[#CE7F20] hover:underline inline-flex items-center gap-1.5 cursor-pointer py-1"
+                    onClick={() => {
+                      setShowFullMonthCalendar((previousState) => !previousState);
+                    }}
+                    aria-expanded={showFullMonthCalendar}
+                    aria-controls="mel-full-calendar-panel"
+                    className={`mel-calendar-toggle-btn ${
+                      showFullMonthCalendar ? 'mel-calendar-toggle-btn-expanded' : ''
+                    }`}
                   >
-                    <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>
-                      {showFullMonthCalendar
-                        ? t.toggleCalendarHide
-                        : t.toggleCalendarShow}
-                    </span>
+                    <div className="mel-calendar-toggle-main">
+                      <div className="mel-calendar-toggle-icon-frame" aria-hidden="true">
+                        <Calendar className="mel-calendar-toggle-icon" />
+                      </div>
+
+                      <div className="mel-calendar-toggle-text-group">
+                        <span className="mel-calendar-toggle-title">
+                          {showFullMonthCalendar
+                            ? t.toggleCalendarHide
+                            : t.toggleCalendarShow}
+                        </span>
+
+                        {!showFullMonthCalendar && (
+                          <span className="mel-calendar-toggle-badge">
+                            {t.toggleCalendarRangeHint}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="mel-calendar-toggle-action">
+                      <span className="mel-calendar-toggle-action-text" aria-hidden="true">
+                        {showFullMonthCalendar
+                          ? t.toggleCalendarHideLabel
+                          : t.toggleCalendarBrowseLabel}
+                      </span>
+
+                      <ChevronDown
+                        className={`mel-calendar-toggle-chevron ${
+                          showFullMonthCalendar ? 'mel-calendar-toggle-chevron-expanded' : ''
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </div>
                   </button>
                 </div>
               </div>
 
               {/* Expandable Google Calendar-Style 1-Year Date Picker */}
               {(showFullMonthCalendar || !upcomingSevenDays.some((d) => d.iso === selectedCalendarDateIso)) && (
-              <div className="mel-calendar-container" aria-label="Appointment date selector">
+                <div
+                  id="mel-full-calendar-panel"
+                  className="mel-calendar-container"
+                  aria-label="Appointment date selector"
+                >
                 {/* Quick Date Shortcut Chips */}
                 <div
                   role="group"
                   aria-label="Quick date options"
                   className="mel-calendar-quick-chips"
                 >
-                  <span className="text-xs font-bold text-(--muted-foreground) shrink-0 flex items-center gap-1 mr-1">
+                  <span className="mel-calendar-quick-label">
                     <CalendarDays className="w-3.5 h-3.5 text-[#CE7F20]" aria-hidden="true" />
                     <span>{t.quickShortcutLabel}</span>
                   </span>
@@ -765,8 +941,8 @@ export default function BookingWizard({
 
                 {/* Calendar Month & Navigation Header */}
                 <div className="mel-calendar-header">
-                  <div className="flex items-baseline gap-2">
-                    <h4 className="text-sm sm:text-base font-extrabold text-(--foreground)">
+                  <div className="mel-calendar-month-group">
+                    <h4 className="mel-calendar-month-title">
                       {language === 'TL' ? MONTH_NAMES[calendarViewMonth].fil : MONTH_NAMES[calendarViewMonth].en} {calendarViewYear}
                     </h4>
                   </div>
@@ -862,14 +1038,14 @@ export default function BookingWizard({
 
                 {/* Selected Date Summary & Horizon Notice */}
                 <div className="mel-calendar-selected-summary">
-                  <div className="flex items-center gap-2">
-                    <Calendar className="w-4 h-4 text-[#CE7F20] shrink-0" aria-hidden="true" />
-                    <span className="font-semibold text-(--foreground)">
-                      {t.selectedDatePrefix} <strong className="font-extrabold text-(--foreground)">{formattedSelectedDateDisplay}</strong>
+                  <div className="mel-calendar-selected-date-box">
+                    <Calendar className="mel-calendar-selected-date-icon" aria-hidden="true" />
+                    <span className="mel-calendar-selected-date-text">
+                      {t.selectedDatePrefix} <strong className="mel-calendar-selected-date-strong">{formattedSelectedDateDisplay}</strong>
                     </span>
                   </div>
                   {daysDifferenceFromToday > 0 && (
-                    <span className="text-[11px] font-bold text-(--muted-foreground)">
+                    <span className="mel-calendar-selected-days-ahead">
                       {daysDifferenceFromToday === 1
                         ? t.daysAheadTomorrow
                         : t.daysAheadFormat(daysDifferenceFromToday, Math.round(daysDifferenceFromToday / 30))}
@@ -879,12 +1055,12 @@ export default function BookingWizard({
 
                 {daysDifferenceFromToday > 60 && (
                   <div className="mel-calendar-advance-notice">
-                    <Info className="w-4 h-4 text-[#CE7F20] shrink-0 mt-0.5" aria-hidden="true" />
+                    <Info className="mel-calendar-advance-notice-icon" aria-hidden="true" />
                     <div>
-                      <p className="font-bold text-xs text-(--foreground)">
+                      <p className="mel-calendar-advance-notice-title">
                         {t.advanceNoticeTitle(daysDifferenceFromToday)}
                       </p>
-                      <p className="text-[11px] text-(--muted-foreground) mt-0.5 leading-relaxed">
+                      <p className="mel-calendar-advance-notice-desc">
                         {t.advanceNoticeDesc}
                       </p>
                     </div>
@@ -899,7 +1075,7 @@ export default function BookingWizard({
               selectedSlotStartTimeIso={
                 chosenAppointmentTimeSlot?.startDateTimeIso || null
               }
-              onSlotSelected={(slot) => setChosenAppointmentTimeSlot(slot)}
+              onSlotSelected={handleSlotSelect}
               serviceDurationMinutes={selectedAutomotiveService?.durationInMinutes}
               serviceName={selectedAutomotiveService?.name}
             />
@@ -912,21 +1088,21 @@ export default function BookingWizard({
             customerContactDetails={customerContactDetails}
             customerVehicleDetails={customerVehicleDetails}
             customerAdditionalNotes={customerAdditionalNotes}
-            onCustomerContactChange={(updatedFields) =>
-              setCustomerContactDetails((prev) => ({ ...prev, ...updatedFields }))
-            }
-            onCustomerVehicleChange={(updatedFields) =>
-              setCustomerVehicleDetails((prev) => ({ ...prev, ...updatedFields }))
-            }
+            onCustomerContactChange={handleCustomerContactChange}
+            onCustomerVehicleChange={handleCustomerVehicleChange}
             onCustomerNotesChange={(updatedNotes) =>
               setCustomerAdditionalNotes(updatedNotes)
+            }
+            highlightContactErrors={
+              validationErrorKind === 'contact' ||
+              (hasAttemptedStep3Validation && !isStep3Valid)
             }
           />
         )}
 
         {/* STEP 4: Review and Confirmation */}
         {currentWizardStep === 4 && (
-          <div className="space-y-4">
+          <div className="mel-review-wrapper">
             <div className="mel-review-header">
               <h3 className="mel-review-title">
                 {t.step4Title}
@@ -939,7 +1115,7 @@ export default function BookingWizard({
             <div className="mel-review-card">
               <div className="mel-review-row-top">
                 <span className="mel-review-label">{t.reviewServiceLabel}</span>
-                <span className="mel-review-value text-right">
+                <span className="mel-review-value mel-review-value-right">
                   {selectedAutomotiveService?.name}
                 </span>
               </div>
@@ -962,7 +1138,7 @@ export default function BookingWizard({
                     .filter(Boolean)
                     .join(' ')}
                   {customerVehicleDetails.licensePlateNumber && (
-                    <span className="mel-review-plate-badge ml-1.5">
+                    <span className="mel-review-plate-badge">
                       {customerVehicleDetails.licensePlateNumber}
                     </span>
                   )}
@@ -980,8 +1156,15 @@ export default function BookingWizard({
 
               <div className="mel-review-row">
                 <span className="mel-review-label">{t.reviewCustomerLabel}</span>
-                <span className="mel-review-value">
-                  {customerContactDetails.customerFullName} · {customerContactDetails.customerPhoneNumber}
+                <span className="mel-review-value mel-review-value-right">
+                  <span>
+                    {customerContactDetails.customerFullName} · {customerContactDetails.customerPhoneNumber}
+                  </span>
+                  {customerContactDetails.customerEmailAddress && (
+                    <span className="mel-review-customer-email">
+                      {customerContactDetails.customerEmailAddress}
+                    </span>
+                  )}
                 </span>
               </div>
 
@@ -1006,49 +1189,77 @@ export default function BookingWizard({
         )}
       </div>
 
-      {/* Navigation Footer Controls */}
-      <footer className="mel-wizard-footer">
-        {currentWizardStep > 1 ? (
-          <button
-            type="button"
-            onClick={handleReturnToPreviousStep}
-            disabled={isSubmittingAppointment}
-            className="mel-wizard-back-btn"
-          >
-            <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-            <span>{t.backBtn}</span>
-          </button>
-        ) : (
-          <div aria-hidden="true" />
-        )}
-
-        {currentWizardStep < 4 ? (
-          <button
-            type="button"
-            onClick={handleAdvanceToNextStep}
-            className="mel-wizard-next-btn"
-          >
-            <span>{t.nextBtn}</span>
-            <ChevronRight className="w-4 h-4" aria-hidden="true" />
-          </button>
-        ) : (
-          <button
-            type="button"
-            onClick={handleFinalBookingSubmission}
-            disabled={isSubmittingAppointment}
-            className="mel-wizard-submit-btn"
-          >
-            {isSubmittingAppointment ? (
-              <>
-                <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
-                <span>{t.reservingBtn}</span>
-              </>
+      {/* Navigation Footer Controls: Rendered directly or portaled into modal footer section */}
+      {(() => {
+        const footerControls = (
+          <>
+            {currentWizardStep > 1 ? (
+              <button
+                type="button"
+                onClick={handleReturnToPreviousStep}
+                disabled={isSubmittingAppointment}
+                className="mel-wizard-back-btn"
+              >
+                <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+                <span>{t.backBtn}</span>
+              </button>
+            ) : isModal && onClose ? (
+              <button
+                type="button"
+                onClick={onClose}
+                className="mel-wizard-back-btn"
+              >
+                <span>{t.btnClose || 'Isara'}</span>
+              </button>
             ) : (
-              <span>{t.confirmBtn}</span>
+              <div aria-hidden="true" />
             )}
-          </button>
-        )}
-      </footer>
+
+            {currentWizardStep < 4 ? (
+              <button
+                type="button"
+                onClick={handleAdvanceToNextStep}
+                disabled={isNextButtonDisabled}
+                aria-disabled={isNextButtonDisabled}
+                className="mel-wizard-next-btn"
+              >
+                <span>{t.nextBtn}</span>
+                <ChevronRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={handleFinalBookingSubmission}
+                disabled={isSubmittingAppointment}
+                className="mel-wizard-submit-btn"
+              >
+                {isSubmittingAppointment ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+                    <span>{t.reservingBtn}</span>
+                  </>
+                ) : (
+                  <span>{t.confirmBtn}</span>
+                )}
+              </button>
+            )}
+          </>
+        );
+
+        if (footerContainer) {
+          return createPortal(footerControls, footerContainer);
+        }
+
+        if (isModal) {
+          return null;
+        }
+
+        return (
+          <footer className="mel-wizard-footer">
+            {footerControls}
+          </footer>
+        );
+      })()}
     </div>
   );
 }

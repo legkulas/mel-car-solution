@@ -58,6 +58,7 @@ export default function LanguageSelector({
       document.addEventListener('mousedown', handleClickOutside);
       window.addEventListener('scroll', handleScroll, { passive: true });
     }
+
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
       window.removeEventListener('scroll', handleScroll);
@@ -112,7 +113,7 @@ export default function LanguageSelector({
     <div
       ref={dropdownRef}
       onKeyDown={handleKeyDown}
-      className={`relative z-60 inline-block text-left ${className}`}
+      className={`mel-lang-selector-root relative z-60 inline-block text-left ${className}`}
     >
       {/* Trigger Button */}
       <button
@@ -132,20 +133,20 @@ export default function LanguageSelector({
             setFocusedIndex(currentIndex >= 0 ? currentIndex : 0);
           }
         }}
-        className="group inline-flex items-center gap-1.5 h-7 px-2.5 rounded-md text-xs font-semibold tracking-wide transition-all duration-200 border border-black/10 dark:border-white/15 bg-white/75 dark:bg-zinc-800/80 hover:bg-white dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-100 shadow-xs hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 cursor-pointer"
+        className="mel-lang-selector-trigger group inline-flex items-center gap-1.5 h-7 px-2.5 rounded-md text-xs font-semibold tracking-wide transition-all duration-200 border border-black/10 dark:border-white/15 bg-white/75 dark:bg-zinc-800/80 hover:bg-white dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-100 shadow-xs hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 cursor-pointer"
       >
         <Globe
-          className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0 transition-transform group-hover:rotate-12"
+          className="mel-lang-selector-icon w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0 transition-transform group-hover:rotate-12"
           aria-hidden="true"
         />
-        <span className="font-bold tracking-wider">{activeOption.code}</span>
+        <span className="mel-lang-selector-code font-bold tracking-wider">{activeOption.code}</span>
         {!compact && (
-          <span className="hidden sm:inline opacity-75 font-normal text-[11px]">
+          <span className="mel-lang-selector-name hidden sm:inline opacity-75 font-normal text-2xs">
             · {activeOption.name}
           </span>
         )}
         <ChevronDown
-          className={`w-3.5 h-3.5 opacity-60 transition-transform duration-200 ${
+          className={`mel-lang-selector-chevron w-3.5 h-3.5 opacity-60 transition-transform duration-200 ${
             isOpen ? 'rotate-180 opacity-100' : ''
           }`}
           aria-hidden="true"
@@ -159,9 +160,9 @@ export default function LanguageSelector({
           role="listbox"
           aria-labelledby="mel-language-selector-trigger"
           tabIndex={-1}
-          className="absolute left-0 mt-1.5 w-48 rounded-lg py-1 shadow-2xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 z-70 text-xs focus:outline-none animate-in fade-in zoom-in-95 duration-150"
+          className="mel-lang-selector-menu absolute left-0 mt-1.5 w-48 rounded-lg py-1 shadow-2xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 z-70 text-xs focus:outline-none animate-in fade-in zoom-in-95 duration-150"
         >
-          <div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-400 border-b border-zinc-100 dark:border-zinc-800">
+          <div className="mel-lang-selector-header px-2.5 py-1 text-3xs font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-400 border-b border-zinc-100 dark:border-zinc-800">
             {c.language}
           </div>
           {AVAILABLE_LANGUAGES.map((option, index) => {
@@ -177,15 +178,15 @@ export default function LanguageSelector({
                 aria-selected={isSelected}
                 tabIndex={0}
                 onClick={() => handleSelectLanguage(option.code)}
-                className={`w-full flex items-center justify-between px-2.5 py-2 text-left transition-colors cursor-pointer ${
+                className={`mel-lang-selector-option w-full flex items-center justify-between px-2.5 py-2 text-left transition-colors cursor-pointer ${
                   isSelected
                     ? 'bg-amber-500/10 text-amber-900 dark:text-amber-200 font-semibold'
                     : 'text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                 } focus-visible:outline-none focus-visible:bg-amber-500/15`}
               >
-                <div className="flex items-center gap-2">
+                <div className="mel-lang-selector-item-content flex items-center gap-2">
                   <span
-                    className={`inline-flex items-center justify-center w-6 h-5 rounded text-[10px] font-extrabold tracking-wide uppercase ${
+                    className={`mel-lang-selector-badge inline-flex items-center justify-center w-6 h-5 rounded text-3xs font-extrabold tracking-wide uppercase ${
                       isSelected
                         ? 'bg-amber-600 text-white shadow-xs'
                         : 'bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-200'
@@ -193,9 +194,9 @@ export default function LanguageSelector({
                   >
                     {option.code}
                   </span>
-                  <div>
+                  <div className="mel-lang-selector-text-group">
                     <span className="block font-medium">{option.name}</span>
-                    <span className="block text-[10px] opacity-70">
+                    <span className="block text-3xs opacity-70">
                       {option.description}
                     </span>
                   </div>
@@ -203,7 +204,7 @@ export default function LanguageSelector({
 
                 {isSelected && (
                   <Check
-                    className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 ml-1"
+                    className="mel-lang-selector-check-icon w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 ml-1"
                     aria-hidden="true"
                   />
                 )}

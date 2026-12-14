@@ -34,7 +34,8 @@
   }
 
   .mel-wizard-section-header {
-    @apply text-center max-w-xl mx-auto mb-6;
+    @apply text-center w-full max-w-none mx-auto mb-6;
+    width: 100%;
   }
 
   .mel-wizard-section-badge {
@@ -84,10 +85,24 @@
     @apply flex items-center gap-3;
   }
 
+  .mel-footer-brand-title-group {
+    @apply flex flex-col;
+  }
+
+  .mel-footer-services-col,
+  .mel-footer-vehicles-col,
+  .mel-footer-contact-col {
+    @apply space-y-0;
+  }
+
   .mel-footer-brand-logo-frame {
     @apply relative w-10 h-10 rounded-xl overflow-hidden shrink-0;
     border: 1px solid var(--footer-border);
     background-color: rgba(0, 0, 0, 0.25);
+  }
+
+  .mel-footer-brand-logo-img {
+    @apply object-cover;
   }
   [data-theme="theme-light"] .mel-footer-brand-logo-frame {
     background-color: var(--color-white);
@@ -99,7 +114,7 @@
   }
 
   .mel-footer-brand-subtitle {
-    @apply text-[11px] font-semibold;
+    @apply text-2xs font-semibold;
     color: var(--primary);
   }
 
@@ -109,7 +124,7 @@
   }
 
   .mel-footer-why-list {
-    @apply mt-3 space-y-1.5 text-[11px] font-medium opacity-90;
+    @apply mt-3 space-y-1.5 text-2xs font-medium opacity-90;
     color: var(--footer-text);
   }
 
@@ -148,7 +163,7 @@
   }
 
   .mel-footer-tags-wrapper {
-    @apply flex flex-wrap gap-1.5 text-[10px] font-bold;
+    @apply flex flex-wrap gap-1.5 text-3xs font-bold;
   }
 
   .mel-footer-vehicle-tag {
@@ -199,6 +214,10 @@
     @apply flex items-start gap-1.5;
   }
 
+  .mel-footer-info-row-start .mel-footer-info-icon {
+    @apply mt-0.5;
+  }
+
   .mel-footer-info-icon {
     @apply w-3.5 h-3.5 shrink-0;
     color: var(--primary);
@@ -218,19 +237,19 @@
   }
 
   .mel-footer-payment-badge {
-    @apply inline-block text-[10px] font-bold px-2 py-0.5 rounded border;
+    @apply inline-block text-3xs font-bold px-2 py-0.5 rounded border;
     background-color: var(--accent);
     color: var(--accent-foreground);
     border-color: var(--border);
   }
 
   .mel-footer-bottom-bar {
-    @apply flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] opacity-75;
+    @apply flex flex-col sm:flex-row items-center justify-between gap-3 text-2xs opacity-75;
     color: var(--footer-text);
   }
 
   .mel-footer-copyright {
-    @apply text-[11px] opacity-75;
+    @apply text-2xs opacity-75;
     color: var(--footer-text);
   }
 

@@ -96,11 +96,11 @@ export default function CopyPhoneNumberButton({
       >
         {hasCopied ? (
           <>
-            <Check className="w-3.5 h-3.5 text-white" aria-hidden="true" />
-            <span>{c.copied}</span>
+            <Check className="mel-copy-badge-icon w-3.5 h-3.5 text-white" aria-hidden="true" />
+            <span className="mel-copy-badge-text">{c.copied}</span>
           </>
         ) : (
-          <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+          <Copy className="mel-copy-badge-icon w-3.5 h-3.5" aria-hidden="true" />
         )}
         <span className="sr-only" role="status" aria-live="polite">
           {hasCopied ? c.copiedAria(phoneNumber) : ''}
@@ -127,9 +127,9 @@ export default function CopyPhoneNumberButton({
       className={`mel-copy-icon-btn ${sizeClass} ${variantClass} ${className}`}
     >
       {hasCopied ? (
-        <Check className="w-3.5 h-3.5" aria-hidden="true" />
+        <Check className="mel-copy-icon w-3.5 h-3.5" aria-hidden="true" />
       ) : (
-        <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+        <Copy className="mel-copy-icon w-3.5 h-3.5" aria-hidden="true" />
       )}
 
       {/* Floating confirmation badge */}

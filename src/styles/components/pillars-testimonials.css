@@ -73,7 +73,7 @@
   }
 
   .mel-pillar-badge {
-    @apply text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md inline-block mb-1 border transition-interactive;
+    @apply text-3xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-md inline-block mb-1 border transition-interactive;
     background-color: var(--badge-bg);
     color: var(--badge-text);
     border-color: var(--badge-border);
@@ -102,7 +102,7 @@
   }
 
   .mel-pillar-check-item {
-    @apply flex items-center gap-1.5 text-[11px] font-medium transition-interactive;
+    @apply flex items-center gap-1.5 text-2xs font-medium transition-interactive;
     color: var(--foreground);
   }
 
@@ -164,7 +164,7 @@
   }
 
   .mel-stats-badge {
-    @apply text-[11px] font-bold px-2 py-0.5 rounded-md border transition-interactive;
+    @apply text-2xs font-bold px-2 py-0.5 rounded-md border transition-interactive;
     background-color: var(--badge-bg);
     color: var(--badge-text);
     border-color: var(--badge-border);
@@ -184,7 +184,7 @@
   }
 
   .mel-stats-sublabel {
-    @apply text-[11px] sm:text-xs mt-1 leading-snug;
+    @apply text-2xs sm:text-xs mt-1 leading-snug;
     color: var(--muted-foreground);
   }
 }

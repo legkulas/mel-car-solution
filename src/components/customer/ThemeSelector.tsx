@@ -10,7 +10,7 @@
  * and theme-switching mechanisms are introduced.
  */
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useSyncExternalStore } from 'react';
 import { Palette, ChevronDown, Check } from 'lucide-react';
 import { AVAILABLE_THEMES, DEFAULT_THEME_ID, ThemeOption } from '@/types/theme';
 import { useLanguage } from '@/context/LanguageContext';
@@ -24,6 +24,58 @@ export interface ThemeSelectorProps {
   className?: string;
 }
 
+function subscribeTheme(callback: () => void): () => void {
+  if (typeof window === 'undefined') {
+    return () => {};
+  }
+
+  window.addEventListener('storage', callback);
+  window.addEventListener('mel-theme-change', callback);
+
+  return () => {
+    window.removeEventListener('storage', callback);
+    window.removeEventListener('mel-theme-change', callback);
+  };
+}
+
+function getThemeSnapshot(): string {
+  if (typeof window === 'undefined') {
+    return DEFAULT_THEME_ID;
+  }
+
+  try {
+    let storedTheme = localStorage.getItem('mel-theme');
+
+    if (storedTheme === 'theme-2' || storedTheme === 'mel-coal-prussian') {
+      storedTheme = 'theme-light';
+    } else if (storedTheme === 'theme-4' || storedTheme === 'mel-vintage') {
+      storedTheme = 'theme-dark';
+    }
+
+    let activeAttr = document.documentElement.getAttribute('data-theme');
+
+    if (activeAttr === 'theme-2' || activeAttr === 'mel-coal-prussian') {
+      activeAttr = 'theme-light';
+    } else if (activeAttr === 'theme-4' || activeAttr === 'mel-vintage') {
+      activeAttr = 'theme-dark';
+    }
+
+    const resolved = storedTheme || activeAttr;
+
+    if (resolved && AVAILABLE_THEMES.some((t) => t.id === resolved)) {
+      return resolved;
+    }
+  } catch {
+    // localStorage may be unavailable or disabled
+  }
+
+  return DEFAULT_THEME_ID;
+}
+
+function getThemeServerSnapshot(): string {
+  return DEFAULT_THEME_ID;
+}
+
 export default function ThemeSelector({
   activeThemeId = DEFAULT_THEME_ID,
   onThemeSelect,
@@ -31,52 +83,22 @@ export default function ThemeSelector({
 }: ThemeSelectorProps) {
   const { translations } = useLanguage();
   const c = translations.common;
-  const [internalThemeId, setInternalThemeId] = useState<string | null>(null);
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
-  // Synchronize from client storage after mount to ensure 100% hydration matching
+  const syncedTheme = useSyncExternalStore(
+    subscribeTheme,
+    getThemeSnapshot,
+    getThemeServerSnapshot
+  );
+
+  // Synchronize HTML data-theme attribute whenever theme changes
   useEffect(() => {
-    try {
-      let storedTheme = localStorage.getItem('mel-theme');
-      // Graceful automatic migration for legacy theme keys
-      if (storedTheme === 'theme-2' || storedTheme === 'mel-coal-prussian') {
-        storedTheme = 'theme-light';
-        localStorage.setItem('mel-theme', 'theme-light');
-      } else if (storedTheme === 'theme-4' || storedTheme === 'mel-vintage') {
-        storedTheme = 'theme-dark';
-        localStorage.setItem('mel-theme', 'theme-dark');
-      }
-      let activeAttr = document.documentElement.getAttribute('data-theme');
-      if (activeAttr === 'theme-2' || activeAttr === 'mel-coal-prussian') {
-        activeAttr = 'theme-light';
-      } else if (activeAttr === 'theme-4' || activeAttr === 'mel-vintage') {
-        activeAttr = 'theme-dark';
-      }
-      const resolved = storedTheme || activeAttr;
-      if (resolved && AVAILABLE_THEMES.some((t) => t.id === resolved)) {
-        setInternalThemeId(resolved);
-        document.documentElement.setAttribute('data-theme', resolved);
-      }
-    } catch {
-      // localStorage may be unavailable or disabled
-    }
+    document.documentElement.setAttribute('data-theme', syncedTheme);
+  }, [syncedTheme]);
 
-    const handleThemeChange = (e: Event) => {
-      const customEvent = e as CustomEvent<{ themeId: string }>;
-      if (customEvent.detail?.themeId) {
-        setInternalThemeId(customEvent.detail.themeId);
-      }
-    };
-
-    window.addEventListener('mel-theme-change', handleThemeChange);
-    return () => {
-      window.removeEventListener('mel-theme-change', handleThemeChange);
-    };
-  }, []);
-
-  const currentThemeId = internalThemeId ?? activeThemeId;
+  const currentThemeId = activeThemeId !== DEFAULT_THEME_ID ? activeThemeId : syncedTheme;
 
   // Identify active theme from registry
   const activeTheme: ThemeOption =
@@ -120,21 +142,24 @@ export default function ThemeSelector({
   }, [isOpen]);
 
   const handleSelectOption = (themeId: string) => {
-    setInternalThemeId(themeId);
     if (typeof document !== 'undefined') {
       document.documentElement.setAttribute('data-theme', themeId);
+
       try {
         localStorage.setItem('mel-theme', themeId);
       } catch {
         // Handle private browsing or restricted quota
       }
+
       window.dispatchEvent(
         new CustomEvent('mel-theme-change', { detail: { themeId } })
       );
     }
+
     if (onThemeSelect) {
       onThemeSelect(themeId);
     }
+
     setIsOpen(false);
   };
 
@@ -178,7 +203,7 @@ export default function ThemeSelector({
         }`}
       >
         <div className="mel-theme-selector-menu-header">
-          <span className="text-[11px] font-extrabold uppercase tracking-wider text-(--muted-foreground)">
+          <span className="mel-theme-selector-header-title text-2xs font-extrabold uppercase tracking-wider text-(--muted-foreground)">
             {c.selectTheme}
           </span>
         </div>
@@ -265,7 +290,7 @@ export default function ThemeSelector({
                       className="mel-theme-selector-check"
                       aria-label={c.activeSelection}
                     >
-                      <Check className="w-3 h-3 stroke-3" aria-hidden="true" />
+                      <Check className="mel-theme-selector-check-icon w-3 h-3 stroke-3" aria-hidden="true" />
                     </span>
                   )}
                 </div>
@@ -274,7 +299,7 @@ export default function ThemeSelector({
           </div>
 
           <div className="mel-theme-selector-menu-footer">
-            <span className="text-[10px] text-(--muted-foreground) font-medium">
+            <span className="mel-theme-selector-footer-note text-3xs text-(--muted-foreground) font-medium">
               {c.contrastVerified}
             </span>
           </div>

@@ -92,6 +92,14 @@ This repository maintains 4 dedicated personas to design, build, secure, and ver
    - Service imagery must authentically portray Filipino automotive technicians performing the specific repair or maintenance procedure in a clean, professional auto shop.
    - Never use generic stock car exterior photos for service cards.
    - Every service image must provide a rich, descriptive `imageAlt` accessibility attribute detailing the technician's action, equipment, and vehicle component.
+7. **Code Block Spacing & Explicit Bracing Standard**:
+   - Always place explicit curly braces `{ ... }` on conditional and control statements — never use compressed single-line `if (...) return;` statements.
+   - Separate distinct logical blocks (e.g., early return guards, `try...catch` blocks, side-effect triggers, sequential operations) with blank lines for vertical breathing room and readability.
+8. **Semantic, Purpose-Driven Class Names**:
+   - Whenever creating components, elements, or markup with a class attribute, assign a semantic, purpose-driven class name (e.g., `user-profile-card`, `payment-summary-box`, `booking-summary-panel`, `customer-contact-group`) instead of generic or placeholder names (e.g., `box`, `wrapper1`, `temp`, `container2`).
+   - Follow this rule strictly as part of your workflow and coding standards across all TSX components and stylesheet definitions.
+
+
 
 ---
 

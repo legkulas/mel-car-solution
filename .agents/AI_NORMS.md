@@ -308,6 +308,49 @@ To maintain clean, readable JSX templates and reusable, semantic styling across 
      5. **Flexbox & Overflow Shorthands**: Use modern standard shorthands `shrink` / `shrink-0` and `grow` / `grow-0` instead of deprecated `flex-shrink` and `flex-grow`; use `text-ellipsis` instead of `overflow-ellipsis`.
    - **Linting & CI Guardrail**: Any pull request or component update triggering `tailwindcss(suggestCanonicalClasses)` must be refactored to its canonical equivalent prior to deployment.
 
+9. **Mandatory Semantic, Purpose-Driven Class Naming** (Jasmin & Jennifer):
+   - Whenever creating components, elements, or markup with a class attribute, assign a semantic, purpose-driven class name (e.g., `user-profile-card`, `payment-summary-box`, `booking-summary-panel`, `customer-contact-group`) instead of generic or placeholder names (e.g., `box`, `wrapper1`, `temp`, `container2`).
+   - Strictly avoid generic placeholders such as `wrapper`, `box`, `item1`, `div2`, `content-area-temp`, or ambiguous numbering.
+   - Every class name must communicate the exact functional role, domain purpose, or structural intent of the element within the automotive scheduling system.
+
+---
+
+### 2.7 Code Block Spacing & Explicit Bracing Standard (Jennifer & Jeanelle)
+To ensure long-term codebase maintainability, visual clarity, and error prevention, all TypeScript, JavaScript, and React source code must adhere to clean block spacing and explicit bracing:
+
+1. **Explicit Curly Braces for Control Statements**:
+   - Single-line compressed statements (e.g., `if (condition) return;` or `if (cond) doSomething();`) are strictly prohibited.
+   - Always format conditional guards with multi-line explicit blocks and braces:
+     ```typescript
+     // PREFERRED:
+     if (newLang !== 'EN' && newLang !== 'TL') {
+       return;
+     }
+
+     // AVOID:
+     if (newLang !== 'EN' && newLang !== 'TL') return;
+     ```
+
+2. **Vertical Breathing Room Between Code Blocks**:
+   - Separate distinct operations (early return guards, `try...catch` blocks, secondary `if` checks, state updates, external event dispatches) with blank lines.
+   - Example:
+     ```typescript
+     if (newLang !== 'EN' && newLang !== 'TL') {
+       return;
+     }
+
+     try {
+       localStorage.setItem('mel-language', newLang);
+     } catch {
+       // ignore storage errors
+     }
+
+     if (typeof window !== 'undefined') {
+       window.dispatchEvent(new Event('mel-language-change'));
+     }
+     ```
+
+
 ---
 
 ### 2.7 Authentic Service Visual Assets & Accessibility Standards (Jasmin & Jennifer)

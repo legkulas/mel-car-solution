@@ -38,13 +38,34 @@ export default function ServiceShowcase({ onSelectService }: ServiceShowcaseProp
   const [activeTab, setActiveTab] = useState<CategoryFilter>('all');
 
   const filteredServices = CATALOG_AUTOMOTIVE_SERVICES.filter((svc) => {
-    if (activeTab === 'all') return true;
-    if (activeTab === 'engine') return svc.id.includes('engine') || svc.id.includes('tune');
-    if (activeTab === 'maintenance') return svc.id.includes('oil') || svc.id.includes('pms') || svc.id.includes('clutch');
-    if (activeTab === 'brakes') return svc.id.includes('brake');
-    if (activeTab === 'chassis') return svc.id.includes('underchassis') || svc.id.includes('eps');
-    if (activeTab === 'electronics') return svc.id.includes('scan') || svc.id.includes('ecu') || svc.id.includes('electrical');
-    if (activeTab === 'body') return svc.id.includes('painting');
+    if (activeTab === 'all') {
+      return true;
+    }
+
+    if (activeTab === 'engine') {
+      return svc.id.includes('engine') || svc.id.includes('tune');
+    }
+
+    if (activeTab === 'maintenance') {
+      return svc.id.includes('oil') || svc.id.includes('pms') || svc.id.includes('clutch');
+    }
+
+    if (activeTab === 'brakes') {
+      return svc.id.includes('brake');
+    }
+
+    if (activeTab === 'chassis') {
+      return svc.id.includes('underchassis') || svc.id.includes('eps');
+    }
+
+    if (activeTab === 'electronics') {
+      return svc.id.includes('scan') || svc.id.includes('ecu') || svc.id.includes('electrical');
+    }
+
+    if (activeTab === 'body') {
+      return svc.id.includes('painting');
+    }
+
     return true;
   });
 
@@ -145,23 +166,23 @@ export default function ServiceShowcase({ onSelectService }: ServiceShowcaseProp
               <div className="mel-showcase-card-highlights">
                 {service.idealForContext && (
                   <div className="mel-showcase-card-highlight-item">
-                    <Car className="w-3.5 h-3.5 text-[#CE7F20] shrink-0 mt-0.5" aria-hidden="true" />
-                    <span className="text-[11px] leading-snug">
+                    <Car className="w-3.5 h-3.5 text-brand-primary shrink-0 mt-0.5" aria-hidden="true" />
+                    <span className="mel-showcase-highlight-text text-2xs leading-snug">
                       <strong>Para sa:</strong> {service.idealForContext}
                     </span>
                   </div>
                 )}
                 {service.mileageInterval && (
                   <div className="mel-showcase-card-highlight-item-center">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#607938] shrink-0" aria-hidden="true" />
-                    <span className="text-[11px]">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-brand-green shrink-0" aria-hidden="true" />
+                    <span className="mel-showcase-highlight-text text-2xs">
                       <strong>Interval:</strong> {service.mileageInterval}
                     </span>
                   </div>
                 )}
                 <div className="mel-showcase-card-highlight-item-center">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#607938] shrink-0" aria-hidden="true" />
-                  <span className="text-[11px] font-medium">Walang downpayment · Pay after service</span>
+                  <ShieldCheck className="w-3.5 h-3.5 text-brand-green shrink-0" aria-hidden="true" />
+                  <span className="mel-showcase-highlight-text text-2xs font-medium">Walang downpayment · Pay after service</span>
                 </div>
               </div>
 

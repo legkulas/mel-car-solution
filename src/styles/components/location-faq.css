@@ -105,12 +105,12 @@
   }
 
   .mel-location-info-note {
-    @apply text-[11px] font-bold;
+    @apply text-2xs font-bold;
     color: var(--primary);
   }
 
   .mel-location-info-subtext {
-    @apply text-[11px] font-medium opacity-80;
+    @apply text-2xs font-medium opacity-80;
     color: var(--muted-foreground);
   }
 
@@ -160,7 +160,7 @@
   }
 
   .mel-location-quick-badge {
-    @apply inline-block text-[11px] font-extrabold uppercase tracking-wider;
+    @apply inline-block text-2xs font-extrabold uppercase tracking-wider;
     color: var(--primary);
   }
 
@@ -239,7 +239,7 @@
   }
 
   .mel-location-map-badge {
-    @apply text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded border shrink-0;
+    @apply text-3xs font-black uppercase tracking-wider px-2 py-0.5 rounded border shrink-0;
     background-color: var(--badge-bg);
     color: var(--badge-text);
     border-color: var(--badge-border);
@@ -261,7 +261,7 @@
   }
 
   .mel-location-map-actions-hint {
-    @apply text-[11px] font-medium flex items-center gap-1;
+    @apply text-2xs font-medium flex items-center gap-1;
     color: var(--muted-foreground);
   }
 

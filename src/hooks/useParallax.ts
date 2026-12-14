@@ -75,6 +75,7 @@ export function useParallax<T extends HTMLElement = HTMLDivElement>(
     }
 
     const targetElement = elementRef.current;
+
     if (!targetElement) {
       return;
     }

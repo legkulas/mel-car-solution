@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
 import { ArrowRight, Calendar } from 'lucide-react';
 import { useParallax } from '@/hooks/useParallax';
 import { useLanguage } from '@/context/LanguageContext';
@@ -38,18 +37,16 @@ export default function MelHero({ onOpenBookingModal }: MelHeroProps = {}) {
             playsInline
             preload="auto"
             poster="/images/services/kuya-mel-obd2-diagnostics.webp"
-            className="absolute inset-0 w-full h-full object-cover object-center"
+            className="mel-hero-video absolute inset-0 w-full h-full object-cover object-center"
             aria-hidden="true"
           >
             <source src="/videos/kuya-mel-obd2-loop.mp4" type="video/mp4" />
             {/* Fallback image if HTML5 video is unsupported */}
-            <Image
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
               src="/images/services/kuya-mel-obd2-diagnostics.webp"
               alt="Kuya Mel, authentic Filipino automotive mechanic, operating a digital OBD-II diagnostic scanner in his auto shop"
-              fill
-              sizes="100vw"
-              priority
-              className="object-cover object-center"
+              className="mel-hero-fallback-img absolute inset-0 w-full h-full object-cover object-center"
             />
           </video>
           {/* Dark High-Contrast Gradient Overlay Inspired by Mel */}
@@ -85,9 +82,9 @@ export default function MelHero({ onOpenBookingModal }: MelHeroProps = {}) {
               }}
               className="mel-hero-cta-primary"
             >
-              <Calendar className="w-4 h-4" aria-hidden="true" />
+              <Calendar className="mel-hero-cta-icon w-4 h-4" aria-hidden="true" />
               <span>{translations.hero.ctaBook}</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <ArrowRight className="mel-hero-cta-arrow w-4 h-4" aria-hidden="true" />
             </a>
           </div>
         </div>

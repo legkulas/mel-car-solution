@@ -248,6 +248,7 @@ export default function ServiceSelector({
         return CATALOG_AUTOMOTIVE_SERVICES;
     }
   }, [activeCategory]);
+
   function renderServiceCategoryIcon(serviceIdentifier: string) {
     const iconBaseClasses = 'w-5 h-5 shrink-0';
     switch (serviceIdentifier) {
@@ -305,39 +306,39 @@ export default function ServiceSelector({
               onServiceSelectionChange(scanService);
             }
           }}
-          className={`mb-5 p-4 sm:p-5 rounded-2xl border-2 cursor-pointer transition-all ${
+          className={`mel-service-intent-card mb-5 p-4 sm:p-5 rounded-2xl border-2 cursor-pointer transition-all ${
             isScanSelected
-              ? 'bg-amber-500/10 border-[#CE7F20] shadow-sm ring-2 ring-[#CE7F20]/30'
-              : 'bg-[var(--surface-alt)] border-[var(--border)] hover:border-[#CE7F20]/60 hover:bg-[var(--surface)]'
+              ? 'bg-amber-500/10 border-brand-primary shadow-sm ring-2 ring-brand-primary/30'
+              : 'bg-(--surface-alt) border-(--border) hover:border-brand-primary/60 hover:bg-(--surface)'
           }`}
         >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-start gap-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-500/15 flex items-center justify-center shrink-0 mt-0.5 text-[#CE7F20]">
+          <div className="mel-service-intent-body flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="mel-service-intent-main flex items-start gap-3">
+              <div className="mel-service-intent-icon-frame w-10 h-10 rounded-xl bg-amber-500/15 flex items-center justify-center shrink-0 mt-0.5 text-brand-primary">
                 <Sparkles className="w-5 h-5" aria-hidden="true" />
               </div>
-              <div>
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-[#CE7F20]">
+              <div className="mel-service-intent-text-group">
+                <div className="mel-service-intent-badge-row flex items-center gap-2 flex-wrap">
+                  <span className="mel-service-intent-badge text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-brand-primary">
                     {t.intentBadge}
                   </span>
-                  <span className="text-xs text-[var(--muted-foreground)]">{t.intentAudit}</span>
+                  <span className="mel-service-intent-audit text-xs text-(--muted-foreground)">{t.intentAudit}</span>
                 </div>
-                <h4 className="font-bold text-base text-[var(--foreground)] mt-1">
+                <h4 className="mel-service-intent-title font-bold text-base text-(--foreground) mt-1">
                   {t.intentTitle}
                 </h4>
-                <p className="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
+                <p className="mel-service-intent-desc text-xs sm:text-sm text-(--muted-foreground) mt-0.5">
                   {t.intentDesc}
                 </p>
               </div>
             </div>
-            <div className="flex sm:flex-col items-center sm:items-end justify-between shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-[var(--border)]">
-              <span className="text-base sm:text-lg font-extrabold text-[#CE7F20]">{t.estPrefix} ₱750</span>
+            <div className="mel-service-intent-action-col flex sm:flex-col items-center sm:items-end justify-between shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-(--border)">
+              <span className="mel-service-intent-price text-base sm:text-lg font-extrabold text-brand-primary">{t.estPrefix} ₱750</span>
               <span
-                className={`text-xs font-semibold px-3 py-1 rounded-full ${
+                className={`mel-service-intent-status text-xs font-semibold px-3 py-1 rounded-full ${
                   isScanSelected
-                    ? 'bg-[#CE7F20] text-white'
-                    : 'bg-[var(--surface)] border border-[var(--border)] text-[var(--foreground)]'
+                    ? 'bg-brand-primary text-white'
+                    : 'bg-(--surface) border border-(--border) text-(--foreground)'
                 }`}
               >
                 {isScanSelected ? t.intentSelected : t.intentSelect}
@@ -348,9 +349,9 @@ export default function ServiceSelector({
       )}
 
       {/* Category Intent Tabs */}
-      <div className="mb-4">
+      <div className="mel-service-tabs-wrapper mb-4">
         <div
-          className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none"
+          className="mel-service-tabs-list flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none"
           role="tablist"
           aria-label={t.tabsAria}
         >
@@ -363,10 +364,10 @@ export default function ServiceSelector({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveCategory(tab.id)}
-                className={`min-h-11 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 shrink-0 ${
+                className={`mel-service-tab-btn min-h-11 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 shrink-0 ${
                   isActive
-                    ? 'bg-[#CE7F20] text-white shadow-sm'
-                    : 'bg-[var(--surface-alt)] text-[var(--foreground)] border border-[var(--border)] hover:bg-[var(--surface)]'
+                    ? 'bg-brand-primary text-white shadow-sm'
+                    : 'bg-(--surface-alt) text-(--foreground) border border-(--border) hover:bg-(--surface)'
                 }`}
               >
                 {tab.label}
@@ -379,8 +380,8 @@ export default function ServiceSelector({
       {/* Reminder if currently selected service is in another category */}
       {currentlySelectedServiceId &&
         !filteredServices.some((s) => s.id === currentlySelectedServiceId) && (
-          <div className="mb-3 px-3.5 py-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs flex items-center justify-between">
-            <span className="text-[var(--foreground)]">
+          <div className="mel-service-category-notice mb-3 px-3.5 py-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs flex items-center justify-between">
+            <span className="mel-service-notice-text text-[var(--foreground)]">
               {t.selectedNotice}{' '}
               <strong>
                 {CATALOG_AUTOMOTIVE_SERVICES.find((s) => s.id === currentlySelectedServiceId)?.name}
@@ -389,7 +390,7 @@ export default function ServiceSelector({
             <button
               type="button"
               onClick={() => setActiveCategory('all')}
-              className="font-bold text-[#CE7F20] hover:underline shrink-0 ml-2"
+              className="mel-service-notice-show-all font-bold text-[#CE7F20] hover:underline shrink-0 ml-2"
             >
               {t.showAll}
             </button>
@@ -426,7 +427,7 @@ export default function ServiceSelector({
             >
               {/* Category Pill and Check Indicator */}
               <div className="mel-service-option-header">
-                <div className="flex items-center gap-2">
+                <div className="mel-service-option-badge-wrap flex items-center gap-2">
                   <div
                     className="mel-service-icon-box"
                     aria-hidden="true"

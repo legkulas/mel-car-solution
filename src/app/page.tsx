@@ -11,7 +11,6 @@ import BookingModal from '@/components/customer/BookingModal';
 import WhyChooseUs from '@/components/customer/WhyChooseUs';
 import WorkshopLocationSection from '@/components/customer/WorkshopLocationSection';
 import ScrollProgressBar from '@/components/customer/ScrollProgressBar';
-import ScrollReveal from '@/components/customer/ScrollReveal';
 import ScrollToTopButton from '@/components/customer/ScrollToTopButton';
 import SmoothScrollManager from '@/components/customer/SmoothScrollManager';
 import CopyPhoneNumberButton from '@/components/customer/CopyPhoneNumberButton';
@@ -64,11 +63,16 @@ export default function Home() {
     };
 
     if (typeof window !== 'undefined' && window.location.hash === '#booking-wizard') {
-      setIsBookingModalOpen(true);
+      queueMicrotask(() => {
+        setIsBookingModalOpen(true);
+      });
     }
 
     window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+
+    return () => {
+      window.removeEventListener('hashchange', handleHashChange);
+    };
   }, []);
 
   return (
@@ -117,10 +121,10 @@ export default function Home() {
                     alt="Mel Gives Car Solution emblem"
                     fill
                     sizes="40px"
-                    className="object-cover"
+                    className="mel-footer-brand-logo-img"
                   />
                 </div>
-                <div>
+                <div className="mel-footer-brand-title-group">
                   <span className="mel-footer-brand-title">
                     Mel Gives Car Solution
                   </span>
@@ -143,7 +147,7 @@ export default function Home() {
             </div>
 
             {/* Col 2: Services Quick Links */}
-            <div>
+            <div className="mel-footer-services-col">
               <h3 className="mel-footer-heading">
                 {f.servicesHeading}
               </h3>
@@ -161,7 +165,7 @@ export default function Home() {
             </div>
 
             {/* Col 3: Popular Philippine Vehicles */}
-            <div>
+            <div className="mel-footer-vehicles-col">
               <h3 className="mel-footer-heading">
                 {f.vehiclesHeading}
               </h3>
@@ -179,7 +183,7 @@ export default function Home() {
             </div>
 
             {/* Col 4: Contact & Hours */}
-            <div>
+            <div className="mel-footer-contact-col">
               <h3 className="mel-footer-heading">
                 {f.contactHeading}
               </h3>
@@ -222,7 +226,7 @@ export default function Home() {
                   <span>{f.hoursText}</span>
                 </p>
                 <p className="mel-footer-info-row-start">
-                  <MapPin className="mel-footer-info-icon mt-0.5" aria-hidden="true" />
+                  <MapPin className="mel-footer-info-icon" aria-hidden="true" />
                   <span>{f.addressText}</span>
                 </p>
                 <div className="mel-footer-payment-wrapper">
@@ -256,6 +260,7 @@ export default function Home() {
         onClose={handleCloseBookingModal}
         initialServiceId={selectedServiceId}
         initialStep={modalInitialStep}
+        size="xl"
       />
 
       {/* 14. Floating Scroll-to-Top Button */}

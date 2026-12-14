@@ -30,6 +30,7 @@ interface VehicleFormProps {
     updatedFields: Partial<CustomerVehicleInformation>
   ) => void;
   onCustomerNotesChange: (updatedNotesText: string) => void;
+  highlightContactErrors?: boolean;
 }
 
 const POPULAR_PHILIPPINE_MAKES = [
@@ -52,6 +53,7 @@ export default function VehicleForm({
   onCustomerContactChange,
   onCustomerVehicleChange,
   onCustomerNotesChange,
+  highlightContactErrors = false,
 }: VehicleFormProps) {
   const { translations } = useLanguage();
   const t = translations.vehicleForm;
@@ -59,8 +61,34 @@ export default function VehicleForm({
   const currentCalendarYear = new Date().getFullYear();
   const [showOptionalDetails, setShowOptionalDetails] = useState(false);
 
+  const isNameInvalid = Boolean(
+    highlightContactErrors &&
+      (!customerContactDetails.customerFullName ||
+        !customerContactDetails.customerFullName.trim())
+  );
+
+  const isPhoneInvalid = Boolean(
+    highlightContactErrors &&
+      (!customerContactDetails.customerPhoneNumber ||
+        !customerContactDetails.customerPhoneNumber.trim())
+  );
+
+  const isEmailValid = (email?: string): boolean => {
+    if (!email) {
+      return false;
+    }
+
+    const trimmed = email.trim();
+    return trimmed.length > 0 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed);
+  };
+
+  const isEmailInvalid = Boolean(
+    highlightContactErrors &&
+      !isEmailValid(customerContactDetails.customerEmailAddress)
+  );
+
   return (
-    <div className="space-y-5">
+    <div className="mel-vehicle-form-root space-y-5">
       {/* 1. Core Essentials (Name & Mobile) */}
       <fieldset className="mel-form-fieldset">
         <legend className="mel-form-legend">
@@ -71,13 +99,13 @@ export default function VehicleForm({
           {t.customerHint}
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <div>
+        <div className="mel-form-row customer-contact-row grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div className="mel-form-field customer-name-field">
             <label
               htmlFor="customer-full-name-input"
               className="mel-form-label"
             >
-              {t.nameLabel} <span className="text-red-600" aria-hidden="true">*</span>
+              {t.nameLabel} <span className="mel-form-required-star text-red-600" aria-hidden="true">*</span>
             </label>
             <input
               id="customer-full-name-input"
@@ -85,24 +113,32 @@ export default function VehicleForm({
               type="text"
               required
               aria-required="true"
+              aria-invalid={isNameInvalid}
               autoComplete="name"
               placeholder={t.namePlaceholder}
               value={customerContactDetails.customerFullName}
-              onChange={(changeEvent) =>
+              onChange={(changeEvent) => {
                 onCustomerContactChange({
                   customerFullName: changeEvent.target.value,
-                })
-              }
-              className="mel-form-input"
+                });
+              }}
+              onBlur={(blurEvent) => {
+                onCustomerContactChange({
+                  customerFullName: blurEvent.target.value.trim(),
+                });
+              }}
+              className={`mel-form-input ${
+                isNameInvalid ? 'mel-form-input-error' : ''
+              }`}
             />
           </div>
 
-          <div>
+          <div className="mel-form-field customer-phone-field">
             <label
               htmlFor="customer-phone-number-input"
               className="mel-form-label"
             >
-              {t.phoneLabel} <span className="text-red-600" aria-hidden="true">*</span>
+              {t.phoneLabel} <span className="mel-form-required-star text-red-600" aria-hidden="true">*</span>
             </label>
             <input
               id="customer-phone-number-input"
@@ -110,15 +146,56 @@ export default function VehicleForm({
               type="tel"
               required
               aria-required="true"
+              aria-invalid={isPhoneInvalid}
               autoComplete="tel"
               placeholder="0917 123 4567"
               value={customerContactDetails.customerPhoneNumber}
-              onChange={(changeEvent) =>
+              onChange={(changeEvent) => {
                 onCustomerContactChange({
                   customerPhoneNumber: changeEvent.target.value,
-                })
-              }
-              className="mel-form-input"
+                });
+              }}
+              onBlur={(blurEvent) => {
+                onCustomerContactChange({
+                  customerPhoneNumber: blurEvent.target.value.trim(),
+                });
+              }}
+              className={`mel-form-input ${
+                isPhoneInvalid ? 'mel-form-input-error' : ''
+              }`}
+            />
+          </div>
+
+          <div className="mel-form-field customer-email-field sm:col-span-2">
+            <label
+              htmlFor="customer-email-address-input"
+              className="mel-form-label"
+            >
+              {t.emailLabel} <span className="mel-form-required-star text-red-600" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="customer-email-address-input"
+              name="customerEmailAddress"
+              type="email"
+              required
+              aria-required="true"
+              aria-invalid={isEmailInvalid}
+              autoComplete="email"
+              placeholder={t.emailPlaceholder || 'name@example.com'}
+              value={customerContactDetails.customerEmailAddress || ''}
+              onChange={(changeEvent) => {
+                onCustomerContactChange({
+                  customerEmailAddress: changeEvent.target.value,
+                });
+              }}
+              onBlur={(blurEvent) => {
+                onCustomerContactChange({
+                  customerEmailAddress: blurEvent.target.value.trim(),
+                });
+              }}
+              className={`mel-form-input customer-email-input ${
+                isEmailInvalid ? 'mel-form-input-error' : ''
+              }`}
             />
           </div>
         </div>
@@ -132,8 +209,8 @@ export default function VehicleForm({
         </legend>
 
         {/* 1-Tap Quick Make Suggestions */}
-        <div>
-          <span className="block text-xs font-semibold text-gray-700 mb-1.5 flex items-center gap-1">
+        <div className="mel-form-make-picker-wrapper">
+          <span className="mel-form-make-picker-label block text-xs font-semibold text-gray-700 mb-1.5 flex items-center gap-1">
             <Sparkles className="w-3 h-3 text-amber-500" aria-hidden="true" />
             {t.makePickerLabel}
           </span>
@@ -160,13 +237,13 @@ export default function VehicleForm({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-3">
-          <div>
+        <div className="mel-form-row grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-3">
+          <div className="mel-form-field">
             <label
               htmlFor="vehicle-manufacturer-make-input"
               className="mel-form-label"
             >
-              {t.makeLabel} <span className="text-red-600" aria-hidden="true">*</span>
+              {t.makeLabel} <span className="mel-form-required-star text-red-600" aria-hidden="true">*</span>
             </label>
             <input
               id="vehicle-manufacturer-make-input"
@@ -185,7 +262,7 @@ export default function VehicleForm({
             />
           </div>
 
-          <div>
+          <div className="mel-form-field">
             <label
               htmlFor="vehicle-model-name-input"
               className="mel-form-label"
@@ -210,13 +287,13 @@ export default function VehicleForm({
       </fieldset>
 
       {/* 3. Optional Accordion (Plate Number, Model Year, Mileage, Notes) */}
-      <div className="rounded-2xl border border-(--border) bg-(--surface) overflow-hidden shadow-xs">
+      <div className="mel-form-accordion rounded-2xl border border-(--border) bg-(--surface) overflow-hidden shadow-xs">
         <button
           type="button"
           onClick={() => setShowOptionalDetails((prev) => !prev)}
-          className="w-full px-4 py-3 min-h-11 flex items-center justify-between text-left text-xs font-bold text-(--foreground) hover:bg-(--surface-alt) transition-interactive"
+          className="mel-form-accordion-toggle w-full px-4 py-3 min-h-11 flex items-center justify-between text-left text-xs font-bold text-(--foreground) hover:bg-(--surface-alt) transition-interactive"
         >
-          <span className="flex items-center gap-2">
+          <span className="mel-form-accordion-title flex items-center gap-2">
             <PlusCircle className="w-4 h-4 text-[#CE7F20]" aria-hidden="true" />
             <span>{t.optionalToggle}</span>
           </span>
@@ -228,9 +305,9 @@ export default function VehicleForm({
         </button>
 
         {showOptionalDetails && (
-          <div className="p-4 pt-1 border-t border-(--border) space-y-4">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2">
-              <div>
+          <div className="mel-form-accordion-body p-4 pt-1 border-t border-(--border) space-y-4">
+            <div className="mel-form-row grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2">
+              <div className="mel-form-field">
                 <label
                   htmlFor="vehicle-license-plate-input"
                   className="mel-form-label"
@@ -252,7 +329,7 @@ export default function VehicleForm({
                 />
               </div>
 
-              <div>
+              <div className="mel-form-field">
                 <label
                   htmlFor="vehicle-model-year-input"
                   className="mel-form-label"
@@ -277,7 +354,7 @@ export default function VehicleForm({
                 />
               </div>
 
-              <div>
+              <div className="mel-form-field">
                 <label
                   htmlFor="vehicle-odometer-input"
                   className="mel-form-label"
@@ -301,7 +378,7 @@ export default function VehicleForm({
               </div>
             </div>
 
-            <div className="space-y-1.5">
+            <div className="mel-form-field space-y-1.5">
               <label
                 htmlFor="customer-symptoms-notes-textarea"
                 className="mel-form-label flex items-center gap-1.5"

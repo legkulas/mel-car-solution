@@ -75,6 +75,10 @@
     white-space: nowrap;
   }
 
+  .mel-wizard-step-badge-wrapper {
+    @apply text-right;
+  }
+
   .mel-wizard-progress-bar {
     height: 0.5rem;
     border-radius: 9999px;
@@ -208,19 +212,28 @@
     transition: var(--transition-interactive);
   }
 
-  .mel-wizard-next-btn:hover {
+  .mel-wizard-next-btn:hover:not(:disabled):not([aria-disabled="true"]) {
     background-color: var(--primary-hover);
     transform: translateY(-2px) scale(1.03);
     box-shadow: 0 6px 16px -2px rgba(206, 127, 32, 0.35);
   }
 
-  .mel-wizard-next-btn:active {
+  .mel-wizard-next-btn:active:not(:disabled):not([aria-disabled="true"]) {
     transform: translateY(0) scale(0.98);
   }
 
-  .mel-wizard-next-btn:focus-visible {
+  .mel-wizard-next-btn:focus-visible:not(:disabled):not([aria-disabled="true"]) {
     outline: none;
     box-shadow: 0 0 0 3px var(--primary), 0 0 0 5px var(--surface);
+  }
+
+  .mel-wizard-next-btn:disabled,
+  .mel-wizard-next-btn[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+    transform: none;
+    box-shadow: none;
   }
 
   .mel-wizard-submit-btn {
@@ -341,6 +354,16 @@
     box-shadow: 0 0 0 2px rgba(206, 127, 32, 0.2);
   }
 
+  .mel-form-input-error {
+    border-color: #ef4444 !important;
+    box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2) !important;
+  }
+
+  .mel-form-input-error:focus {
+    border-color: #dc2626 !important;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.3) !important;
+  }
+
   .mel-form-label {
     display: block;
     font-size: 0.75rem;
@@ -351,7 +374,7 @@
 
   /* Booking Confirmation Screen */
   .mel-booking-confirmed-card {
-    @apply max-w-6xl mx-auto rounded-3xl p-6 sm:p-8 text-center space-y-5;
+    @apply max-w-xl mx-auto rounded-3xl p-6 sm:p-8 text-center space-y-5 shadow-xl;
     background-color: var(--surface);
     border: 2px solid var(--border);
   }
@@ -363,7 +386,7 @@
   }
 
   .mel-booking-confirmed-title {
-    @apply text-xl sm:text-2xl font-black tracking-tight;
+    @apply text-xl sm:text-2xl font-black tracking-tight mt-3;
     color: var(--foreground);
   }
 
@@ -385,6 +408,10 @@
   .mel-booking-confirmed-row-border {
     @apply flex justify-between items-center pt-3 text-xs;
     border-top: 1px solid var(--border);
+  }
+
+  .mel-booking-confirmed-row-border .mel-booking-confirmed-label {
+    @apply font-semibold;
   }
 
   .mel-booking-confirmed-label {
@@ -467,7 +494,7 @@
 
   /* Wizard Step Progress Label Variants */
   .mel-wizard-step-label {
-    @apply text-[10px] sm:text-xs block truncate font-semibold;
+    @apply text-3xs sm:text-xs block truncate font-semibold;
   }
 
   .mel-wizard-step-label-active {
@@ -524,7 +551,7 @@
   }
 
   .mel-wizard-date-weekday {
-    @apply uppercase text-[11px] font-semibold opacity-90;
+    @apply uppercase text-2xs font-semibold opacity-90;
   }
 
   .mel-wizard-date-day {
@@ -621,7 +648,7 @@
   }
 
   .mel-calendar-weekday {
-    @apply py-1 select-none text-[11px] sm:text-xs font-bold uppercase tracking-wider;
+    @apply py-1 select-none text-2xs sm:text-xs font-bold uppercase tracking-wider;
   }
 
   .mel-calendar-grid {
@@ -669,7 +696,7 @@
   }
 
   .mel-calendar-day-today-badge {
-    @apply text-[9px] font-black uppercase tracking-tight leading-none mt-0.5;
+    @apply text-micro font-black uppercase tracking-tight leading-none mt-0.5;
     color: var(--primary);
   }
 
@@ -739,8 +766,17 @@
     color: var(--foreground);
   }
 
+  .mel-review-value-right {
+    @apply text-right;
+  }
+
+  .mel-review-customer-email {
+    @apply block text-xs font-normal mt-0.5;
+    color: var(--muted-foreground);
+  }
+
   .mel-review-plate-badge {
-    @apply ml-1 px-1.5 py-0.5 rounded text-xs font-mono;
+    @apply ml-1.5 px-1.5 py-0.5 rounded text-xs font-mono;
     background-color: var(--surface);
     color: var(--foreground);
     border: 1px solid var(--border);
@@ -828,12 +864,35 @@
     color: var(--muted-foreground);
   }
 
+  .mel-slot-picker-container {
+    @apply space-y-3.5;
+  }
+
   .mel-slot-picker-grid {
     @apply grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3;
   }
 
+  .mel-slot-bay-lock-notice {
+    @apply flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold border;
+    background-color: var(--success-bg, #ecfdf5);
+    color: var(--success-text, #065f46);
+    border-color: var(--success-border, #a7f3d0);
+  }
+
+  .mel-slot-bay-lock-icon {
+    @apply w-4 h-4 shrink-0 text-emerald-700;
+  }
+
+  .mel-slot-bay-lock-text {
+    @apply font-semibold;
+  }
+
+  .mel-slot-btn-label {
+    @apply block text-sm font-semibold;
+  }
+
   .mel-slot-btn-status {
-    @apply text-[10px] font-medium mt-0.5;
+    @apply text-3xs font-medium mt-0.5;
   }
 
   /* Service Selector Classes */
@@ -881,7 +940,7 @@
   }
 
   .mel-service-category-badge {
-    @apply text-[11px] font-bold px-2 py-0.5 rounded-md tracking-tight;
+    @apply text-2xs font-bold px-2 py-0.5 rounded-md tracking-tight;
     background-color: var(--surface-alt);
     border: 1px solid var(--border);
     color: var(--foreground);
@@ -913,7 +972,7 @@
   }
 
   .mel-service-context-box {
-    @apply text-[11px] rounded-lg px-2 py-1 mt-2 font-medium;
+    @apply text-2xs rounded-lg px-2 py-1 mt-2 font-medium;
     background-color: var(--surface-alt);
     border: 1px solid var(--border);
     color: var(--foreground);
@@ -945,7 +1004,7 @@
   }
 
   .mel-form-micro-hint {
-    @apply text-[11px] mt-1;
+    @apply text-2xs mt-1;
     color: var(--muted-foreground);
   }
 
@@ -1015,13 +1074,21 @@
     transform: translateY(0) scale(1);
     will-change: transform, box-shadow;
   }
-  .mel-wizard-next-btn:hover {
+  .mel-wizard-next-btn:hover:not(:disabled):not([aria-disabled="true"]) {
     background-color: var(--primary-hover);
     transform: translateY(-2px) scale(1.03);
     box-shadow: 0 8px 20px -2px rgba(206, 127, 32, 0.35);
   }
-  .mel-wizard-next-btn:active {
+  .mel-wizard-next-btn:active:not(:disabled):not([aria-disabled="true"]) {
     transform: translateY(0) scale(0.98);
+  }
+  .mel-wizard-next-btn:disabled,
+  .mel-wizard-next-btn[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+    transform: none !important;
+    box-shadow: none !important;
   }
 
   .mel-wizard-submit-btn {
@@ -1058,7 +1125,18 @@
   }
 
   .mel-modal-backdrop {
-    @apply fixed inset-0 z-60 flex items-stretch justify-stretch p-0 overflow-hidden;
+    @apply fixed inset-0 z-60 overflow-y-auto;
+  }
+
+  .mel-modal-backdrop-floating {
+    @apply flex items-center justify-center p-3 sm:p-5 md:p-8;
+    background-color: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  .mel-modal-backdrop-fullscreen {
+    @apply flex items-stretch justify-stretch p-0 overflow-hidden;
     background-color: var(--background);
   }
 
@@ -1076,8 +1154,41 @@
   }
 
   .mel-modal-container {
-    @apply relative w-full h-screen h-dvh max-w-none max-h-none rounded-none shadow-none border-0 overflow-hidden flex flex-col;
+    @apply relative w-full rounded-2xl sm:rounded-3xl border shadow-2xl overflow-hidden flex flex-col my-auto transition-surface;
     background-color: var(--background);
+    border-color: var(--border);
+    max-height: calc(100dvh - 2rem);
+  }
+
+  @media (min-width: 640px) {
+    .mel-modal-container {
+      max-height: calc(100dvh - 3.5rem);
+    }
+  }
+
+  /* Modal Size Variants */
+  .mel-modal-size-sm {
+    @apply max-w-md;
+  }
+
+  .mel-modal-size-md {
+    @apply max-w-lg;
+  }
+
+  .mel-modal-size-lg {
+    @apply max-w-2xl;
+  }
+
+  .mel-modal-size-xl {
+    @apply max-w-4xl;
+  }
+
+  .mel-modal-size-2xl {
+    @apply max-w-5xl;
+  }
+
+  .mel-modal-size-full {
+    @apply max-w-none max-h-none h-screen h-dvh rounded-none border-0 shadow-none my-0;
   }
 
   .mel-modal-container-open {
@@ -1093,8 +1204,14 @@
     will-change: opacity, transform;
   }
 
+  .mel-modal-header {
+    @apply relative w-full border-b shrink-0 px-6 py-4 sm:px-8 sm:py-5 flex items-center justify-between transition-surface;
+    background-color: var(--background);
+    border-color: var(--border);
+  }
+
   .mel-modal-close-btn {
-    @apply fixed top-4 right-4 sm:top-6 sm:right-8 z-70 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full border transition-interactive cursor-pointer flex items-center justify-center gap-1 shadow-md;
+    @apply absolute top-4 right-4 sm:top-5 sm:right-6 z-30 w-9 h-9 sm:w-10 sm:h-10 p-0 rounded-full border transition-interactive cursor-pointer flex items-center justify-center shadow-xs;
     background-color: var(--surface-alt);
     color: var(--foreground);
     border-color: var(--border);
@@ -1103,28 +1220,71 @@
     background-color: var(--primary);
     color: var(--primary-foreground);
     border-color: var(--primary);
-    transform: scale(1.03);
+    transform: scale(1.05);
   }
   .mel-modal-close-btn:focus-visible {
     outline: none;
     box-shadow: 0 0 0 2px var(--primary);
   }
 
+  .mel-modal-close-btn svg,
+  .mel-modal-close-icon {
+    @apply w-5 h-5;
+  }
+
   .mel-modal-scroll-area {
-    @apply flex-1 overflow-y-auto px-4 py-8 sm:px-6 sm:py-10 md:px-8 w-full h-full;
+    @apply flex-1 overflow-y-auto w-full h-full flex flex-col;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+  }
+
+  .mel-modal-body,
+  .mel-modal-body-container {
+    @apply flex-1 shrink-0 w-full px-3 py-3 sm:px-6 sm:py-5 md:px-8 flex flex-col min-h-fit;
   }
 
   .mel-modal-content-wrapper {
-    @apply max-w-5xl mx-auto w-full pb-16;
+    @apply max-w-4xl mx-auto w-full flex-1 shrink-0 flex flex-col min-h-fit;
   }
 
   .mel-modal-section-header {
-    @apply pt-2 sm:pt-4 pb-6 sm:pb-8 text-center;
+    @apply pt-1 sm:pt-2 pb-2 sm:pb-3 text-center px-10 sm:px-16 w-full;
+    width: 100%;
   }
 
   /* Seamless integration for wizard card inside fullscreen modal */
   .mel-modal-container .mel-wizard-card {
-    @apply border-0 shadow-none px-0 w-full bg-transparent;
+    @apply border-0 shadow-none px-0 w-full bg-transparent flex-1 shrink-0 flex flex-col min-h-fit;
+  }
+
+  .mel-modal-container .mel-wizard-body {
+    @apply flex-1 shrink-0 pb-4 sm:pb-6 min-h-fit;
+  }
+
+  /* Modal Integrated Footer: Part of normal document flow at the bottom of content (no background or border) */
+  .mel-modal-container .mel-wizard-footer,
+  .mel-modal-wizard-footer {
+    @apply static w-full max-w-4xl mx-auto mt-auto shrink-0 border-0 px-4 sm:px-6 md:px-8 py-3.5 sm:py-4 flex items-center justify-between shadow-none transition-surface;
+    background-color: transparent;
+    border: none;
+    border-top: none;
+    position: static !important;
+    transform: none;
+  }
+
+  /* Legacy container fallback */
+  .mel-modal-footer,
+  .mel-modal-footer-section {
+    @apply w-full shrink-0 border-0 shadow-none rounded-b-2xl sm:rounded-b-3xl z-20 transition-surface;
+    background-color: transparent;
+    border: none;
+    border-top: none;
+  }
+
+  .mel-modal-footer:empty,
+  .mel-wizard-footer:empty {
+    display: none;
   }
 
   .mel-booking-btn-close {
@@ -1150,6 +1310,220 @@
       animation-duration: 800ms !important;
       transform: none !important;
     }
+  }
+
+  /* ==========================================================================
+     Booking Wizard 7-Day Quick Touch Strip & Calendar Sub-Elements
+     ========================================================================== */
+  .mel-wizard-progress-track {
+    @apply grid grid-cols-4 gap-2 list-none p-0 m-0;
+  }
+
+  .mel-wizard-progress-item {
+    @apply space-y-1;
+  }
+
+  .mel-booking-confirmed-badge {
+    @apply text-xs uppercase font-extrabold tracking-wider text-emerald-800 bg-emerald-100 px-3.5 py-1 rounded-full border border-emerald-300;
+  }
+
+  .mel-week-strip-wrapper {
+    @apply space-y-2;
+  }
+
+  .mel-week-strip-header {
+    @apply text-xs font-bold text-(--foreground) flex items-center gap-1.5;
+  }
+
+  .mel-week-strip-icon {
+    @apply w-3.5 h-3.5 text-[#CE7F20];
+  }
+
+  .mel-week-strip-grid {
+    @apply grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2;
+  }
+
+  .mel-week-strip-day-btn {
+    @apply p-2.5 rounded-xl border text-center transition-interactive min-h-11 flex flex-col items-center justify-center cursor-pointer;
+  }
+
+  .mel-week-strip-day-btn-selected {
+    @apply bg-brand-primary text-white border-brand-primary shadow-md ring-2 ring-brand-primary/30;
+  }
+
+  .mel-week-strip-day-btn-unselected {
+    @apply bg-(--surface) text-(--foreground) border-(--border) hover:bg-(--surface-alt);
+  }
+
+  .mel-week-strip-day-label {
+    @apply text-2xs font-bold;
+  }
+
+  .mel-week-strip-day-label-selected {
+    @apply text-white;
+  }
+
+  .mel-week-strip-day-label-unselected {
+    @apply text-brand-primary;
+  }
+
+  .mel-week-strip-day-number {
+    @apply text-base font-extrabold leading-tight;
+  }
+
+  .mel-week-strip-day-month {
+    @apply text-3xs;
+  }
+
+  .mel-week-strip-day-month-selected {
+    @apply text-white/90;
+  }
+
+  .mel-week-strip-day-month-unselected {
+    @apply text-(--muted-foreground);
+  }
+
+  .mel-calendar-toggle-wrapper {
+    @apply pt-2;
+  }
+
+  .mel-calendar-toggle-btn {
+    @apply w-full min-h-11 px-3.5 py-2.5 rounded-xl border-2 flex items-center justify-between gap-3 text-left transition-interactive cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2;
+    background-color: var(--surface);
+    border-color: var(--border);
+  }
+
+  .mel-calendar-toggle-btn:hover {
+    border-color: #CE7F20;
+    background-color: var(--surface-alt);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px -2px rgba(206, 127, 32, 0.15);
+  }
+
+  .mel-calendar-toggle-btn:active {
+    transform: translateY(0);
+  }
+
+  .mel-calendar-toggle-btn-expanded {
+    border-color: #CE7F20;
+    background-color: var(--surface-alt);
+    box-shadow: 0 0 0 1px #CE7F20;
+  }
+
+  .mel-calendar-toggle-main {
+    @apply flex items-center gap-3 min-w-0;
+  }
+
+  .mel-calendar-toggle-icon-frame {
+    @apply w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors;
+    background-color: rgba(206, 127, 32, 0.12);
+    color: #CE7F20;
+  }
+
+  .mel-calendar-toggle-btn:hover .mel-calendar-toggle-icon-frame,
+  .mel-calendar-toggle-btn-expanded .mel-calendar-toggle-icon-frame {
+    background-color: #CE7F20;
+    color: #FFFFFF;
+  }
+
+  .mel-calendar-toggle-icon {
+    @apply w-4 h-4;
+  }
+
+  .mel-calendar-toggle-text-group {
+    @apply flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-2 min-w-0;
+  }
+
+  .mel-calendar-toggle-title {
+    @apply text-xs sm:text-sm font-bold truncate;
+    color: var(--foreground);
+  }
+
+  .mel-calendar-toggle-badge {
+    @apply text-2xs font-bold px-2 py-0.5 rounded-full inline-flex items-center w-fit;
+    background-color: rgba(206, 127, 32, 0.12);
+    color: var(--color-brand-primary);
+  }
+
+  .mel-calendar-toggle-action {
+    @apply flex items-center gap-2 shrink-0;
+  }
+
+  .mel-calendar-toggle-action-text {
+    @apply text-xs font-bold hidden sm:inline-block;
+    color: var(--color-brand-primary);
+  }
+
+  .mel-calendar-toggle-chevron {
+    @apply w-4 h-4 text-brand-primary transition-transform duration-200 shrink-0;
+  }
+
+  .mel-calendar-toggle-chevron-expanded {
+    @apply rotate-180;
+  }
+
+  .mel-calendar-quick-label {
+    @apply text-xs font-bold text-(--muted-foreground) shrink-0 flex items-center gap-1 mr-1;
+  }
+
+  .mel-calendar-month-group {
+    @apply flex items-baseline gap-2;
+  }
+
+  .mel-calendar-month-title {
+    @apply text-sm sm:text-base font-extrabold text-(--foreground);
+  }
+
+  .mel-calendar-selected-date-box {
+    @apply flex items-center gap-2;
+  }
+
+  .mel-calendar-selected-date-icon {
+    @apply w-4 h-4 text-brand-primary shrink-0;
+  }
+
+  .mel-calendar-selected-date-text {
+    @apply font-semibold text-(--foreground);
+  }
+
+  .mel-calendar-selected-date-strong {
+    @apply font-extrabold text-(--foreground);
+  }
+
+  .mel-calendar-selected-days-ahead {
+    @apply text-2xs font-bold text-(--muted-foreground);
+  }
+
+  .mel-calendar-advance-notice-icon {
+    @apply w-4 h-4 text-brand-primary shrink-0 mt-0.5;
+  }
+
+  .mel-calendar-advance-notice-title {
+    @apply font-bold text-xs text-(--foreground);
+  }
+
+  .mel-calendar-advance-notice-desc {
+    @apply text-2xs text-(--muted-foreground) mt-0.5 leading-relaxed;
+  }
+
+  .mel-date-picker-step-wrapper {
+    @apply space-y-5;
+  }
+
+  .mel-date-picker-fieldset {
+    @apply border-0 p-0 m-0;
+  }
+
+  .mel-date-picker-legend {
+    @apply text-sm font-bold text-[#533416] mb-1 flex items-center gap-2;
+  }
+
+  .mel-date-picker-subtitle {
+    @apply text-xs text-gray-600 mb-3;
+  }
+
+  .mel-review-wrapper {
+    @apply space-y-4;
   }
 }
 

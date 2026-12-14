@@ -160,8 +160,14 @@ export default function MechanicDashboard() {
 
   const filteredAppointmentsList = scheduledAppointments.filter(
     (appointment) => {
-      if (appointment.dayBucket !== activeDayBucket) return false;
-      if (activeFilterTab === 'all') return true;
+      if (appointment.dayBucket !== activeDayBucket) {
+        return false;
+      }
+
+      if (activeFilterTab === 'all') {
+        return true;
+      }
+
       return appointment.currentStatus === activeFilterTab;
     }
   );
@@ -177,28 +183,28 @@ export default function MechanicDashboard() {
       case 'completed':
         return (
           <span className="mel-dashboard-badge mel-dashboard-badge-completed">
-            <CheckCircle className="w-3.5 h-3.5" aria-hidden="true" />
+            <CheckCircle className="mel-dashboard-badge-icon" aria-hidden="true" />
             <span>Completed</span>
           </span>
         );
       case 'in_progress':
         return (
           <span className="mel-dashboard-badge mel-dashboard-badge-in-progress">
-            <PlayCircle className="w-3.5 h-3.5" aria-hidden="true" />
+            <PlayCircle className="mel-dashboard-badge-icon" aria-hidden="true" />
             <span>Active In Bay</span>
           </span>
         );
       case 'cancelled':
         return (
           <span className="mel-dashboard-badge mel-dashboard-badge-cancelled">
-            <XCircle className="w-3.5 h-3.5" aria-hidden="true" />
+            <XCircle className="mel-dashboard-badge-icon" aria-hidden="true" />
             <span>Cancelled</span>
           </span>
         );
       default:
         return (
           <span className="mel-dashboard-badge mel-dashboard-badge-confirmed">
-            <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+            <Clock className="mel-dashboard-badge-icon" aria-hidden="true" />
             <span>Confirmed Slot</span>
           </span>
         );
@@ -223,7 +229,7 @@ export default function MechanicDashboard() {
               className="mel-dashboard-back-btn"
               aria-label="Navigate back to Customer Booking View"
             >
-              <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+              <ChevronLeft className="mel-dashboard-back-btn-icon" aria-hidden="true" />
             </Link>
 
             <div className="mel-dashboard-logo-box">
@@ -232,11 +238,11 @@ export default function MechanicDashboard() {
                 alt="Mel Gives Car Solution emblem"
                 fill
                 sizes="40px"
-                className="object-cover"
+                className="mel-dashboard-logo-img"
               />
             </div>
 
-            <div>
+            <div className="mel-dashboard-brand-text">
               <h1 className="mel-dashboard-title">
                 Mel&apos;s Workshop Dashboard
               </h1>
@@ -246,27 +252,27 @@ export default function MechanicDashboard() {
 
           <div className="mel-dashboard-header-actions">
             <ThemeSelector />
-            <div className="flex items-center gap-1.5">
+            <div className="mel-dashboard-status-indicator-group">
               {garageStatus === 'open' && (
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
-                  <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
+                <span className="mel-dashboard-indicator-pill mel-dashboard-indicator-pill-open">
+                  <span className="mel-dashboard-indicator-dot" />
                   Bukas ang Garahe
                 </span>
               )}
               {garageStatus === 'lunch_pause' && (
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300">
-                  <PauseCircle className="w-3.5 h-3.5 text-amber-700" />
+                <span className="mel-dashboard-indicator-pill mel-dashboard-indicator-pill-pause">
+                  <PauseCircle className="mel-dashboard-indicator-icon-pause" />
                   Lunch Break (1-Hr Pause)
                 </span>
               )}
               {garageStatus === 'day_closed' && (
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-red-100 text-red-800 border border-red-300">
-                  <Power className="w-3.5 h-3.5 text-red-700" />
+                <span className="mel-dashboard-indicator-pill mel-dashboard-indicator-pill-closed">
+                  <Power className="mel-dashboard-indicator-icon-closed" />
                   Sarado Ngayong Araw
                 </span>
               )}
             </div>
-            <span className="mel-dashboard-date-badge hidden sm:inline-flex" suppressHydrationWarning>
+            <span className="mel-dashboard-date-badge" suppressHydrationWarning>
               {currentDateDisplayString}
             </span>
           </div>
@@ -276,25 +282,25 @@ export default function MechanicDashboard() {
       {/* Main Content Area */}
       <main id="main-content" role="main" className="mel-dashboard-main">
         {/* Garage Availability Controls (1-Tap Workshop Status) */}
-        <section aria-label="1-Tap Garage Status Controls" className="p-3.5 rounded-2xl border bg-(--surface) flex flex-wrap items-center justify-between gap-3 shadow-xs">
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-(--foreground) flex items-center gap-1.5">
-              <Calendar className="w-4 h-4 text-[#CE7F20]" aria-hidden="true" />
+        <section aria-label="1-Tap Garage Status Controls" className="mel-dashboard-garage-control">
+          <div className="mel-dashboard-garage-control-label-group">
+            <span className="mel-dashboard-garage-control-title">
+              <Calendar className="mel-dashboard-garage-control-icon" aria-hidden="true" />
               <span>Status ng Garahe ni Kuya Mel:</span>
             </span>
-            <span className="text-xs text-(--muted-foreground) hidden sm:inline">
+            <span className="mel-dashboard-garage-control-desc">
               (1-tap para i-pause ang online reservations)
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5 flex-wrap">
+          <div className="mel-dashboard-garage-control-btns">
             <button
               type="button"
               onClick={() => setGarageStatus('open')}
-              className={`px-3 py-1.5 text-xs font-bold rounded-xl border transition-interactive ${
+              className={`mel-dashboard-status-toggle-btn ${
                 garageStatus === 'open'
-                  ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
-                  : 'bg-(--surface) text-(--foreground) border-(--border) hover:bg-(--surface-alt)'
+                  ? 'mel-dashboard-status-toggle-btn-open'
+                  : 'mel-dashboard-status-toggle-btn-inactive'
               }`}
             >
               🟢 Bukas (Open)
@@ -302,10 +308,10 @@ export default function MechanicDashboard() {
             <button
               type="button"
               onClick={() => setGarageStatus('lunch_pause')}
-              className={`px-3 py-1.5 text-xs font-bold rounded-xl border transition-interactive ${
+              className={`mel-dashboard-status-toggle-btn ${
                 garageStatus === 'lunch_pause'
-                  ? 'bg-amber-600 text-white border-amber-600 shadow-xs'
-                  : 'bg-(--surface) text-(--foreground) border-(--border) hover:bg-(--surface-alt)'
+                  ? 'mel-dashboard-status-toggle-btn-pause'
+                  : 'mel-dashboard-status-toggle-btn-inactive'
               }`}
             >
               🥪 Lunch Break
@@ -313,10 +319,10 @@ export default function MechanicDashboard() {
             <button
               type="button"
               onClick={() => setGarageStatus('day_closed')}
-              className={`px-3 py-1.5 text-xs font-bold rounded-xl border transition-interactive ${
+              className={`mel-dashboard-status-toggle-btn ${
                 garageStatus === 'day_closed'
-                  ? 'bg-red-600 text-white border-red-600 shadow-xs'
-                  : 'bg-(--surface) text-(--foreground) border-(--border) hover:bg-(--surface-alt)'
+                  ? 'mel-dashboard-status-toggle-btn-closed'
+                  : 'mel-dashboard-status-toggle-btn-inactive'
               }`}
             >
               🛑 Sarado Muna
@@ -325,18 +331,18 @@ export default function MechanicDashboard() {
         </section>
 
         {/* Day Navigation Strip (Yesterday / Today / Tomorrow) */}
-        <section aria-label="Bay schedule day navigator" className="flex items-center gap-2 overflow-x-auto pb-1">
+        <section aria-label="Bay schedule day navigator" className="mel-dashboard-day-nav">
           <button
             type="button"
             onClick={() => setActiveDayBucket('yesterday')}
-            className={`px-4 py-2 min-h-11 rounded-xl text-xs font-bold inline-flex items-center gap-2 border transition-interactive shrink-0 ${
+            className={`mel-dashboard-day-nav-btn ${
               activeDayBucket === 'yesterday'
-                ? 'bg-[#533416] text-white border-[#533416] shadow-xs'
-                : 'bg-(--surface) text-(--foreground) border-(--border) hover:bg-(--surface-alt)'
+                ? 'mel-dashboard-day-nav-btn-active-yesterday'
+                : 'mel-dashboard-day-nav-btn-inactive'
             }`}
           >
             <span>Kahapon</span>
-            <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-white/20 font-extrabold">
+            <span className="mel-dashboard-day-nav-count-badge">
               {appointmentsByDayCount.yesterday}
             </span>
           </button>
@@ -344,14 +350,14 @@ export default function MechanicDashboard() {
           <button
             type="button"
             onClick={() => setActiveDayBucket('today')}
-            className={`px-4 py-2 min-h-11 rounded-xl text-xs font-bold inline-flex items-center gap-2 border transition-interactive shrink-0 ${
+            className={`mel-dashboard-day-nav-btn ${
               activeDayBucket === 'today'
-                ? 'bg-[#CE7F20] text-white border-[#CE7F20] shadow-xs'
-                : 'bg-(--surface) text-(--foreground) border-(--border) hover:bg-(--surface-alt)'
+                ? 'mel-dashboard-day-nav-btn-active-today'
+                : 'mel-dashboard-day-nav-btn-inactive'
             }`}
           >
             <span>🟢 NGAYON (Today)</span>
-            <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-white/20 font-extrabold">
+            <span className="mel-dashboard-day-nav-count-badge">
               {appointmentsByDayCount.today}
             </span>
           </button>
@@ -359,14 +365,14 @@ export default function MechanicDashboard() {
           <button
             type="button"
             onClick={() => setActiveDayBucket('tomorrow')}
-            className={`px-4 py-2 min-h-11 rounded-xl text-xs font-bold inline-flex items-center gap-2 border transition-interactive shrink-0 ${
+            className={`mel-dashboard-day-nav-btn ${
               activeDayBucket === 'tomorrow'
-                ? 'bg-[#533416] text-white border-[#533416] shadow-xs'
-                : 'bg-(--surface) text-(--foreground) border-(--border) hover:bg-(--surface-alt)'
+                ? 'mel-dashboard-day-nav-btn-active-tomorrow'
+                : 'mel-dashboard-day-nav-btn-inactive'
             }`}
           >
             <span>Bukas (Tomorrow)</span>
-            <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-white/20 font-extrabold">
+            <span className="mel-dashboard-day-nav-count-badge">
               {appointmentsByDayCount.tomorrow}
             </span>
           </button>
@@ -385,8 +391,8 @@ export default function MechanicDashboard() {
             </div>
 
             <div className="mel-dashboard-metric-card">
-              <span className="mel-dashboard-metric-label text-emerald-600">Completed</span>
-              <p className="mel-dashboard-metric-value text-emerald-600">
+              <span className="mel-dashboard-metric-label mel-dashboard-metric-emerald">Completed</span>
+              <p className="mel-dashboard-metric-value mel-dashboard-metric-emerald">
                 {
                   scheduledAppointments.filter(
                     (item) => item.currentStatus === 'completed'
@@ -396,8 +402,8 @@ export default function MechanicDashboard() {
             </div>
 
             <div className="mel-dashboard-metric-card">
-              <span className="mel-dashboard-metric-label text-[#CE7F20]">Active in Bay</span>
-              <p className="mel-dashboard-metric-value text-[#CE7F20]">
+              <span className="mel-dashboard-metric-label mel-dashboard-metric-brand">Active in Bay</span>
+              <p className="mel-dashboard-metric-value mel-dashboard-metric-brand">
                 {
                   scheduledAppointments.filter(
                     (item) => item.currentStatus === 'in_progress'
@@ -407,8 +413,8 @@ export default function MechanicDashboard() {
             </div>
 
             <div className="mel-dashboard-metric-card">
-              <span className="mel-dashboard-metric-label text-amber-600">Upcoming Queue</span>
-              <p className="mel-dashboard-metric-value text-amber-600">
+              <span className="mel-dashboard-metric-label mel-dashboard-metric-amber">Upcoming Queue</span>
+              <p className="mel-dashboard-metric-value mel-dashboard-metric-amber">
                 {
                   scheduledAppointments.filter(
                     (item) => item.currentStatus === 'confirmed'
@@ -458,13 +464,13 @@ export default function MechanicDashboard() {
             )}
           </div>
 
-          <div className="text-xs text-(--muted-foreground) font-semibold">
+          <div className="mel-dashboard-counter">
             {filteredAppointmentsList.length} sasakyan sa listahan
           </div>
         </section>
 
         {/* Chronological Daily Agenda */}
-        <section aria-labelledby="daily-agenda-heading" className="space-y-3">
+        <section aria-labelledby="daily-agenda-heading" className="mel-dashboard-agenda-section">
           <h2 id="daily-agenda-heading" className="mel-dashboard-section-heading">
             Today&apos;s Bay Schedule
           </h2>
@@ -488,7 +494,7 @@ export default function MechanicDashboard() {
                 >
                   <div className="mel-dashboard-card-top">
                     <div className="mel-dashboard-time-badge">
-                      <Clock className="w-4 h-4 text-[#CE7F20] shrink-0" aria-hidden="true" />
+                      <Clock className="mel-dashboard-time-icon" aria-hidden="true" />
                       <h3
                         id={appointmentHeadingId}
                         className="mel-dashboard-time-text"
@@ -496,11 +502,11 @@ export default function MechanicDashboard() {
                         {appointmentItem.formattedTimeWindow}
                       </h3>
                     </div>
-                    <div>{renderStatusBadge(appointmentItem.currentStatus)}</div>
+                    <div className="mel-dashboard-badge-wrap">{renderStatusBadge(appointmentItem.currentStatus)}</div>
                   </div>
 
                   <div className="mel-dashboard-detail-grid">
-                    <div>
+                    <div className="mel-dashboard-detail-col">
                       <span className="mel-dashboard-detail-label">
                         Customer
                       </span>
@@ -524,7 +530,7 @@ export default function MechanicDashboard() {
                       </a>
                     </div>
 
-                    <div>
+                    <div className="mel-dashboard-detail-col">
                       <span className="mel-dashboard-detail-label">
                         Vehicle Specification
                       </span>
@@ -536,7 +542,7 @@ export default function MechanicDashboard() {
                       </span>
                     </div>
 
-                    <div>
+                    <div className="mel-dashboard-detail-col">
                       <span className="mel-dashboard-detail-label">
                         Service Scope
                       </span>
@@ -567,7 +573,7 @@ export default function MechanicDashboard() {
                           }
                           className="mel-dashboard-action-btn-start"
                         >
-                          <PlayCircle className="w-4 h-4 mr-1.5 shrink-0" aria-hidden="true" />
+                          <PlayCircle className="mel-dashboard-action-btn-icon" aria-hidden="true" />
                           <span>I-pasok sa Garahe (Start)</span>
                         </button>
                       )}
@@ -583,7 +589,7 @@ export default function MechanicDashboard() {
                         }
                         className="mel-dashboard-action-btn-complete"
                       >
-                        <CheckCircle className="w-4 h-4 mr-1.5 shrink-0" aria-hidden="true" />
+                        <CheckCircle className="mel-dashboard-action-btn-icon" aria-hidden="true" />
                         <span>Tapos Na (Release Car)</span>
                       </button>
                     )}
@@ -591,19 +597,19 @@ export default function MechanicDashboard() {
                     {/* Direct Quick Customer Communication */}
                     <a
                       href={`tel:${appointmentItem.customerPhoneNumber}`}
-                      className="px-3.5 py-1.5 min-h-11 rounded-xl border text-xs font-bold inline-flex items-center justify-center bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100 transition-interactive"
+                      className="mel-dashboard-quick-call-btn"
                       aria-label={`Tawagan si ${appointmentItem.customerFullName}`}
                     >
-                      <Phone className="w-3.5 h-3.5 mr-1.5 shrink-0 text-emerald-700" aria-hidden="true" />
+                      <Phone className="mel-dashboard-quick-call-icon" aria-hidden="true" />
                       <span>Tawagan</span>
                     </a>
 
                     <a
                       href={`sms:${appointmentItem.customerPhoneNumber}?body=Magandang%20araw%20po%20mula%20sa%20Mel%20Gives%20Car%20Solution.%20Tungkol%20po%20sa%20inyong%20appointment%3A`}
-                      className="px-3.5 py-1.5 min-h-11 rounded-xl border text-xs font-bold inline-flex items-center justify-center bg-(--surface) text-(--foreground) border-(--border) hover:bg-(--surface-alt) transition-interactive"
+                      className="mel-dashboard-quick-sms-btn"
                       aria-label={`Mag-SMS kay ${appointmentItem.customerFullName}`}
                     >
-                      <MessageSquare className="w-3.5 h-3.5 mr-1.5 shrink-0 text-[#CE7F20]" aria-hidden="true" />
+                      <MessageSquare className="mel-dashboard-quick-sms-icon" aria-hidden="true" />
                       <span>Mag-SMS</span>
                     </a>
 
@@ -616,9 +622,9 @@ export default function MechanicDashboard() {
                             'cancelled'
                           )
                         }
-                        className="mel-dashboard-action-btn-cancel ml-auto"
+                        className="mel-dashboard-action-btn-cancel"
                       >
-                        <XCircle className="w-3.5 h-3.5 mr-1 shrink-0 text-red-600" aria-hidden="true" />
+                        <XCircle className="mel-dashboard-action-btn-cancel-icon" aria-hidden="true" />
                         <span>Kanselahin</span>
                       </button>
                     )}

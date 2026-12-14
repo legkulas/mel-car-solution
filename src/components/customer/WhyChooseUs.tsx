@@ -46,7 +46,7 @@ export default function WhyChooseUs() {
               animation="fade-up"
               className="mel-pillar-card group"
             >
-              <div>
+              <div className="mel-pillar-main">
                 <div className="mel-pillar-icon-box">
                   {PILLAR_ICONS[idx]}
                 </div>

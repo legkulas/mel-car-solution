@@ -41,10 +41,18 @@
     box-shadow: 0 0 0 2px var(--primary);
   }
 
+  .mel-dashboard-back-btn-icon {
+    @apply w-5 h-5 shrink-0;
+  }
+
   .mel-dashboard-logo-box {
     @apply relative w-8 h-8 rounded-lg overflow-hidden border shrink-0;
     border-color: var(--border);
     background-color: var(--color-black);
+  }
+
+  .mel-dashboard-logo-img {
+    @apply object-cover;
   }
 
   .mel-dashboard-title {
@@ -53,7 +61,7 @@
   }
 
   .mel-dashboard-subtitle {
-    @apply text-[11px];
+    @apply text-2xs;
     color: var(--muted-foreground);
   }
 
@@ -61,8 +69,40 @@
     @apply flex items-center gap-2;
   }
 
+  .mel-dashboard-status-indicator-group {
+    @apply flex items-center gap-1.5;
+  }
+
+  .mel-dashboard-indicator-pill {
+    @apply inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full border;
+  }
+
+  .mel-dashboard-indicator-pill-open {
+    @apply bg-emerald-100 text-emerald-800 border-emerald-300;
+  }
+
+  .mel-dashboard-indicator-pill-pause {
+    @apply bg-amber-100 text-amber-800 border-amber-300;
+  }
+
+  .mel-dashboard-indicator-pill-closed {
+    @apply bg-red-100 text-red-800 border-red-300;
+  }
+
+  .mel-dashboard-indicator-dot {
+    @apply w-2 h-2 rounded-full bg-emerald-600 animate-pulse;
+  }
+
+  .mel-dashboard-indicator-icon-pause {
+    @apply w-3.5 h-3.5 text-amber-700 shrink-0;
+  }
+
+  .mel-dashboard-indicator-icon-closed {
+    @apply w-3.5 h-3.5 text-red-700 shrink-0;
+  }
+
   .mel-dashboard-date-badge {
-    @apply text-xs font-semibold px-3 py-1 rounded-full whitespace-nowrap border;
+    @apply text-xs font-semibold px-3 py-1 rounded-full whitespace-nowrap border hidden sm:inline-flex;
     background-color: var(--primary-subtle, rgba(206, 127, 32, 0.12));
     color: var(--primary);
     border-color: var(--border);
@@ -70,6 +110,96 @@
 
   .mel-dashboard-main {
     @apply max-w-5xl mx-auto px-4 sm:px-6 pt-6 flex flex-col gap-6;
+  }
+
+  /* Garage Availability Controls */
+  .mel-dashboard-garage-control {
+    @apply p-3.5 rounded-2xl border flex flex-wrap items-center justify-between gap-3 shadow-xs;
+    background-color: var(--surface);
+    border-color: var(--border);
+  }
+
+  .mel-dashboard-garage-control-label-group {
+    @apply flex items-center gap-2;
+  }
+
+  .mel-dashboard-garage-control-title {
+    @apply text-xs font-bold flex items-center gap-1.5;
+    color: var(--foreground);
+  }
+
+  .mel-dashboard-garage-control-icon {
+    @apply w-4 h-4 shrink-0;
+    color: #CE7F20;
+  }
+
+  .mel-dashboard-garage-control-desc {
+    @apply text-xs hidden sm:inline;
+    color: var(--muted-foreground);
+  }
+
+  .mel-dashboard-garage-control-btns {
+    @apply flex items-center gap-1.5 flex-wrap;
+  }
+
+  .mel-dashboard-status-toggle-btn {
+    @apply px-3 py-1.5 text-xs font-bold rounded-xl border transition-interactive;
+  }
+
+  .mel-dashboard-status-toggle-btn-inactive {
+    @apply border;
+    background-color: var(--surface);
+    color: var(--foreground);
+    border-color: var(--border);
+  }
+
+  .mel-dashboard-status-toggle-btn-inactive:hover {
+    background-color: var(--surface-alt);
+  }
+
+  .mel-dashboard-status-toggle-btn-open {
+    @apply bg-emerald-600 text-white border-emerald-600 shadow-xs;
+  }
+
+  .mel-dashboard-status-toggle-btn-pause {
+    @apply bg-amber-600 text-white border-amber-600 shadow-xs;
+  }
+
+  .mel-dashboard-status-toggle-btn-closed {
+    @apply bg-red-600 text-white border-red-600 shadow-xs;
+  }
+
+  /* Day Navigation Strip */
+  .mel-dashboard-day-nav {
+    @apply flex items-center gap-2 overflow-x-auto pb-1;
+  }
+
+  .mel-dashboard-day-nav-btn {
+    @apply px-4 py-2 min-h-11 rounded-xl text-xs font-bold inline-flex items-center gap-2 border transition-interactive shrink-0;
+  }
+
+  .mel-dashboard-day-nav-btn-inactive {
+    @apply border;
+    background-color: var(--surface);
+    color: var(--foreground);
+    border-color: var(--border);
+  }
+
+  .mel-dashboard-day-nav-btn-inactive:hover {
+    background-color: var(--surface-alt);
+  }
+
+  .mel-dashboard-day-nav-btn-active-yesterday,
+  .mel-dashboard-day-nav-btn-active-tomorrow {
+    @apply bg-brand-brown text-white border-brand-brown shadow-xs;
+  }
+
+  .mel-dashboard-day-nav-btn-active-today {
+    @apply bg-brand-primary text-white border-brand-primary shadow-xs;
+  }
+
+  .mel-dashboard-day-nav-count-badge {
+    @apply px-1.5 py-0.5 rounded-full text-3xs bg-white/20 font-extrabold;
   }
 
   .mel-dashboard-metrics-grid {
@@ -87,6 +217,18 @@
     color: var(--muted-foreground);
   }
 
+  .mel-dashboard-metric-emerald {
+    @apply text-emerald-600;
+  }
+
+  .mel-dashboard-metric-brand {
+    color: #CE7F20;
+  }
+
+  .mel-dashboard-metric-amber {
+    @apply text-amber-600;
+  }
+
   .mel-dashboard-metric-value {
     @apply text-2xl font-extrabold mt-1;
     color: var(--foreground);
@@ -94,6 +236,11 @@
 
   .mel-dashboard-toolbar {
     @apply flex items-center justify-between gap-3 flex-wrap;
+  }
+
+  .mel-dashboard-counter {
+    @apply text-xs font-semibold;
+    color: var(--muted-foreground);
   }
 
   .mel-dashboard-tablist {
@@ -140,6 +287,10 @@
     color: var(--muted-foreground);
   }
 
+  .mel-dashboard-agenda-section {
+    @apply space-y-3;
+  }
+
   .mel-dashboard-empty-state {
     @apply text-center py-12 px-4 rounded-2xl border text-sm;
     background-color: var(--surface);
@@ -164,6 +315,11 @@
 
   .mel-dashboard-time-badge {
     @apply flex items-center gap-2;
+  }
+
+  .mel-dashboard-time-icon {
+    @apply w-4 h-4 shrink-0;
+    color: #CE7F20;
   }
 
   .mel-dashboard-time-text {
@@ -242,6 +398,10 @@
     box-shadow: 0 0 0 2px var(--primary);
   }
 
+  .mel-dashboard-action-btn-icon {
+    @apply w-4 h-4 mr-1.5 shrink-0;
+  }
+
   .mel-dashboard-action-btn-complete {
     @apply px-3.5 py-1.5 min-h-11 rounded-xl text-xs font-semibold inline-flex items-center justify-center cursor-pointer hover:opacity-90 focus:outline-none transition-interactive;
     background-color: var(--accent);
@@ -253,7 +413,7 @@
   }
 
   .mel-dashboard-action-btn-cancel {
-    @apply px-3.5 py-1.5 min-h-11 rounded-xl border text-xs font-semibold inline-flex items-center justify-center cursor-pointer focus:outline-none transition-interactive;
+    @apply px-3.5 py-1.5 min-h-11 rounded-xl border text-xs font-semibold inline-flex items-center justify-center cursor-pointer ml-auto focus:outline-none transition-interactive;
     border-color: var(--border);
     color: var(--muted-foreground);
     background-color: var(--surface);
@@ -269,9 +429,46 @@
     box-shadow: 0 0 0 2px var(--danger);
   }
 
+  .mel-dashboard-action-btn-cancel-icon {
+    @apply w-3.5 h-3.5 mr-1 shrink-0 text-red-600;
+  }
+
+  /* Quick Contact Actions */
+  .mel-dashboard-quick-call-btn {
+    @apply px-3.5 py-1.5 min-h-11 rounded-xl border text-xs font-bold inline-flex items-center justify-center bg-emerald-50 text-emerald-800 border-emerald-300 transition-interactive;
+  }
+
+  .mel-dashboard-quick-call-btn:hover {
+    @apply bg-emerald-100;
+  }
+
+  .mel-dashboard-quick-call-icon {
+    @apply w-3.5 h-3.5 mr-1.5 shrink-0 text-emerald-700;
+  }
+
+  .mel-dashboard-quick-sms-btn {
+    @apply px-3.5 py-1.5 min-h-11 rounded-xl border text-xs font-bold inline-flex items-center justify-center transition-interactive;
+    background-color: var(--surface);
+    color: var(--foreground);
+    border-color: var(--border);
+  }
+
+  .mel-dashboard-quick-sms-btn:hover {
+    background-color: var(--surface-alt);
+  }
+
+  .mel-dashboard-quick-sms-icon {
+    @apply w-3.5 h-3.5 mr-1.5 shrink-0;
+    color: #CE7F20;
+  }
+
   /* Status Badges */
   .mel-dashboard-badge {
     @apply inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full border;
+  }
+
+  .mel-dashboard-badge-icon {
+    @apply w-3.5 h-3.5 shrink-0;
   }
 
   .mel-dashboard-badge-completed {

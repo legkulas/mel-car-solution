@@ -13,7 +13,7 @@ interface OccupiedTimeInterval {
 }
 
 const DAILY_BUSINESS_OPENING_HOUR: number = 8;  // 8:00 AM
-const DAILY_BUSINESS_CLOSING_HOUR: number = 17; // 5:00 PM (17:00)
+const DAILY_BUSINESS_CLOSING_HOUR: number = 20; // 8:00 PM (20:00)
 
 /**
  * Checks whether a proposed candidate time range intersects with an occupied period.

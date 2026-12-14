@@ -99,10 +99,12 @@ export async function submitCustomerAppointmentBooking(
             `Database RLS Violation: Hindi ma-save ang customer dahil naka-lock ang Row Level Security sa Supabase nang walang INSERT policy para sa anon role. Pakipagana ang mga policy sa supabase-fix-rls.sql sa iyong Supabase SQL Editor, o idagdag ang SUPABASE_SERVICE_ROLE_KEY sa .env.`
           );
         }
+
         throw new Error(
           `Failed to register customer: ${customerRegistrationError.message}`
         );
       }
+
       customerDatabaseId = createdCustomerRecord.id;
     }
 
@@ -132,6 +134,7 @@ export async function submitCustomerAppointmentBooking(
           `Database RLS Violation: Hindi ma-save ang vehicle dahil naka-lock ang Row Level Security sa Supabase. Pakipagana ang supabase-fix-rls.sql sa Supabase SQL Editor.`
         );
       }
+
       throw new Error(
         `Failed to register vehicle: ${vehicleRegistrationError.message}`
       );

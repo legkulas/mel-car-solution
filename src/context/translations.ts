@@ -86,6 +86,8 @@ export interface TranslationsMap {
     nameLabel: string;
     namePlaceholder: string;
     phoneLabel: string;
+    emailLabel: string;
+    emailPlaceholder: string;
     vehicleLegend: string;
     makePickerLabel: string;
     makeLabel: string;
@@ -107,6 +109,9 @@ export interface TranslationsMap {
     upcomingWeekTitle: string;
     toggleCalendarHide: string;
     toggleCalendarShow: string;
+    toggleCalendarRangeHint: string;
+    toggleCalendarBrowseLabel: string;
+    toggleCalendarHideLabel: string;
     quickShortcutLabel: string;
     quickChips: {
       today: string;
@@ -212,6 +217,18 @@ export interface TranslationsMap {
     portalLogin: string;
     backToTop: string;
   };
+  notFound: {
+    badge: string;
+    title: string;
+    description: string;
+    possibleReasonsTitle: string;
+    reasons: string[];
+    actionHome: string;
+    actionBook: string;
+    actionBack: string;
+    needHelp: string;
+    callKuyaMel: string;
+  };
 }
 
 export const DICTIONARY: Record<SupportedLanguage, TranslationsMap> = {
@@ -303,6 +320,8 @@ export const DICTIONARY: Record<SupportedLanguage, TranslationsMap> = {
       nameLabel: 'Full Name / Nickname',
       namePlaceholder: 'e.g. John Doe',
       phoneLabel: 'Mobile Number (09XX...)',
+      emailLabel: 'Email Address',
+      emailPlaceholder: 'name@example.com',
       vehicleLegend: 'Vehicle Information',
       makePickerLabel: '1-Tap Choose Make:',
       makeLabel: 'Brand / Make',
@@ -322,8 +341,11 @@ export const DICTIONARY: Record<SupportedLanguage, TranslationsMap> = {
       stepPrefix: (current, total) => `Step ${current} of ${total}`,
       stepLabels: ['1. Service', '2. Schedule', '3. Vehicle', '4. Review'],
       upcomingWeekTitle: 'Choose a Day this Week (Next 7 Days):',
-      toggleCalendarHide: 'Hide full calendar ▲',
-      toggleCalendarShow: 'Select another month or future date (Up to 1 Year Ahead) ▼',
+      toggleCalendarHide: 'Hide full calendar',
+      toggleCalendarShow: 'Need a date beyond this week?',
+      toggleCalendarRangeHint: 'Up to 1 Year Ahead',
+      toggleCalendarBrowseLabel: 'Browse Calendar',
+      toggleCalendarHideLabel: 'Close',
       quickShortcutLabel: 'Quick Pick:',
       quickChips: {
         today: 'Today',
@@ -441,7 +463,7 @@ export const DICTIONARY: Record<SupportedLanguage, TranslationsMap> = {
       addressLabel: 'Address & Location',
       addressNote: '(Near Pacita Commercial Center, accessible via SLEX San Pedro or Susana Heights Exit)',
       hoursLabel: 'Operating Hours',
-      hoursDaily: 'Monday to Saturday: 8:00 AM – 5:00 PM',
+      hoursDaily: 'Monday to Saturday: 8:00 AM – 8:00 PM',
       hoursSunday: 'Sunday: Reserved for emergency fleet diagnostics',
       phoneLabel: "Kuya Mel's Direct Line",
       reassurance: 'Guaranteed zero queue-jumping with a confirmed online appointment.',
@@ -469,12 +491,28 @@ export const DICTIONARY: Record<SupportedLanguage, TranslationsMap> = {
       vehiclesHeading: 'Vehicles Serviced',
       vehiclesDesc: 'Specialized in popular passenger and commercial fleet models:',
       contactHeading: 'Contact Us',
-      hoursText: 'Monday–Saturday: 8:00 AM – 5:00 PM',
+      hoursText: 'Monday–Saturday: 8:00 AM – 8:00 PM',
       addressText: '8 Narra St., Pacita Complex 1, San Pedro, Laguna',
       paymentBadge: '💳 GCash · Maya · Bank Transfer · Cash',
       copyright: (year) => `© ${year} Mel Gives Car Solution. All rights reserved. Built for Filipino drivers.`,
       portalLogin: 'Mechanic Portal Login',
       backToTop: 'Back to Top ↑',
+    },
+    notFound: {
+      badge: '404 · Road Detour',
+      title: 'Looks like you took a wrong turn!',
+      description: 'The page or vehicle record you are looking for does not exist, has been moved, or the link has expired.',
+      possibleReasonsTitle: 'What might have happened:',
+      reasons: [
+        'The web address was mistyped or incomplete',
+        'The appointment schedule link has changed or expired',
+        'The requested workshop service section is under routine maintenance',
+      ],
+      actionHome: 'Back to Workshop Home',
+      actionBook: 'Book an Appointment',
+      actionBack: 'Go to Previous Page',
+      needHelp: 'Need immediate vehicle assistance or road guidance?',
+      callKuyaMel: 'Call Kuya Mel directly at',
     },
   },
   TL: {
@@ -565,6 +603,8 @@ export const DICTIONARY: Record<SupportedLanguage, TranslationsMap> = {
       nameLabel: 'Pangalan o Palayaw',
       namePlaceholder: 'hal. Kuya Juan',
       phoneLabel: 'Mobile Number (09XX...)',
+      emailLabel: 'Email Address',
+      emailPlaceholder: 'name@example.com',
       vehicleLegend: 'Sasakyan',
       makePickerLabel: '1-Tap Pili ng Brand:',
       makeLabel: 'Brand o Make',
@@ -584,8 +624,11 @@ export const DICTIONARY: Record<SupportedLanguage, TranslationsMap> = {
       stepPrefix: (current, total) => `Hakbang ${current} / ${total}`,
       stepLabels: ['1. Serbisyo', '2. Oras', '3. Kotse', '4. Kumpirma'],
       upcomingWeekTitle: 'Pumili ng Araw ngayong Linggo (Susunod na 7 Araw):',
-      toggleCalendarHide: 'Itago ang buong kalendaryo ▲',
-      toggleCalendarShow: 'Pumili ng ibang buwan o mas malayong petsa (Hanggang 1 Taon) ▼',
+      toggleCalendarHide: 'Itago ang buong kalendaryo',
+      toggleCalendarShow: 'Kailangan ng petsa lampas ngayong linggo?',
+      toggleCalendarRangeHint: 'Hanggang 1 Taon',
+      toggleCalendarBrowseLabel: 'Buksan ang Kalendaryo',
+      toggleCalendarHideLabel: 'Isara',
       quickShortcutLabel: 'Mabilisang Pili:',
       quickChips: {
         today: 'Ngayon',
@@ -703,7 +746,7 @@ export const DICTIONARY: Record<SupportedLanguage, TranslationsMap> = {
       addressLabel: 'Address & Lokasyon',
       addressNote: '(Malapit sa Pacita Commercial Center, accessible via SLEX San Pedro o Susana Heights Exit)',
       hoursLabel: 'Oras ng Operasyon',
-      hoursDaily: 'Lunes hanggang Sabado: 8:00 AM – 5:00 PM',
+      hoursDaily: 'Lunes hanggang Sabado: 8:00 AM – 8:00 PM',
       hoursSunday: 'Linggo: Reserved for emergency fleet diagnostics',
       phoneLabel: 'Direktang Linya kay Kuya Mel',
       reassurance: 'Garantisadong walang singitan kapag may confirmed online appointment.',
@@ -731,12 +774,28 @@ export const DICTIONARY: Record<SupportedLanguage, TranslationsMap> = {
       vehiclesHeading: 'Sasakyang Kinukumpuni',
       vehiclesDesc: 'Specialized sa popular passenger and commercial fleet models:',
       contactHeading: 'Makipag-ugnayan',
-      hoursText: 'Lunes–Sabado: 8:00 AM – 5:00 PM',
+      hoursText: 'Lunes–Sabado: 8:00 AM – 8:00 PM',
       addressText: '8 Narra St., Pacita Complex 1, San Pedro, Laguna',
       paymentBadge: '💳 GCash · Maya · Bank Transfer · Cash',
       copyright: (year) => `© ${year} Mel Gives Car Solution. Reserbado ang lahat ng karapatan. Ginawa para sa motoristang Pilipino.`,
       portalLogin: 'Mechanic Portal Login',
       backToTop: 'Bumalik sa Taas ↑',
+    },
+    notFound: {
+      badge: '404 · Nagkamali ng Ruta',
+      title: 'Mukhang naligaw ka ng daan, ka-byahe!',
+      description: 'Hindi matagpuan ang pahina o talaan ng sasakyan na hinahanap mo. Maaaring nailipat, binago, o expired na ang link.',
+      possibleReasonsTitle: 'Bakit ito nangyari:',
+      reasons: [
+        'Maling web address o may typographical error sa link',
+        'Nailipat o napaso na ang link ng appointment schedule',
+        'Kasalukuyang inaayos ang naturang seksyon ng talyer',
+      ],
+      actionHome: 'Bumalik sa Homepage',
+      actionBook: 'Magpa-Schedule ng Serbisyo',
+      actionBack: 'Bumalik sa Nakaraang Pahina',
+      needHelp: 'Kailangan ng agarang payo para sa iyong sasakyan?',
+      callKuyaMel: 'Tawagan si Kuya Mel sa',
     },
   },
 };

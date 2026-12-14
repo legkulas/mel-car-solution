@@ -14,11 +14,14 @@ export default function ScrollProgressBar() {
     let animationFrameId: number | null = null;
 
     const handleScroll = () => {
-      if (animationFrameId !== null) return;
+      if (animationFrameId !== null) {
+        return;
+      }
 
       animationFrameId = window.requestAnimationFrame(() => {
         animationFrameId = null;
         const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+
         if (totalHeight > 0) {
           const currentProgress = Math.min(1, Math.max(0, window.scrollY / totalHeight));
           setScrollProgress(currentProgress);

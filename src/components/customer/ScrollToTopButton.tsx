@@ -28,7 +28,9 @@ export default function ScrollToTopButton({
     let animationFrameId: number | null = null;
 
     const handleScroll = () => {
-      if (animationFrameId !== null) return;
+      if (animationFrameId !== null) {
+        return;
+      }
 
       animationFrameId = window.requestAnimationFrame(() => {
         animationFrameId = null;

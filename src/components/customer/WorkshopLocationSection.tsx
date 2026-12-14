@@ -1,5 +1,4 @@
 import React from 'react';
-import Image from 'next/image';
 import { MapPin, Clock, Navigation, ShieldCheck, ExternalLink, Phone } from 'lucide-react';
 import CopyPhoneNumberButton from './CopyPhoneNumberButton';
 import ScrollReveal from './ScrollReveal';
@@ -31,7 +30,10 @@ export default function WorkshopLocationSection({
         {/* Centered Badge Header */}
         <div className="mel-location-header">
           <div className="mel-location-badge">
-            <Navigation className="w-3.5 h-3.5 text-(--primary)" aria-hidden="true" />
+            <Navigation
+              className="w-3.5 h-3.5 text-(--primary)"
+              aria-hidden="true"
+            />
             <span>{t.badge}</span>
           </div>
         </div>
@@ -40,17 +42,15 @@ export default function WorkshopLocationSection({
           {/* Top Section: Workshop Details, Hours & Quick Consultation */}
           <div className="mel-location-grid">
             {/* Workshop Details & Hours */}
-            <ScrollReveal animation="slide-left" className="mel-location-details">
-              <div>
-                <h2
-                  id="location-heading"
-                  className="mel-location-title"
-                >
+            <ScrollReveal
+              animation="slide-left"
+              className="mel-location-details"
+            >
+              <div className="mel-location-details-header">
+                <h2 id="location-heading" className="mel-location-title">
                   {t.title}
                 </h2>
-                <p className="mel-location-subtitle">
-                  {t.subtitle}
-                </p>
+                <p className="mel-location-subtitle">{t.subtitle}</p>
 
                 {/* Info Items */}
                 <div className="mel-location-info-stack">
@@ -58,10 +58,13 @@ export default function WorkshopLocationSection({
                     <div className="mel-location-info-icon">
                       <MapPin className="w-5 h-5" aria-hidden="true" />
                     </div>
-                    <div>
-                      <strong className="mel-location-info-label">{t.addressLabel}</strong>
+                    <div className="mel-location-info-content">
+                      <strong className="mel-location-info-label">
+                        {t.addressLabel}
+                      </strong>
                       <span className="mel-location-info-body">
-                        Mel Gives Car Solution Workshop, 8 Narra St., Pacita Complex 1, San Pedro, Laguna
+                        Mel Gives Car Solution Workshop, 8 Narra St., Pacita
+                        Complex 1, San Pedro, Laguna
                       </span>
                       <span className="mel-location-info-note">
                         {t.addressNote}
@@ -73,8 +76,10 @@ export default function WorkshopLocationSection({
                     <div className="mel-location-info-icon">
                       <Clock className="w-5 h-5" aria-hidden="true" />
                     </div>
-                    <div>
-                      <strong className="mel-location-info-label">{t.hoursLabel}</strong>
+                    <div className="mel-location-info-content">
+                      <strong className="mel-location-info-label">
+                        {t.hoursLabel}
+                      </strong>
                       <span className="mel-location-info-body">
                         {t.hoursDaily}
                       </span>
@@ -87,10 +92,15 @@ export default function WorkshopLocationSection({
                   {/* Kuya Mel's Direct line */}
                   <div className="mel-location-info-item">
                     <div className="mel-location-info-icon">
-                      <Phone className="w-5 h-5 mel-location-phone-icon" aria-hidden="true" />
+                      <Phone
+                        className="w-5 h-5 mel-location-phone-icon"
+                        aria-hidden="true"
+                      />
                     </div>
-                    <div>
-                      <strong className="mel-location-info-label">{t.phoneLabel}</strong>
+                    <div className="mel-location-info-content">
+                      <strong className="mel-location-info-label">
+                        {t.phoneLabel}
+                      </strong>
                       <div className="mel-location-phone-group">
                         <div className="mel-location-phone-item">
                           <a
@@ -99,9 +109,17 @@ export default function WorkshopLocationSection({
                           >
                             +63 906 359 8012
                           </a>
-                          <CopyPhoneNumberButton phoneNumber="+63 906 359 8012" variant="badge" />
+                          <CopyPhoneNumberButton
+                            phoneNumber="+63 906 359 8012"
+                            variant="badge"
+                          />
                         </div>
-                        <span className="mel-location-phone-separator" aria-hidden="true">|</span>
+                        <span
+                          className="mel-location-phone-separator"
+                          aria-hidden="true"
+                        >
+                          |
+                        </span>
                         <div className="mel-location-phone-item">
                           <a
                             href="tel:+639332610344"
@@ -109,7 +127,10 @@ export default function WorkshopLocationSection({
                           >
                             +63 933 261 0344
                           </a>
-                          <CopyPhoneNumberButton phoneNumber="+63 933 261 0344" variant="badge" />
+                          <CopyPhoneNumberButton
+                            phoneNumber="+63 933 261 0344"
+                            variant="badge"
+                          />
                         </div>
                       </div>
                     </div>
@@ -119,28 +140,29 @@ export default function WorkshopLocationSection({
 
               {/* Reassurance Banner */}
               <div className="mel-location-reassurance">
-                <ShieldCheck className="w-4 h-4 text-[#607938] shrink-0" aria-hidden="true" />
+                <ShieldCheck
+                  className="w-4 h-4 text-[#607938] shrink-0"
+                  aria-hidden="true"
+                />
                 <span>{t.reassurance}</span>
               </div>
             </ScrollReveal>
 
             {/* Quick Contact & Action Card (Highlighted in Right Red Box) */}
-            <ScrollReveal animation="slide-right" delayMs={120} className="mel-location-quick-card">
-              <div>
-                <span className="mel-location-quick-badge">
-                  {t.quickBadge}
-                </span>
-                <h3 className="mel-location-quick-title">
-                  {t.quickTitle}
-                </h3>
-                <p className="mel-location-quick-desc">
-                  {t.quickDesc}
-                </p>
+            <ScrollReveal
+              animation="slide-right"
+              delayMs={120}
+              className="mel-location-quick-card"
+            >
+              <div className="mel-location-quick-header">
+                <span className="mel-location-quick-badge">{t.quickBadge}</span>
+                <h3 className="mel-location-quick-title">{t.quickTitle}</h3>
+                <p className="mel-location-quick-desc">{t.quickDesc}</p>
               </div>
 
               <div className="mel-location-quick-actions">
-                <a
-                  href="#"
+                <button
+                  type="button"
                   onClick={(e) => {
                     if (onOpenBookingModal) {
                       e.preventDefault();
@@ -150,24 +172,29 @@ export default function WorkshopLocationSection({
                   className="mel-location-book-btn"
                 >
                   <span>{t.quickCta}</span>
-                </a>
+                </button>
               </div>
             </ScrollReveal>
           </div>
 
           {/* Bottom Section: Combined Responsive Google Maps Locator */}
-          <ScrollReveal animation="fade-up" delayMs={160} className="mel-location-map-wrapper">
+          <ScrollReveal
+            animation="fade-up"
+            delayMs={160}
+            className="mel-location-map-wrapper"
+          >
             {/* Map Header */}
             <div className="mel-location-map-header">
               <div className="mel-location-map-header-left">
-                <MapPin className="mel-location-map-header-pin" aria-hidden="true" />
+                <MapPin
+                  className="mel-location-map-header-pin"
+                  aria-hidden="true"
+                />
                 <span className="mel-location-map-header-title">
                   8 Narra St, Pacita Complex 1, San Pedro, Laguna
                 </span>
               </div>
-              <span className="mel-location-map-badge">
-                Live Locator
-              </span>
+              <span className="mel-location-map-badge">Live Locator</span>
             </div>
 
             {/* Google Maps Embed Frame */}
@@ -185,7 +212,10 @@ export default function WorkshopLocationSection({
             {/* Map Action Links */}
             <div className="mel-location-map-actions">
               <span className="mel-location-map-actions-hint">
-                <Navigation className="w-3.5 h-3.5 text-[#CE7F20]" aria-hidden="true" />
+                <Navigation
+                  className="w-3.5 h-3.5 text-brand-primary"
+                  aria-hidden="true"
+                />
                 {t.navHint}
               </span>
               <div className="mel-location-map-actions-btns">
@@ -196,9 +226,15 @@ export default function WorkshopLocationSection({
                   className="mel-location-map-link-btn mel-location-map-link-gmaps"
                   aria-label={t.gmapsAria}
                 >
-                  <MapPin className="w-3.5 h-3.5 lucide-map-pin" aria-hidden="true" />
+                  <MapPin
+                    className="w-3.5 h-3.5 lucide-map-pin"
+                    aria-hidden="true"
+                  />
                   <span>Google Maps</span>
-                  <ExternalLink className="w-3 h-3 lucide-external-link" aria-hidden="true" />
+                  <ExternalLink
+                    className="w-3 h-3 lucide-external-link"
+                    aria-hidden="true"
+                  />
                 </a>
                 <a
                   href={wazeUrl}
@@ -209,7 +245,10 @@ export default function WorkshopLocationSection({
                 >
                   <Navigation className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Waze</span>
-                  <ExternalLink className="w-3 h-3 lucide-external-link" aria-hidden="true" />
+                  <ExternalLink
+                    className="w-3 h-3 lucide-external-link"
+                    aria-hidden="true"
+                  />
                 </a>
               </div>
             </div>

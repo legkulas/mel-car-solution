@@ -131,7 +131,7 @@
   }
 
   .mel-header-brand-subtitle {
-    @apply text-[11px] font-bold hidden sm:block;
+    @apply text-2xs font-bold hidden sm:block;
     color: var(--muted-foreground);
   }
 
@@ -159,7 +159,7 @@
      Top Scroll Progress Bar (ScrollProgressBar)
      ========================================================================== */
   .mel-scroll-progress-track {
-    @apply fixed top-0 left-0 right-0 z-55 h-[3px] pointer-events-none bg-black/5;
+    @apply fixed top-0 left-0 right-0 z-55 h-0.75 pointer-events-none bg-black/5;
   }
 
   .mel-scroll-progress-bar {
@@ -211,7 +211,7 @@
      Copy Phone Number Button (CopyPhoneNumberButton)
      ========================================================================== */
   .mel-copy-badge-btn {
-    @apply inline-flex items-center gap-1 px-2.5 py-1 min-h-9 sm:min-h-0 rounded-md text-[10px] font-bold transition-interactive cursor-pointer select-none border touch-manipulation;
+    @apply inline-flex items-center gap-1 px-2.5 py-1 min-h-9 sm:min-h-0 rounded-md text-3xs font-bold transition-interactive cursor-pointer select-none border touch-manipulation;
     transform: translateY(0) scale(1);
     will-change: transform;
   }
@@ -281,7 +281,7 @@
   }
 
   .mel-copy-toast-badge {
-    @apply absolute -top-7 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider shadow-md pointer-events-none whitespace-nowrap;
+    @apply absolute -top-7 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded text-micro font-black uppercase tracking-wider shadow-md pointer-events-none whitespace-nowrap;
     background-color: var(--accent);
     color: var(--accent-foreground);
   }
@@ -393,14 +393,14 @@
   }
 
   .mel-theme-selector-item-badge {
-    @apply text-[10px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded border;
+    @apply text-3xs font-black uppercase tracking-wider px-1.5 py-0.5 rounded border;
     background-color: var(--badge-bg);
     color: var(--badge-text);
     border-color: var(--badge-border);
   }
 
   .mel-theme-selector-item-desc {
-    @apply text-[10px] line-clamp-1 block;
+    @apply text-3xs line-clamp-1 block;
     color: var(--muted-foreground);
   }
 
