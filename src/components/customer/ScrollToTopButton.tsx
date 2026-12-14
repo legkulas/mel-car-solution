@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowUp } from 'lucide-react';
 import { smoothScrollTo } from '@/utils/smoothScroll';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface ScrollToTopButtonProps {
   /** Scroll distance threshold in px before the button appears. Default: 320 */
@@ -19,6 +20,8 @@ export default function ScrollToTopButton({
   thresholdPx = 320,
   className = '',
 }: ScrollToTopButtonProps) {
+  const { translations } = useLanguage();
+  const c = translations.common;
   const [isScrolledDown, setIsScrolledDown] = useState(false);
 
   useEffect(() => {
@@ -55,8 +58,8 @@ export default function ScrollToTopButton({
     <button
       type="button"
       onClick={handleScrollToTop}
-      aria-label="Bumalik sa itaas / Scroll to top of page"
-      title="Bumalik sa itaas (Scroll to top)"
+      aria-label={c.scrollToTopAria}
+      title={c.scrollToTopTitle}
       suppressHydrationWarning
       className={`mel-scroll-top-btn group ${
         isScrolledDown

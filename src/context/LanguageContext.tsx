@@ -17,106 +17,11 @@ import React, {
 import {
   SupportedLanguage,
   DEFAULT_LANGUAGE,
-  AVAILABLE_LANGUAGES,
 } from '@/types/language';
+import { DICTIONARY, TranslationsMap } from './translations';
 
-export interface TranslationsMap {
-  topbar: {
-    helpText: string;
-    roadsideText: string;
-  };
-  header: {
-    brandSubtitle: string;
-    navHome: string;
-    navServices: string;
-    navAbout: string;
-    navContact: string;
-    langButtonAria: string;
-  };
-  hero: {
-    title: string;
-    subtitle: string;
-    ctaBook: string;
-    scrollPrompt: string;
-  };
-  services: {
-    title: string;
-    subtitle: string;
-    viewRates: string;
-    bookNow: string;
-  };
-  footer: {
-    rights: string;
-    hotline: string;
-  };
-}
-
-export const DICTIONARY: Record<SupportedLanguage, TranslationsMap> = {
-  EN: {
-    topbar: {
-      helpText: 'Need quick automotive help or roadside advice?',
-      roadsideText: 'Roadside Assistance & Direct Inquiries',
-    },
-    header: {
-      brandSubtitle: 'Talyer & Maintenance Hub · Metro Manila',
-      navHome: 'Home',
-      navServices: 'Services',
-      navAbout: 'About Us',
-      navContact: 'Contact',
-      langButtonAria: 'Select language (Current: English)',
-    },
-    hero: {
-      title: 'Your Local Auto Repair Workshop',
-      subtitle:
-        'Our certified mechanics quickly diagnose and fix engine, brake, and flood issues using proper tools. First come first serve basis — dedicated 1-car garage.',
-      ctaBook: 'Book an Appointment with Kuya Mel!',
-      scrollPrompt: 'Scroll to Explore',
-    },
-    services: {
-      title: 'Our Automotive Services',
-      subtitle:
-        'Transparent pricing with no surprise add-ons. Select a package to reserve your slot.',
-      viewRates: 'View Rates',
-      bookNow: 'Book Now',
-    },
-    footer: {
-      rights: 'All rights reserved.',
-      hotline: 'Hotline Support',
-    },
-  },
-  TL: {
-    topbar: {
-      helpText: 'Kailangan ng mabilisang tulong sa kotse o roadside advice?',
-      roadsideText: 'Roadside Assistance at Direktang Tanong',
-    },
-    header: {
-      brandSubtitle: 'Talyer & Maintenance Hub · Metro Manila',
-      navHome: 'Tahanan',
-      navServices: 'Mga Serbisyo',
-      navAbout: 'Tungkol sa Amin',
-      navContact: 'Kontak',
-      langButtonAria: 'Pumili ng wika (Kasalukuyan: Taglish)',
-    },
-    hero: {
-      title: 'Maaasahang Gawa at PMS sa Metro Manila',
-      subtitle:
-        'Mabilisang pagsusuri at de-kalidad na gawa sa makina, preno, at pang-ilalim. First come first serve basis — walang singitan, walang kasabay sa garahe.',
-      ctaBook: 'Magpa-schedule kay Kuya Mel!',
-      scrollPrompt: 'Mag-scroll Pababa',
-    },
-    services: {
-      title: 'Mga Serbisyo sa Talyer',
-      subtitle:
-        'Malinaw na presyo at walang hidden charges. Pumili ng serbisyo para makapag-book ng slot.',
-      viewRates: 'Tingnan ang Presyo',
-      bookNow: 'Mag-book Na',
-    },
-    footer: {
-      rights: 'Reserbado ang lahat ng karapatan.',
-      hotline: 'Hotline Support',
-    },
-  },
-};
+export type { TranslationsMap };
+export { DICTIONARY };
 
 interface LanguageContextValue {
   language: SupportedLanguage;

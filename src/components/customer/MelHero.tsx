@@ -98,7 +98,7 @@ export default function MelHero({ onOpenBookingModal }: MelHeroProps = {}) {
         <a
           href="#services"
           className="mel-hero-scroll-link group"
-          aria-label="Scroll down to automotive services"
+          aria-label={translations.hero.scrollPrompt}
         >
           <span className="mel-hero-scroll-label">
             {translations.hero.scrollPrompt}

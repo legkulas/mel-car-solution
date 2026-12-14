@@ -17,8 +17,11 @@ import SmoothScrollManager from '@/components/customer/SmoothScrollManager';
 import CopyPhoneNumberButton from '@/components/customer/CopyPhoneNumberButton';
 import { AutomotiveService } from '@/types/booking';
 import { Check, Clock, MapPin } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function Home() {
+  const { translations } = useLanguage();
+  const f = translations.footer;
   const [selectedServiceId, setSelectedServiceId] = useState<string | undefined>('service-heavy-pms');
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
   const [modalInitialStep, setModalInitialStep] = useState<number>(1);
@@ -122,37 +125,27 @@ export default function Home() {
                     Mel Gives Car Solution
                   </span>
                   <span className="mel-footer-brand-subtitle">
-                    Talyer & Maintenance Hub
+                    {f.brandSubtitle}
                   </span>
                 </div>
               </div>
               <p className="mel-footer-brand-desc">
-                Tapat na serbisyo para sa bawat motorista. First come first serve basis na may malinaw na presyo at de-kalidad na gawa.
+                {f.brandDesc}
               </p>
-              <ul className="mel-footer-why-list" aria-label="Bakit Kami Pinagkakatiwalaan highlights">
-                <li className="mel-footer-why-item">
-                  <Check className="mel-footer-why-icon" aria-hidden="true" />
-                  <span>Presyong Tapat — Walang hidden fees</span>
-                </li>
-                <li className="mel-footer-why-item">
-                  <Check className="mel-footer-why-icon" aria-hidden="true" />
-                  <span>Dalubhasang Mekaniko — OBD-II scan</span>
-                </li>
-                <li className="mel-footer-why-item">
-                  <Check className="mel-footer-why-icon" aria-hidden="true" />
-                  <span>First Come First Serve Basis</span>
-                </li>
-                <li className="mel-footer-why-item">
-                  <Check className="mel-footer-why-icon" aria-hidden="true" />
-                  <span>Genuine OEM Parts — Tropicalized fluids</span>
-                </li>
+              <ul className="mel-footer-why-list" aria-label={f.whyListAria}>
+                {f.highlights.map((highlight, idx) => (
+                  <li key={idx} className="mel-footer-why-item">
+                    <Check className="mel-footer-why-icon" aria-hidden="true" />
+                    <span>{highlight}</span>
+                  </li>
+                ))}
               </ul>
             </div>
 
             {/* Col 2: Services Quick Links */}
             <div>
               <h3 className="mel-footer-heading">
-                Mga Serbisyo
+                {f.servicesHeading}
               </h3>
               <ol className="mel-footer-services-list">
                 <li><a href="#services" className="mel-footer-service-link">Engine Overhaol & Tune Up</a></li>
@@ -170,10 +163,10 @@ export default function Home() {
             {/* Col 3: Popular Philippine Vehicles */}
             <div>
               <h3 className="mel-footer-heading">
-                Sasakyang Kinukumpuni
+                {f.vehiclesHeading}
               </h3>
               <p className="mel-footer-vehicles-desc">
-                Specialized sa popular passenger and commercial fleet models:
+                {f.vehiclesDesc}
               </p>
               <div className="mel-footer-tags-wrapper">
                 <span className="mel-footer-vehicle-tag">Toyota Vios / Fortuner / Innova</span>
@@ -188,7 +181,7 @@ export default function Home() {
             {/* Col 4: Contact & Hours */}
             <div>
               <h3 className="mel-footer-heading">
-                Makipag-ugnayan
+                {f.contactHeading}
               </h3>
               <div className="mel-footer-contact-stack">
                 <div className="mel-footer-phone-row">
@@ -226,15 +219,15 @@ export default function Home() {
                 </div>
                 <p className="mel-footer-info-row">
                   <Clock className="mel-footer-info-icon" aria-hidden="true" />
-                  <span>Lunes–Sabado: 8:00 AM – 5:00 PM</span>
+                  <span>{f.hoursText}</span>
                 </p>
                 <p className="mel-footer-info-row-start">
                   <MapPin className="mel-footer-info-icon mt-0.5" aria-hidden="true" />
-                  <span>8 Narra St., Pacita Complex 1, San Pedro, Laguna</span>
+                  <span>{f.addressText}</span>
                 </p>
                 <div className="mel-footer-payment-wrapper">
                   <span className="mel-footer-payment-badge">
-                    💳 GCash · Maya · Bank Transfer · Cash
+                    {f.paymentBadge}
                   </span>
                 </div>
               </div>
@@ -243,14 +236,14 @@ export default function Home() {
 
           {/* Copyright & Bottom Bar */}
           <div className="mel-footer-bottom-bar">
-            <p className="mel-footer-copyright" suppressHydrationWarning>© {new Date().getFullYear()} Mel Gives Car Solution. All rights reserved. Built for Filipino drivers.</p>
+            <p className="mel-footer-copyright" suppressHydrationWarning>{f.copyright(new Date().getFullYear())}</p>
             <div className="mel-footer-bottom-links">
               <Link href="/dashboard" className="mel-footer-bottom-link">
-                Mechanic Portal Login
+                {f.portalLogin}
               </Link>
               <span className="mel-footer-bottom-dot">·</span>
               <a href="#main-content" className="mel-footer-bottom-link">
-                Bumalik sa Taas ↑
+                {f.backToTop}
               </a>
             </div>
           </div>

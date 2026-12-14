@@ -9,6 +9,7 @@
 
 import React from 'react';
 import { AutomotiveService } from '@/types/booking';
+import { useLanguage } from '@/context/LanguageContext';
 import {
   Wrench,
   Disc,
@@ -214,16 +215,18 @@ export default function ServiceSelector({
   currentlySelectedServiceId,
   onServiceSelectionChange,
 }: ServiceSelectorProps) {
+  const { translations } = useLanguage();
+  const t = translations.serviceSelector;
   const [activeCategory, setActiveCategory] = React.useState<ServiceCategoryFilter>('all');
 
   const scanService = CATALOG_AUTOMOTIVE_SERVICES.find((s) => s.id === 'service-scan');
   const isScanSelected = currentlySelectedServiceId === 'service-scan';
 
   const categoryTabs: ServiceCategoryTab[] = [
-    { id: 'all', label: 'Lahat (14 Serbisyo)' },
-    { id: 'pms', label: '🔧 PMS & Change Oil (3)' },
-    { id: 'underchassis', label: '🛞 Preno at Kalampag (4)' },
-    { id: 'major', label: '⚡ Engine & Diagnostics (7)' },
+    { id: 'all', label: t.tabAll },
+    { id: 'pms', label: t.tabPms },
+    { id: 'underchassis', label: t.tabUnderchassis },
+    { id: 'major', label: t.tabMajor },
   ];
 
   const filteredServices = React.useMemo(() => {
@@ -284,10 +287,10 @@ export default function ServiceSelector({
   return (
     <fieldset className="mel-form-fieldset">
       <legend className="mel-form-legend uppercase tracking-wide">
-        Hakbang 1: Select Your Service / Piliin ang Serbisyo
+        {t.legend}
       </legend>
       <p className="mel-form-hint mb-4">
-        Tailored for Philippine road conditions—heavy traffic, rainy season, high heat, and long provincial byahe.
+        {t.hint}
       </p>
 
       {/* Hero Intent Card for Patrons who aren't sure */}
@@ -316,20 +319,20 @@ export default function ServiceSelector({
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-[#CE7F20]">
-                    Hindi Sigurado sa Sira?
+                    {t.intentBadge}
                   </span>
-                  <span className="text-xs text-[var(--muted-foreground)]">~30 mins scan & visual audit</span>
+                  <span className="text-xs text-[var(--muted-foreground)]">{t.intentAudit}</span>
                 </div>
                 <h4 className="font-bold text-base text-[var(--foreground)] mt-1">
-                  Magsimula sa Computer Scan & Health Check (OBD-II)
+                  {t.intentTitle}
                 </h4>
                 <p className="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
-                  I-scan ang Check Engine light at tignan ang ilalim para malaman ang totoong problema bago gumastos sa piyesa.
+                  {t.intentDesc}
                 </p>
               </div>
             </div>
             <div className="flex sm:flex-col items-center sm:items-end justify-between shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-[var(--border)]">
-              <span className="text-base sm:text-lg font-extrabold text-[#CE7F20]">Est. ₱750</span>
+              <span className="text-base sm:text-lg font-extrabold text-[#CE7F20]">{t.estPrefix} ₱750</span>
               <span
                 className={`text-xs font-semibold px-3 py-1 rounded-full ${
                   isScanSelected
@@ -337,7 +340,7 @@ export default function ServiceSelector({
                     : 'bg-[var(--surface)] border border-[var(--border)] text-[var(--foreground)]'
                 }`}
               >
-                {isScanSelected ? '✓ Napili Mo Na' : 'Piliin Ito'}
+                {isScanSelected ? t.intentSelected : t.intentSelect}
               </span>
             </div>
           </div>
@@ -349,7 +352,7 @@ export default function ServiceSelector({
         <div
           className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none"
           role="tablist"
-          aria-label="Kategorya ng Serbisyo"
+          aria-label={t.tabsAria}
         >
           {categoryTabs.map((tab) => {
             const isActive = activeCategory === tab.id;
@@ -378,7 +381,7 @@ export default function ServiceSelector({
         !filteredServices.some((s) => s.id === currentlySelectedServiceId) && (
           <div className="mb-3 px-3.5 py-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs flex items-center justify-between">
             <span className="text-[var(--foreground)]">
-              Napiling serbisyo:{' '}
+              {t.selectedNotice}{' '}
               <strong>
                 {CATALOG_AUTOMOTIVE_SERVICES.find((s) => s.id === currentlySelectedServiceId)?.name}
               </strong>
@@ -388,7 +391,7 @@ export default function ServiceSelector({
               onClick={() => setActiveCategory('all')}
               className="font-bold text-[#CE7F20] hover:underline shrink-0 ml-2"
             >
-              Ipakita ang Lahat
+              {t.showAll}
             </button>
           </div>
         )}
@@ -440,7 +443,7 @@ export default function ServiceSelector({
                 {isServiceSelected ? (
                   <span
                     className="mel-service-check-active"
-                    aria-label="Napili / Selected"
+                    aria-label={t.selectedAria}
                   >
                     <Check className="w-3.5 h-3.5 stroke-3" aria-hidden="true" />
                   </span>
@@ -460,7 +463,7 @@ export default function ServiceSelector({
 
                 {automotiveService.idealForContext && (
                   <p className="mel-service-context-box">
-                    <span className="font-semibold text-[#CE7F20]">Best for:</span> {automotiveService.idealForContext}
+                    <span className="font-semibold text-[#CE7F20]">{t.bestFor}</span> {automotiveService.idealForContext}
                   </p>
                 )}
               </div>
@@ -468,7 +471,7 @@ export default function ServiceSelector({
               {/* Price */}
               <div className="mel-service-footer">
                 <span className="mel-service-price">
-                  Est. ₱{automotiveService.estimatedPriceInPhp.toLocaleString('en-PH')}
+                  {t.estPrefix} ₱{automotiveService.estimatedPriceInPhp.toLocaleString('en-PH')}
                 </span>
               </div>
             </div>

@@ -17,6 +17,7 @@ import {
   CustomerVehicleInformation,
 } from '@/types/booking';
 import { User, Car, FileText, Sparkles, ChevronDown, ChevronUp, PlusCircle } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface VehicleFormProps {
   customerContactDetails: CustomerContactInformation;
@@ -52,6 +53,9 @@ export default function VehicleForm({
   onCustomerVehicleChange,
   onCustomerNotesChange,
 }: VehicleFormProps) {
+  const { translations } = useLanguage();
+  const t = translations.vehicleForm;
+  const common = translations.common;
   const currentCalendarYear = new Date().getFullYear();
   const [showOptionalDetails, setShowOptionalDetails] = useState(false);
 
@@ -61,10 +65,10 @@ export default function VehicleForm({
       <fieldset className="mel-form-fieldset">
         <legend className="mel-form-legend">
           <User className="w-4 h-4 text-[#CE7F20]" aria-hidden="true" />
-          <span>Impormasyon ng May-ari (Customer Contact)</span>
+          <span>{t.customerLegend}</span>
         </legend>
         <p className="mel-form-hint">
-          Magpapadala kami ng booking confirmation at update via SMS sa number na ito.
+          {t.customerHint}
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -73,7 +77,7 @@ export default function VehicleForm({
               htmlFor="customer-full-name-input"
               className="mel-form-label"
             >
-              Pangalan / Nickname <span className="text-red-600" aria-hidden="true">*</span>
+              {t.nameLabel} <span className="text-red-600" aria-hidden="true">*</span>
             </label>
             <input
               id="customer-full-name-input"
@@ -82,7 +86,7 @@ export default function VehicleForm({
               required
               aria-required="true"
               autoComplete="name"
-              placeholder="e.g. Kuya Juan"
+              placeholder={t.namePlaceholder}
               value={customerContactDetails.customerFullName}
               onChange={(changeEvent) =>
                 onCustomerContactChange({
@@ -98,7 +102,7 @@ export default function VehicleForm({
               htmlFor="customer-phone-number-input"
               className="mel-form-label"
             >
-              Mobile Number (09XX...) <span className="text-red-600" aria-hidden="true">*</span>
+              {t.phoneLabel} <span className="text-red-600" aria-hidden="true">*</span>
             </label>
             <input
               id="customer-phone-number-input"
@@ -124,14 +128,14 @@ export default function VehicleForm({
       <fieldset className="mel-form-fieldset">
         <legend className="mel-form-legend">
           <Car className="w-4 h-4 text-[#CE7F20]" aria-hidden="true" />
-          <span>Sasakyan (Vehicle Make & Model)</span>
+          <span>{t.vehicleLegend}</span>
         </legend>
 
         {/* 1-Tap Quick Make Suggestions */}
         <div>
           <span className="block text-xs font-semibold text-gray-700 mb-1.5 flex items-center gap-1">
             <Sparkles className="w-3 h-3 text-amber-500" aria-hidden="true" />
-            1-Tap Pili ng Brand / Make:
+            {t.makePickerLabel}
           </span>
           <div className="mel-form-make-picker">
             {POPULAR_PHILIPPINE_MAKES.map((popularMake) => (
@@ -162,7 +166,7 @@ export default function VehicleForm({
               htmlFor="vehicle-manufacturer-make-input"
               className="mel-form-label"
             >
-              Brand / Make <span className="text-red-600" aria-hidden="true">*</span>
+              {t.makeLabel} <span className="text-red-600" aria-hidden="true">*</span>
             </label>
             <input
               id="vehicle-manufacturer-make-input"
@@ -170,7 +174,7 @@ export default function VehicleForm({
               type="text"
               required
               aria-required="true"
-              placeholder="e.g. Toyota, Mitsubishi, Honda"
+              placeholder={t.makePlaceholder}
               value={customerVehicleDetails.manufacturerMake}
               onChange={(changeEvent) =>
                 onCustomerVehicleChange({
@@ -186,13 +190,13 @@ export default function VehicleForm({
               htmlFor="vehicle-model-name-input"
               className="mel-form-label"
             >
-              Model / Variant <span className="text-gray-400 font-normal text-xs">(e.g. Vios, Montero, Innova)</span>
+              {t.modelLabel} <span className="text-gray-400 font-normal text-xs">({t.modelPlaceholder})</span>
             </label>
             <input
               id="vehicle-model-name-input"
               name="vehicleModelName"
               type="text"
-              placeholder="e.g. Vios 1.3 XLE"
+              placeholder={t.modelPlaceholder}
               value={customerVehicleDetails.modelName}
               onChange={(changeEvent) =>
                 onCustomerVehicleChange({
@@ -214,7 +218,7 @@ export default function VehicleForm({
         >
           <span className="flex items-center gap-2">
             <PlusCircle className="w-4 h-4 text-[#CE7F20]" aria-hidden="true" />
-            <span>Opsyonal: Dagdagan ng Plate No., Taon, Odometer, o Reklamo</span>
+            <span>{t.optionalToggle}</span>
           </span>
           {showOptionalDetails ? (
             <ChevronUp className="w-4 h-4 text-gray-400" aria-hidden="true" />
@@ -231,13 +235,13 @@ export default function VehicleForm({
                   htmlFor="vehicle-license-plate-input"
                   className="mel-form-label"
                 >
-                  Plate / Conduction No. <span className="text-gray-400 font-normal text-xs">(Opsyonal)</span>
+                  {t.plateLabel} <span className="text-gray-400 font-normal text-xs">({common.optional})</span>
                 </label>
                 <input
                   id="vehicle-license-plate-input"
                   name="vehicleLicensePlate"
                   type="text"
-                  placeholder="e.g. ABC 1234"
+                  placeholder={t.platePlaceholder}
                   value={customerVehicleDetails.licensePlateNumber || ''}
                   onChange={(changeEvent) =>
                     onCustomerVehicleChange({
@@ -253,7 +257,7 @@ export default function VehicleForm({
                   htmlFor="vehicle-model-year-input"
                   className="mel-form-label"
                 >
-                  Model Year <span className="text-gray-400 font-normal text-xs">(Opsyonal)</span>
+                  {t.yearLabel} <span className="text-gray-400 font-normal text-xs">({common.optional})</span>
                 </label>
                 <input
                   id="vehicle-model-year-input"
@@ -278,7 +282,7 @@ export default function VehicleForm({
                   htmlFor="vehicle-odometer-input"
                   className="mel-form-label"
                 >
-                  Odometer Mileage (km) <span className="text-gray-400 font-normal text-xs">(Opsyonal)</span>
+                  {t.odometerLabel} <span className="text-gray-400 font-normal text-xs">({common.optional})</span>
                 </label>
                 <input
                   id="vehicle-odometer-input"
@@ -303,7 +307,7 @@ export default function VehicleForm({
                 className="mel-form-label flex items-center gap-1.5"
               >
                 <FileText className="w-3.5 h-3.5 text-[#CE7F20]" aria-hidden="true" />
-                <span>Napapansin sa Sasakyan o Reklamo (Opsyonal)</span>
+                <span>{t.symptomsLabel} <span className="text-gray-400 font-normal text-xs">({common.optional})</span></span>
               </label>
               <textarea
                 id="customer-symptoms-notes-textarea"
@@ -311,7 +315,7 @@ export default function VehicleForm({
                 rows={2}
                 value={customerAdditionalNotes}
                 onChange={(changeEvent) => onCustomerNotesChange(changeEvent.target.value)}
-                placeholder="Halimbawa: May kalampag sa lubak, mahina ang aircon, o naitawid sa baha..."
+                placeholder={t.symptomsPlaceholder}
                 className="mel-form-input mel-form-textarea"
               />
             </div>

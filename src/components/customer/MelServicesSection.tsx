@@ -8,6 +8,7 @@ import { ArrowRight, Calendar } from 'lucide-react';
 import CopyPhoneNumberButton from './CopyPhoneNumberButton';
 import ScrollReveal from './ScrollReveal';
 import { smoothScrollTo } from '@/utils/smoothScroll';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface MelServicesSectionProps {
   onSelectService?: (service: AutomotiveService) => void;
@@ -109,6 +110,9 @@ export default function MelServicesSection({
   onSelectService,
   onOpenBookingModal,
 }: MelServicesSectionProps) {
+  const { translations } = useLanguage();
+  const t = translations.servicesSection;
+
   const handleReserveButtonClick = (e: React.MouseEvent) => {
     e.preventDefault();
     const defaultService = CATALOG_AUTOMOTIVE_SERVICES[0];
@@ -152,10 +156,10 @@ export default function MelServicesSection({
               id="services-heading"
               className="mel-services-heading"
             >
-              Our Services
+              {t.heading}
             </h2>
             <p className="mel-services-desc">
-              Our mechanics quickly diagnose and fix engine, brake, and suspension issues using proper tools.
+              {t.desc}
             </p>
 
             <div className="mel-services-aside-actions">
@@ -166,7 +170,7 @@ export default function MelServicesSection({
                 suppressHydrationWarning
               >
                 <Calendar className="w-4 h-4" aria-hidden="true" />
-                <span>Magpa-schedule na kay Kuya Mel!</span>
+                <span>{t.reserveCta}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
 
@@ -180,7 +184,7 @@ export default function MelServicesSection({
                     className="mel-services-phone-icon"
                     aria-hidden="true"
                   />
-                  <span>Tanong bago mag-book?</span>
+                  <span>{t.questionBeforeBook}</span>
                 </div>
                 <div className="mel-services-contact-item">
                   <a
@@ -207,7 +211,7 @@ export default function MelServicesSection({
             {/* Complete Services Offered Pill Cloud */}
             <div className="mel-services-cloud-box">
               <span className="mel-services-cloud-label">
-                Services Offered / Kumpletong Serbisyo:
+                {t.offeredCloudLabel}
               </span>
               <div className="mel-services-cloud-pills">
                 {[
@@ -264,10 +268,10 @@ export default function MelServicesSection({
                       type="button"
                       onClick={() => handleServiceCardBookClick(item.id)}
                       className="mel-service-card-book-btn"
-                      aria-label={`Magpa-schedule para sa ${item.title}`}
+                      aria-label={t.bookServiceAria(item.title)}
                       suppressHydrationWarning
                     >
-                      <span>I-book ang Serbisyo</span>
+                      <span>{t.bookServiceBtn}</span>
                       <ArrowRight className="mel-service-card-book-icon" aria-hidden="true" />
                     </button>
                   </div>

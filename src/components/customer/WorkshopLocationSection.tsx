@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { MapPin, Clock, Navigation, ShieldCheck, ExternalLink, Phone } from 'lucide-react';
 import CopyPhoneNumberButton from './CopyPhoneNumberButton';
 import ScrollReveal from './ScrollReveal';
+import { useLanguage } from '@/context/LanguageContext';
 
 export interface WorkshopLocationSectionProps {
   onOpenBookingModal?: (options?: { serviceId?: string; step?: number }) => void;
@@ -11,6 +12,8 @@ export interface WorkshopLocationSectionProps {
 export default function WorkshopLocationSection({
   onOpenBookingModal,
 }: WorkshopLocationSectionProps = {}) {
+  const { translations } = useLanguage();
+  const t = translations.location;
   const mapEmbedUrl =
     'https://maps.google.com/maps?q=8%20Narra%20St%20Pacita%20Complex%201%20San%20Pedro%20Laguna&t=&z=15&ie=UTF8&iwloc=&output=embed';
   const googleMapsUrl =
@@ -29,7 +32,7 @@ export default function WorkshopLocationSection({
         <div className="mel-location-header">
           <div className="mel-location-badge">
             <Navigation className="w-3.5 h-3.5 text-(--primary)" aria-hidden="true" />
-            <span>Madaling Puntahan · Waze & Google Maps Ready</span>
+            <span>{t.badge}</span>
           </div>
         </div>
 
@@ -43,10 +46,10 @@ export default function WorkshopLocationSection({
                   id="location-heading"
                   className="mel-location-title"
                 >
-                  Bisitahin ang Aming Talyer
+                  {t.title}
                 </h2>
                 <p className="mel-location-subtitle">
-                  May maluwag na customer lounge na may aircon, high-speed Wi-Fi, at transparent glass view kung saan puwede mong panoorin ang paggawa sa iyong sasakyan.
+                  {t.subtitle}
                 </p>
 
                 {/* Info Items */}
@@ -56,12 +59,12 @@ export default function WorkshopLocationSection({
                       <MapPin className="w-5 h-5" aria-hidden="true" />
                     </div>
                     <div>
-                      <strong className="mel-location-info-label">Address & Lokasyon</strong>
+                      <strong className="mel-location-info-label">{t.addressLabel}</strong>
                       <span className="mel-location-info-body">
                         Mel Gives Car Solution Workshop, 8 Narra St., Pacita Complex 1, San Pedro, Laguna
                       </span>
                       <span className="mel-location-info-note">
-                        (Malapit sa Pacita Commercial Center, accessible via SLEX San Pedro o Susana Heights Exit)
+                        {t.addressNote}
                       </span>
                     </div>
                   </div>
@@ -71,12 +74,12 @@ export default function WorkshopLocationSection({
                       <Clock className="w-5 h-5" aria-hidden="true" />
                     </div>
                     <div>
-                      <strong className="mel-location-info-label">Oras ng Operasyon</strong>
+                      <strong className="mel-location-info-label">{t.hoursLabel}</strong>
                       <span className="mel-location-info-body">
-                        Lunes hanggang Sabado: 8:00 AM – 5:00 PM
+                        {t.hoursDaily}
                       </span>
                       <span className="mel-location-info-subtext">
-                        Linggo: Reserved for emergency fleet diagnostics
+                        {t.hoursSunday}
                       </span>
                     </div>
                   </div>
@@ -87,7 +90,7 @@ export default function WorkshopLocationSection({
                       <Phone className="w-5 h-5 mel-location-phone-icon" aria-hidden="true" />
                     </div>
                     <div>
-                      <strong className="mel-location-info-label">Kuya Mel&apos;s Direct line</strong>
+                      <strong className="mel-location-info-label">{t.phoneLabel}</strong>
                       <div className="mel-location-phone-group">
                         <div className="mel-location-phone-item">
                           <a
@@ -117,7 +120,7 @@ export default function WorkshopLocationSection({
               {/* Reassurance Banner */}
               <div className="mel-location-reassurance">
                 <ShieldCheck className="w-4 h-4 text-[#607938] shrink-0" aria-hidden="true" />
-                <span>Garantisadong walang singitan kapag may confirmed online appointment.</span>
+                <span>{t.reassurance}</span>
               </div>
             </ScrollReveal>
 
@@ -125,13 +128,13 @@ export default function WorkshopLocationSection({
             <ScrollReveal animation="slide-right" delayMs={120} className="mel-location-quick-card">
               <div>
                 <span className="mel-location-quick-badge">
-                  Pang-Araw-Araw o Bago Mag-Byahe
+                  {t.quickBadge}
                 </span>
                 <h3 className="mel-location-quick-title">
-                  Kailangan ng agarang payo bago bumyahe?
+                  {t.quickTitle}
                 </h3>
                 <p className="mel-location-quick-desc">
-                  Tumawag o mag-text sa aming chief mechanic bago umalis para sa Tagaytay, Baguio, o Bicol. Libreng konsultasyon sa telepono.
+                  {t.quickDesc}
                 </p>
               </div>
 
@@ -146,7 +149,7 @@ export default function WorkshopLocationSection({
                   }}
                   className="mel-location-book-btn"
                 >
-                  <span>Magpa-schedule na kay Kuya Mel!</span>
+                  <span>{t.quickCta}</span>
                 </a>
               </div>
             </ScrollReveal>
@@ -183,7 +186,7 @@ export default function WorkshopLocationSection({
             <div className="mel-location-map-actions">
               <span className="mel-location-map-actions-hint">
                 <Navigation className="w-3.5 h-3.5 text-[#CE7F20]" aria-hidden="true" />
-                Buksan para sa turn-by-turn navigation:
+                {t.navHint}
               </span>
               <div className="mel-location-map-actions-btns">
                 <a
@@ -191,7 +194,7 @@ export default function WorkshopLocationSection({
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mel-location-map-link-btn mel-location-map-link-gmaps"
-                  aria-label="Open location in Google Maps (opens in new tab)"
+                  aria-label={t.gmapsAria}
                 >
                   <MapPin className="w-3.5 h-3.5 lucide-map-pin" aria-hidden="true" />
                   <span>Google Maps</span>
@@ -202,7 +205,7 @@ export default function WorkshopLocationSection({
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mel-location-map-link-btn mel-location-map-link-waze"
-                  aria-label="Open location in Waze (opens in new tab)"
+                  aria-label={t.wazeAria}
                 >
                   <Navigation className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Waze</span>

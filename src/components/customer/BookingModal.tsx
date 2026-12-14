@@ -15,6 +15,7 @@ import React, { useEffect, useState, useRef, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import BookingWizard from './BookingWizard';
+import { useLanguage } from '@/context/LanguageContext';
 
 const MODAL_ANIMATION_DURATION_MS = 800;
 
@@ -31,6 +32,8 @@ export default function BookingModal({
   initialServiceId,
   initialStep = 1,
 }: BookingModalProps) {
+  const { translations } = useLanguage();
+  const t = translations.modal;
   const [mounted, setMounted] = useState(false);
   const [shouldRender, setShouldRender] = useState(isOpen);
   const [isClosing, setIsClosing] = useState(false);
@@ -147,14 +150,14 @@ export default function BookingModal({
         <button
           type="button"
           onClick={handleRequestClose}
-          aria-label="Isara ang booking window (Esc)"
-          title="Isara (Esc)"
+          aria-label={t.closeAria}
+          title={t.closeTitle}
           className="mel-modal-close-btn"
           suppressHydrationWarning
         >
           <X className="w-5 h-5" aria-hidden="true" />
           <span className="hidden sm:inline-block ml-1.5 text-xs font-bold uppercase tracking-wider">
-            Isara
+            {t.closeBtn}
           </span>
         </button>
 
@@ -164,13 +167,13 @@ export default function BookingModal({
             {/* Header moved from .mel-wizard-section */}
             <div className="mel-wizard-section-header mel-modal-section-header">
               <span className="mel-wizard-section-badge">
-                Pribadong 1-Car Garahe
+                {t.badge}
               </span>
               <h2 id="booking-modal-title" className="mel-wizard-section-title">
-                Pumili ng Araw at Oras ng Pagbisita
+                {t.title}
               </h2>
               <p className="mel-wizard-section-subtitle">
-                Isang kotse lang ang kasya sa garahe — kapag naka-book ka, 100% solo mo ang oras at espasyo.
+                {t.subtitle}
               </p>
             </div>
 

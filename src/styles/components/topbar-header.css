@@ -3,6 +3,8 @@
      Top Announcement Bar (MelTopBar)
      ========================================================================== */
   .mel-topbar-aside {
+    position: relative;
+    z-index: 60;
     @apply text-xs font-semibold py-2 px-4 text-center tracking-wide border-b transition-colors;
     background-color: var(--topbar-bg);
     color: var(--topbar-text);

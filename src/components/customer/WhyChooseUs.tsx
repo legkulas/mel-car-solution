@@ -1,51 +1,19 @@
 import React from 'react';
 import { Banknote, Wrench, Clock, Gauge, Check } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
+import { useLanguage } from '@/context/LanguageContext';
 
-interface Pillar {
-  icon: React.ReactNode;
-  badge: string;
-  title: string;
-  description: string;
-  checklist: string[];
-}
-
-const PILLARS: Pillar[] = [
-  {
-    icon: <Banknote className="w-6 h-6 text-(--primary) transition-interactive" aria-hidden="true" />,
-    badge: 'Presyong Tapat',
-    title: 'Walang Surprise Charges & Pay After Work',
-    description:
-      'Malinaw ang breakdown ng piyesa at labor bago simulan. Walang hidden fees o sapilitang upgrade. Bayaran lamang sa talyer pagkatapos ng test drive.',
-    checklist: ['Upfront quote bago galawin ang sasakyan', 'GCash, Maya, at Cash accepted', 'Walang required advance deposit'],
-  },
-  {
-    icon: <Wrench className="w-6 h-6 text-(--primary) transition-interactive" aria-hidden="true" />,
-    badge: 'Master Technicians',
-    title: 'Dalubhasang Mekaniko & OBD-II Diagnostics',
-    description:
-      'Certified technicians na kabisado ang Japanese at Asian car models (Toyota, Mitsubishi, Honda, Nissan, Isuzu, Hyundai, Suzuki). Walang hula-hula.',
-    checklist: ['Digital OBD-II scanner health report', '15+ taon ng aktwal na repair experience', 'Pina-paliwanag sa may-ari bawat papalitan'],
-  },
-  {
-    icon: <Clock className="w-6 h-6 text-(--primary) transition-interactive" aria-hidden="true" />,
-    badge: 'First Come, First Served',
-    title: 'First Come First Serve Basis',
-    description:
-      'First come, first serve basis sa pagtanggap at pagseserbisyo sa mga sasakyan sa garahe. Unang dating, unang aasikasuhin para sa patas, maayos, at mabilis na turnover.',
-    checklist: ['Unang dating, unang aasikasuhin sa garahe', 'Patas at organisadong queue ng serbisyo', 'Mabilis na turnover at on-time release'],
-  },
-  {
-    icon: <Gauge className="w-6 h-6 text-(--primary) transition-interactive" aria-hidden="true" />,
-    badge: 'Tropicalized Quality',
-    title: 'Genuine OEM Parts & Extreme-Heat Fluids',
-    description:
-      'Gumagamit lamang ng de-kalidad at 100% genuine fluids at filters na matibay sa tropical 35°C+ summer heat at bumper-to-bumper city traffic.',
-    checklist: ['Extreme-heat rated synthetic motor oils', 'OEM fit oil, air, and cabin filters', 'Underchassis rust and water seal protection'],
-  },
+const PILLAR_ICONS = [
+  <Banknote key="0" className="w-6 h-6 text-(--primary) transition-interactive" aria-hidden="true" />,
+  <Wrench key="1" className="w-6 h-6 text-(--primary) transition-interactive" aria-hidden="true" />,
+  <Clock key="2" className="w-6 h-6 text-(--primary) transition-interactive" aria-hidden="true" />,
+  <Gauge key="3" className="w-6 h-6 text-(--primary) transition-interactive" aria-hidden="true" />,
 ];
 
 export default function WhyChooseUs() {
+  const { translations } = useLanguage();
+  const t = translations.whyChooseUs;
+
   return (
     <section
       id="about"
@@ -56,22 +24,22 @@ export default function WhyChooseUs() {
         {/* Header */}
         <div className="mel-why-header">
           <span className="mel-why-badge">
-            Bakit Kami Pinagkakatiwalaan
+            {t.badge}
           </span>
           <h2
             id="why-choose-us-heading"
             className="mel-why-title"
           >
-            Alagang Maaasahan sa Bawat Byahe
+            {t.title}
           </h2>
           <p className="mel-why-subtitle">
-            Apat na haligi ng tapat, mabilis, at de-kalidad na serbisyo para sa iyong pamilya at sasakyan.
+            {t.subtitle}
           </p>
         </div>
 
         {/* 4 Pillars Grid Inspired by Reference Sheets 3 & 4 */}
         <div className="mel-why-grid">
-          {PILLARS.map((pillar, idx) => (
+          {t.pillars.map((pillar, idx) => (
             <ScrollReveal
               key={idx}
               delayMs={idx * 90}
@@ -80,7 +48,7 @@ export default function WhyChooseUs() {
             >
               <div>
                 <div className="mel-pillar-icon-box">
-                  {pillar.icon}
+                  {PILLAR_ICONS[idx]}
                 </div>
                 <span className="mel-pillar-badge">
                   {pillar.badge}

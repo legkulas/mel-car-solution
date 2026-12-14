@@ -27,7 +27,8 @@ export default function LanguageSelector({
   className = '',
   compact = false,
 }: LanguageSelectorProps) {
-  const { language, setLanguage } = useLanguage();
+  const { language, setLanguage, translations } = useLanguage();
+  const c = translations.common;
   const [isOpen, setIsOpen] = useState(false);
   const [focusedIndex, setFocusedIndex] = useState<number>(-1);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -38,7 +39,7 @@ export default function LanguageSelector({
     AVAILABLE_LANGUAGES.find((opt) => opt.code === language) ||
     AVAILABLE_LANGUAGES[0];
 
-  // Close dropdown on outside click
+  // Close dropdown on outside click or scroll
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (
@@ -49,11 +50,17 @@ export default function LanguageSelector({
       }
     }
 
+    function handleScroll() {
+      setIsOpen(false);
+    }
+
     if (isOpen) {
       document.addEventListener('mousedown', handleClickOutside);
+      window.addEventListener('scroll', handleScroll, { passive: true });
     }
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
+      window.removeEventListener('scroll', handleScroll);
     };
   }, [isOpen]);
 
@@ -105,7 +112,7 @@ export default function LanguageSelector({
     <div
       ref={dropdownRef}
       onKeyDown={handleKeyDown}
-      className={`relative inline-block text-left ${className}`}
+      className={`relative z-60 inline-block text-left ${className}`}
     >
       {/* Trigger Button */}
       <button
@@ -115,7 +122,7 @@ export default function LanguageSelector({
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         aria-controls="mel-language-selector-menu"
-        aria-label={`Select language. Current: ${activeOption.name} (${activeOption.code})`}
+        aria-label={`${c.language}: ${activeOption.name} (${activeOption.code})`}
         onClick={() => {
           setIsOpen((prev) => !prev);
           if (!isOpen) {
@@ -152,10 +159,10 @@ export default function LanguageSelector({
           role="listbox"
           aria-labelledby="mel-language-selector-trigger"
           tabIndex={-1}
-          className="absolute left-0 mt-1.5 w-48 rounded-lg py-1 shadow-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 z-50 text-xs focus:outline-none animate-in fade-in zoom-in-95 duration-150"
+          className="absolute left-0 mt-1.5 w-48 rounded-lg py-1 shadow-2xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 z-70 text-xs focus:outline-none animate-in fade-in zoom-in-95 duration-150"
         >
           <div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-400 border-b border-zinc-100 dark:border-zinc-800">
-            Language / Wika
+            {c.language}
           </div>
           {AVAILABLE_LANGUAGES.map((option, index) => {
             const isSelected = option.code === language;

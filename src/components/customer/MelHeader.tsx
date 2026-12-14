@@ -83,7 +83,7 @@ export default function MelHeader() {
               Mel Gives Car Solution
             </span>
             <span className="mel-header-brand-subtitle">
-              Talyer & Maintenance Hub · Metro Manila
+              {translations.header.brandSubtitle}
             </span>
           </div>
         </Link>

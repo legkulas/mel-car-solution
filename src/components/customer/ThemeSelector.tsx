@@ -13,6 +13,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Palette, ChevronDown, Check } from 'lucide-react';
 import { AVAILABLE_THEMES, DEFAULT_THEME_ID, ThemeOption } from '@/types/theme';
+import { useLanguage } from '@/context/LanguageContext';
 
 export interface ThemeSelectorProps {
   /** The currently active theme identifier */
@@ -28,6 +29,8 @@ export default function ThemeSelector({
   onThemeSelect,
   className = '',
 }: ThemeSelectorProps) {
+  const { translations } = useLanguage();
+  const c = translations.common;
   const [internalThemeId, setInternalThemeId] = useState<string | null>(null);
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -147,7 +150,7 @@ export default function ThemeSelector({
         onClick={() => setIsOpen((prev) => !prev)}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
-        aria-label={`Current theme: ${activeTheme.name}. Click to open theme selector`}
+        aria-label={`${c.themeAriaPrefix}${activeTheme.name}`}
         className="mel-theme-selector-trigger"
         suppressHydrationWarning
       >
@@ -167,7 +170,7 @@ export default function ThemeSelector({
       {/* Dropdown Popover Menu (800ms fade/scale transition with accessible hidden state) */}
       <div
         role="listbox"
-        aria-label="Theme options"
+        aria-label={c.themeOptions}
         aria-hidden={!isOpen}
         tabIndex={-1}
         className={`mel-theme-selector-menu ${
@@ -176,7 +179,7 @@ export default function ThemeSelector({
       >
         <div className="mel-theme-selector-menu-header">
           <span className="text-[11px] font-extrabold uppercase tracking-wider text-(--muted-foreground)">
-            Select Theme / Tema
+            {c.selectTheme}
           </span>
         </div>
 
@@ -260,7 +263,7 @@ export default function ThemeSelector({
                   {isSelected && (
                     <span
                       className="mel-theme-selector-check"
-                      aria-label="Active selection"
+                      aria-label={c.activeSelection}
                     >
                       <Check className="w-3 h-3 stroke-3" aria-hidden="true" />
                     </span>
@@ -272,7 +275,7 @@ export default function ThemeSelector({
 
           <div className="mel-theme-selector-menu-footer">
             <span className="text-[10px] text-(--muted-foreground) font-medium">
-              WCAG 2.2 AA Contrast Verified
+              {c.contrastVerified}
             </span>
           </div>
         </div>

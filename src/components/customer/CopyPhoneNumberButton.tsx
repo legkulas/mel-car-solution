@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { Copy, Check } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface CopyPhoneNumberButtonProps {
   /** The formatted phone number to copy (e.g. "+63 906 359 8012") */
@@ -27,6 +28,8 @@ export default function CopyPhoneNumberButton({
   className = '',
   accessibleLabel,
 }: CopyPhoneNumberButtonProps) {
+  const { translations } = useLanguage();
+  const c = translations.common;
   const [hasCopied, setHasCopied] = useState(false);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -75,7 +78,7 @@ export default function CopyPhoneNumberButton({
     }
   };
 
-  const defaultAriaLabel = accessibleLabel || `Kopyahin ang numerong ${phoneNumber}`;
+  const defaultAriaLabel = accessibleLabel || c.copyAria(phoneNumber);
 
   if (variant === 'badge') {
     return (
@@ -83,7 +86,7 @@ export default function CopyPhoneNumberButton({
         type="button"
         onClick={handleCopy}
         aria-label={defaultAriaLabel}
-        title={hasCopied ? 'Na-kopya na!' : `Kopyahin: ${phoneNumber}`}
+        title={hasCopied ? c.copied : `${c.copyAria(phoneNumber)}: ${phoneNumber}`}
         suppressHydrationWarning
         className={`mel-copy-badge-btn ${
           hasCopied
@@ -94,13 +97,13 @@ export default function CopyPhoneNumberButton({
         {hasCopied ? (
           <>
             <Check className="w-3.5 h-3.5 text-white" aria-hidden="true" />
-            <span>Copied!</span>
+            <span>{c.copied}</span>
           </>
         ) : (
           <Copy className="w-3.5 h-3.5" aria-hidden="true" />
         )}
         <span className="sr-only" role="status" aria-live="polite">
-          {hasCopied ? `Na-kopya ang numerong ${phoneNumber}` : ''}
+          {hasCopied ? c.copiedAria(phoneNumber) : ''}
         </span>
       </button>
     );
@@ -119,7 +122,7 @@ export default function CopyPhoneNumberButton({
       type="button"
       onClick={handleCopy}
       aria-label={defaultAriaLabel}
-      title={hasCopied ? 'Na-kopya na!' : `Kopyahin: ${phoneNumber}`}
+      title={hasCopied ? c.copied : `${c.copyAria(phoneNumber)}: ${phoneNumber}`}
       suppressHydrationWarning
       className={`mel-copy-icon-btn ${sizeClass} ${variantClass} ${className}`}
     >
@@ -136,7 +139,7 @@ export default function CopyPhoneNumberButton({
           aria-live="polite"
           className="mel-copy-toast-badge"
         >
-          Copied!
+          {c.copied}
         </span>
       )}
     </button>
