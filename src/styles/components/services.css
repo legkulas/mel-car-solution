@@ -51,12 +51,12 @@
   }
 
   .mel-services-contact-row {
-    @apply text-xs font-semibold flex flex-wrap items-center gap-2;
+    @apply text-xs font-semibold flex flex-col items-start gap-2;
     color: var(--muted-foreground);
   }
 
   .mel-services-contact-item {
-    @apply inline-flex items-center gap-1.5;
+    @apply inline-flex items-center gap-1.5 text-base;
   }
 
   .mel-services-phone-icon {

@@ -24,14 +24,6 @@ export default function MelTopBar() {
         <div className="mel-topbar-right">
           <span className="mel-topbar-label">{translations.topbar.helpText}</span>
           <div className="mel-topbar-phone-group">
-            <Image
-              src="/smartphone.svg"
-              alt=""
-              width={14}
-              height={14}
-              className="mel-topbar-phone-icon"
-              aria-hidden="true"
-            />
             <div className="mel-topbar-phone-item">
               <a
                 href="tel:+639063598012"

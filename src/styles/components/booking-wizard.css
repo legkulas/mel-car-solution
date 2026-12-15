@@ -288,17 +288,18 @@
     user-select: none;
     cursor: pointer;
     transition: var(--transition-interactive);
-    transform: scale(1);
-    will-change: transform;
+    transform: translateY(0);
+    will-change: transform, box-shadow;
   }
 
   .mel-slot-btn:hover:not(:disabled) {
-    transform: scale(1.03);
+    transform: translateY(-1px);
     border-color: var(--primary);
+    box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.08);
   }
 
   .mel-slot-btn:active:not(:disabled) {
-    transform: scale(0.97);
+    transform: translateY(0);
   }
 
   .mel-slot-btn:focus-visible {
@@ -364,13 +365,6 @@
     box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.3) !important;
   }
 
-  .mel-form-label {
-    display: block;
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--foreground);
-    margin-bottom: 0.25rem;
-  }
 
   /* Booking Confirmation Screen */
   .mel-booking-confirmed-card {
@@ -833,13 +827,6 @@
     color: var(--primary);
   }
 
-  .mel-slot-picker-tip {
-    @apply rounded-xl p-2.5 flex items-start gap-2 text-xs;
-    background-color: var(--surface-alt);
-    border: 1px solid var(--border);
-    color: var(--foreground);
-  }
-
   .mel-slot-picker-skeleton-grid {
     @apply grid grid-cols-2 sm:grid-cols-3 gap-3;
   }
@@ -865,26 +852,12 @@
   }
 
   .mel-slot-picker-container {
-    @apply space-y-3.5;
+    @apply mt-3.5 pt-2.5 border-t space-y-3.5;
+    border-top-color: var(--border);
   }
 
   .mel-slot-picker-grid {
     @apply grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3;
-  }
-
-  .mel-slot-bay-lock-notice {
-    @apply flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold border;
-    background-color: var(--success-bg, #ecfdf5);
-    color: var(--success-text, #065f46);
-    border-color: var(--success-border, #a7f3d0);
-  }
-
-  .mel-slot-bay-lock-icon {
-    @apply w-4 h-4 shrink-0 text-emerald-700;
-  }
-
-  .mel-slot-bay-lock-text {
-    @apply font-semibold;
   }
 
   .mel-slot-btn-label {

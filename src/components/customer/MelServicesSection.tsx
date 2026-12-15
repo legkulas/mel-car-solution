@@ -175,14 +175,6 @@ export default function MelServicesSection({
 
               <div className="mel-services-contact-row">
                 <div className="mel-services-contact-item">
-                  <Image
-                    src="/smartphone.svg"
-                    alt=""
-                    width={14}
-                    height={14}
-                    className="mel-services-phone-icon"
-                    aria-hidden="true"
-                  />
                   <span>{t.questionBeforeBook}</span>
                 </div>
                 <div className="mel-services-contact-item">
@@ -194,7 +186,6 @@ export default function MelServicesSection({
                   </a>
                   <CopyPhoneNumberButton phoneNumber="+63 906 359 8012" variant="badge" />
                 </div>
-                <span className="mel-services-phone-separator text-slate-400 select-none">/</span>
                 <div className="mel-services-contact-item">
                   <a
                     href="tel:+639332610344"

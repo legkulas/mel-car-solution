@@ -6,6 +6,7 @@
     "dev": "next dev --webpack",
     "build": "next build --webpack",
     "start": "next start",
+    "clean": "node -e \"try { require('fs').rmSync('.next', { recursive: true, force: true }); console.log('Cleaned .next directory'); } catch (e) { console.warn('Could not clean .next directory:', e.message); }\"",
     "lint": "eslint",
     "check": "tsc --noEmit && eslint"
   },

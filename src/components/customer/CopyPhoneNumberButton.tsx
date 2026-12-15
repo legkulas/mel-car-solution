@@ -79,6 +79,7 @@ export default function CopyPhoneNumberButton({
   };
 
   const defaultAriaLabel = accessibleLabel || c.copyAria(phoneNumber);
+  const buttonTitle = hasCopied ? c.copied : c.copyAria(phoneNumber);
 
   if (variant === 'badge') {
     return (
@@ -86,7 +87,7 @@ export default function CopyPhoneNumberButton({
         type="button"
         onClick={handleCopy}
         aria-label={defaultAriaLabel}
-        title={hasCopied ? c.copied : `${c.copyAria(phoneNumber)}: ${phoneNumber}`}
+        title={buttonTitle}
         suppressHydrationWarning
         className={`mel-copy-badge-btn ${
           hasCopied
@@ -122,7 +123,7 @@ export default function CopyPhoneNumberButton({
       type="button"
       onClick={handleCopy}
       aria-label={defaultAriaLabel}
-      title={hasCopied ? c.copied : `${c.copyAria(phoneNumber)}: ${phoneNumber}`}
+      title={buttonTitle}
       suppressHydrationWarning
       className={`mel-copy-icon-btn ${sizeClass} ${variantClass} ${className}`}
     >

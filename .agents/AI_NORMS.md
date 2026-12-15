@@ -491,3 +491,9 @@ Before any feature or fix is declared complete:
      - Must remain tracked by git (enforced via `!.env.example` in `.gitignore`).
    - **Ongoing Development Rule**:
      - Whenever adding or renaming an environment variable in code, update `.env.example` and document any local override behavior in `.env.local` as part of the same task.
+
+9. **Windows Next.js Dev Server & EBUSY Lock Prevention Standard**:
+   - **Root Cause & Mechanism**: On Windows NTFS, file watchers (such as VS Code's TypeScript Language Server or background file watchers) attach active OS directory handles (`ReadDirectoryChangesW`) to `.next/dev/types/` and `.next/dev/lock`. When Next.js restarts or recompiles, internal calls to `rmdir` fail with `EBUSY: resource busy or locked` (code -4082).
+   - **Watcher Exclusions**: Always enforce `"files.watcherExclude"` for `**/.next/**` and `**/node_modules/**` in `.vscode/settings.json` so IDE file watchers never lock generated build artifacts.
+   - **Cache Clean Routine**: Use `npm run clean` to safely remove `.next` if an orphaned process or crash leaves stale locks.
+   - **Orphan Process Resolution**: When a port or lock conflict occurs, terminate lingering Node processes using `taskkill /F /IM node.exe` before restarting `npm run dev`.

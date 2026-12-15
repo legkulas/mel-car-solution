@@ -74,8 +74,19 @@ export default function LanguageSelector({
 
   const handleSelectLanguage = (code: SupportedLanguage) => {
     setLanguage(code);
-    setIsOpen(false);
-    triggerRef.current?.focus();
+    const newIndex = AVAILABLE_LANGUAGES.findIndex((opt) => opt.code === code);
+    if (newIndex >= 0) {
+      setFocusedIndex(newIndex);
+    }
+  };
+
+  const handleBlur = (e: React.FocusEvent<HTMLDivElement>) => {
+    if (
+      e.relatedTarget &&
+      !dropdownRef.current?.contains(e.relatedTarget as Node)
+    ) {
+      setIsOpen(false);
+    }
   };
 
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -113,6 +124,7 @@ export default function LanguageSelector({
     <div
       ref={dropdownRef}
       onKeyDown={handleKeyDown}
+      onBlur={handleBlur}
       className={`mel-lang-selector-root relative z-60 inline-block text-left ${className}`}
     >
       {/* Trigger Button */}

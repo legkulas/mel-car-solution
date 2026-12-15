@@ -12,7 +12,7 @@
 import React, { useState, useEffect } from 'react';
 import { AppointmentTimeSlot } from '@/types/booking';
 import { useLanguage } from '@/context/LanguageContext';
-import { Clock, AlertCircle, Sparkles, ShieldCheck } from 'lucide-react';
+import { Clock, AlertCircle } from 'lucide-react';
 
 interface BookingSlotPickerProps {
   selectedCalendarDate: string; // Formatted 'YYYY-MM-DD'
@@ -26,8 +26,6 @@ export default function BookingSlotPicker({
   selectedCalendarDate,
   selectedSlotStartTimeIso,
   onSlotSelected,
-  serviceDurationMinutes,
-  serviceName,
 }: BookingSlotPickerProps) {
   const { translations } = useLanguage();
   const t = translations.slotPicker;
@@ -82,22 +80,6 @@ export default function BookingSlotPicker({
 
   return (
     <div className="mel-slot-picker-container">
-      <div className="mel-slot-picker-tip">
-        <Sparkles className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" aria-hidden="true" />
-        <p className="leading-snug">
-          <strong>{t.trafficTipTitle}</strong> {t.trafficTipDesc}
-        </p>
-      </div>
-
-      {serviceDurationMinutes && (
-        <div className="mel-slot-bay-lock-notice">
-          <ShieldCheck className="mel-slot-bay-lock-icon" aria-hidden="true" />
-          <span className="mel-slot-bay-lock-text">
-            {t.bayLockNotice(serviceName || 'service', serviceDurationMinutes)}
-          </span>
-        </div>
-      )}
-
       <div className="mel-slot-picker-header">
         <h3 className="mel-slot-picker-title">
           <Clock className="w-4 h-4 text-brand-primary" aria-hidden="true" />

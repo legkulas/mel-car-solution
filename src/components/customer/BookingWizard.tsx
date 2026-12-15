@@ -532,14 +532,6 @@ export default function BookingWizard({
         setValidationErrorKind('contact');
         return;
       }
-
-      if (
-        !customerVehicleDetails.manufacturerMake ||
-        !customerVehicleDetails.manufacturerMake.trim()
-      ) {
-        setValidationErrorKind('make');
-        return;
-      }
     }
 
     setCurrentWizardStep((previousStep) => previousStep + 1);
