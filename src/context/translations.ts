@@ -319,7 +319,7 @@ export const DICTIONARY: Record<SupportedLanguage, TranslationsMap> = {
       customerHint: 'We will send booking confirmation and updates via SMS to this number.',
       nameLabel: 'Full Name / Nickname',
       namePlaceholder: 'e.g. John Doe',
-      phoneLabel: 'Mobile Number (09XX...)',
+      phoneLabel: 'Mobile Number',
       emailLabel: 'Email Address',
       emailPlaceholder: 'name@example.com',
       vehicleLegend: 'Vehicle Information',

@@ -32,6 +32,8 @@ interface LanguageContextValue {
 
 const LanguageContext = createContext<LanguageContextValue | undefined>(undefined);
 
+const emptySubscribe = () => () => {};
+
 function subscribeLanguage(callback: () => void): () => void {
   if (typeof window === 'undefined') {
     return () => {};
@@ -69,16 +71,26 @@ function getLanguageServerSnapshot(): SupportedLanguage {
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const language = useSyncExternalStore(
+  const isMounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+
+  const syncedLanguage = useSyncExternalStore(
     subscribeLanguage,
     getLanguageSnapshot,
     getLanguageServerSnapshot
   );
 
+  const language = isMounted ? syncedLanguage : DEFAULT_LANGUAGE;
+
   // Synchronize HTML lang attribute whenever language changes
   useEffect(() => {
-    document.documentElement.lang = language === 'TL' ? 'fil-PH' : 'en-PH';
-  }, [language]);
+    if (isMounted) {
+      document.documentElement.lang = language === 'TL' ? 'fil-PH' : 'en-PH';
+    }
+  }, [language, isMounted]);
 
   const setLanguage = useCallback((newLang: SupportedLanguage) => {
     if (newLang !== 'EN' && newLang !== 'TL') {

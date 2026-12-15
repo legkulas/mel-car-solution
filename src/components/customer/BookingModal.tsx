@@ -51,7 +51,7 @@ export default function BookingModal({
   onClose,
   initialServiceId,
   initialStep = 1,
-  size = 'xl',
+  size = '2xl',
 }: BookingModalProps) {
   const { translations } = useLanguage();
   const t = translations.modal;

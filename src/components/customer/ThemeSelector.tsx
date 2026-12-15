@@ -76,6 +76,8 @@ function getThemeServerSnapshot(): string {
   return DEFAULT_THEME_ID;
 }
 
+const emptySubscribe = () => () => {};
+
 export default function ThemeSelector({
   activeThemeId = DEFAULT_THEME_ID,
   onThemeSelect,
@@ -83,6 +85,11 @@ export default function ThemeSelector({
 }: ThemeSelectorProps) {
   const { translations } = useLanguage();
   const c = translations.common;
+  const isMounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -95,10 +102,13 @@ export default function ThemeSelector({
 
   // Synchronize HTML data-theme attribute whenever theme changes
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', syncedTheme);
-  }, [syncedTheme]);
+    if (isMounted) {
+      document.documentElement.setAttribute('data-theme', syncedTheme);
+    }
+  }, [syncedTheme, isMounted]);
 
-  const currentThemeId = activeThemeId !== DEFAULT_THEME_ID ? activeThemeId : syncedTheme;
+  const effectiveSyncedTheme = isMounted ? syncedTheme : DEFAULT_THEME_ID;
+  const currentThemeId = activeThemeId !== DEFAULT_THEME_ID ? activeThemeId : effectiveSyncedTheme;
 
   // Identify active theme from registry
   const activeTheme: ThemeOption =

@@ -16,7 +16,7 @@ import {
   CustomerContactInformation,
   CustomerVehicleInformation,
 } from '@/types/booking';
-import { User, Car, Sparkles, ChevronDown, ChevronUp, PlusCircle } from 'lucide-react';
+import { User, Car, FileText, Sparkles, ChevronDown, ChevronUp, PlusCircle } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { getMatchingVehicleModels } from '@/data/vehicleModels';
 
@@ -111,10 +111,6 @@ export default function VehicleForm({
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, []);
-
-  useEffect(() => {
-    setHighlightedSuggestionIndex(-1);
-  }, [customerVehicleDetails.manufacturerMake]);
 
   const handleSelectModel = (chosenModel: string) => {
     onCustomerVehicleChange({
@@ -227,6 +223,9 @@ export default function VehicleForm({
 
         <div className="mel-form-row customer-contact-row grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div className="mel-form-field customer-name-field">
+            <label htmlFor="customer-full-name-input" className="mel-form-label">
+              {t.nameLabel} <span className="mel-form-required-star text-red-600" aria-hidden="true">*</span>
+            </label>
             <input
               id="customer-full-name-input"
               name="customerFullName"
@@ -255,6 +254,9 @@ export default function VehicleForm({
           </div>
 
           <div className="mel-form-field customer-phone-field">
+            <label htmlFor="customer-phone-number-input" className="mel-form-label">
+              {t.phoneLabel} <span className="mel-form-required-star text-red-600" aria-hidden="true">*</span>
+            </label>
             <input
               id="customer-phone-number-input"
               name="customerPhoneNumber"
@@ -283,6 +285,9 @@ export default function VehicleForm({
           </div>
 
           <div className="mel-form-field customer-email-field sm:col-span-2">
+            <label htmlFor="customer-email-address-input" className="mel-form-label">
+              {t.emailLabel} <span className="mel-form-required-star text-red-600" aria-hidden="true">*</span>
+            </label>
             <input
               id="customer-email-address-input"
               name="customerEmailAddress"
@@ -317,6 +322,7 @@ export default function VehicleForm({
         <legend className="mel-form-legend">
           <Car className="w-4 h-4 text-[#CE7F20]" aria-hidden="true" />
           <span>{t.vehicleLegend}</span>
+          <span className="text-gray-400 font-normal text-xs">({common.optional})</span>
         </legend>
 
         {/* 1-Tap Quick Make Suggestions */}
@@ -335,6 +341,7 @@ export default function VehicleForm({
                   onCustomerVehicleChange({
                     manufacturerMake: popularMake,
                   });
+                  setHighlightedSuggestionIndex(-1);
                 }}
                 className={`mel-make-chip ${
                   !isOtherMakeActive &&
@@ -361,6 +368,7 @@ export default function VehicleForm({
                     manufacturerMake: '',
                   });
                 }
+                setHighlightedSuggestionIndex(-1);
                 makeInputRef.current?.focus();
               }}
               className={`mel-make-chip ${
@@ -376,6 +384,9 @@ export default function VehicleForm({
 
         <div className="mel-form-row grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-3">
           <div className="mel-form-field">
+            <label htmlFor="vehicle-manufacturer-make-input" className="mel-form-label">
+              {t.makeLabel}
+            </label>
             <input
               ref={makeInputRef}
               id="vehicle-manufacturer-make-input"
@@ -404,6 +415,9 @@ export default function VehicleForm({
           </div>
 
           <div className="mel-form-field relative" ref={modelSuggestionsContainerRef}>
+            <label htmlFor="vehicle-model-name-input" className="mel-form-label">
+              {t.modelLabel}
+            </label>
             <input
               ref={modelInputRef}
               id="vehicle-model-name-input"
@@ -514,6 +528,9 @@ export default function VehicleForm({
           <div className="mel-form-accordion-body p-4 pt-1 border-t border-(--border) space-y-4">
             <div className="mel-form-row grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2">
               <div className="mel-form-field">
+                <label htmlFor="vehicle-license-plate-input" className="mel-form-label">
+                  {t.plateLabel}
+                </label>
                 <input
                   id="vehicle-license-plate-input"
                   name="vehicleLicensePlate"
@@ -531,6 +548,9 @@ export default function VehicleForm({
               </div>
 
               <div className="mel-form-field">
+                <label htmlFor="vehicle-model-year-input" className="mel-form-label">
+                  {t.yearLabel}
+                </label>
                 <input
                   id="vehicle-model-year-input"
                   name="vehicleModelYear"
@@ -551,6 +571,9 @@ export default function VehicleForm({
               </div>
 
               <div className="mel-form-field">
+                <label htmlFor="vehicle-odometer-input" className="mel-form-label">
+                  {t.odometerLabel}
+                </label>
                 <input
                   id="vehicle-odometer-input"
                   name="vehicleOdometer"
@@ -570,6 +593,13 @@ export default function VehicleForm({
             </div>
 
             <div className="mel-form-field space-y-1.5">
+              <label
+                htmlFor="customer-symptoms-notes-textarea"
+                className="mel-form-label flex items-center gap-1.5"
+              >
+                <FileText className="w-3.5 h-3.5 text-[#CE7F20]" aria-hidden="true" />
+                <span>{t.symptomsLabel}</span>
+              </label>
               <textarea
                 id="customer-symptoms-notes-textarea"
                 name="customerAdditionalNotes"

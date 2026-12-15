@@ -260,7 +260,7 @@ export default function Home() {
         onClose={handleCloseBookingModal}
         initialServiceId={selectedServiceId}
         initialStep={modalInitialStep}
-        size="xl"
+        size="2xl"
       />
 
       {/* 14. Floating Scroll-to-Top Button */}

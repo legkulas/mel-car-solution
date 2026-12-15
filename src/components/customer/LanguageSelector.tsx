@@ -136,6 +136,7 @@ export default function LanguageSelector({
         aria-expanded={isOpen}
         aria-controls="mel-language-selector-menu"
         aria-label={`${c.language}: ${activeOption.name} (${activeOption.code})`}
+        suppressHydrationWarning
         onClick={() => {
           setIsOpen((prev) => !prev);
           if (!isOpen) {
