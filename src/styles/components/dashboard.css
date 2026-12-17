@@ -492,4 +492,76 @@
   .mel-dashboard-badge-confirmed {
     @apply bg-amber-50 text-amber-700 border-amber-200;
   }
+
+  .mel-admin-gate-overlay {
+    @apply min-h-screen flex items-center justify-center p-4 bg-slate-950/95 backdrop-blur-md;
+  }
+
+  .mel-admin-gate-card {
+    @apply w-full max-w-sm rounded-2xl border p-6 sm:p-8 shadow-2xl flex flex-col items-center text-center;
+    background-color: var(--surface);
+    border-color: var(--border);
+  }
+
+  .mel-admin-gate-icon-box {
+    @apply w-14 h-14 rounded-full flex items-center justify-center mb-4 border;
+    background-color: var(--primary-subtle, rgba(206, 127, 32, 0.15));
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .mel-admin-gate-title {
+    @apply text-xl font-black text-slate-100 tracking-tight;
+  }
+  [data-theme="theme-light"] .mel-admin-gate-title {
+    @apply text-slate-900;
+  }
+
+  .mel-admin-gate-subtitle {
+    @apply text-xs sm:text-sm text-slate-400 mt-1 mb-6 max-w-xs;
+  }
+  [data-theme="theme-light"] .mel-admin-gate-subtitle {
+    @apply text-slate-600;
+  }
+
+  .mel-admin-gate-form {
+    @apply w-full space-y-4;
+  }
+
+  .mel-admin-gate-input {
+    @apply w-full text-center text-2xl font-mono tracking-widest py-3 px-4 rounded-xl border font-bold;
+    background-color: var(--surface-alt);
+    border-color: var(--border);
+    color: var(--foreground);
+  }
+  .mel-admin-gate-input:focus {
+    @apply outline-none ring-2 ring-amber-500 border-amber-500;
+  }
+
+  .mel-admin-gate-keypad {
+    @apply grid grid-cols-3 gap-2 w-full pt-2;
+  }
+
+  .mel-admin-gate-key-btn {
+    @apply py-3 rounded-xl border text-lg font-bold font-mono transition-colors active:scale-95;
+    background-color: var(--surface-alt);
+    border-color: var(--border);
+    color: var(--foreground);
+  }
+  .mel-admin-gate-key-btn:hover {
+    border-color: var(--primary);
+  }
+
+  .mel-admin-gate-submit-btn {
+    @apply w-full py-3.5 rounded-xl font-extrabold text-sm tracking-wide shadow-md transition-colors;
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+  .mel-admin-gate-submit-btn:hover {
+    background-color: var(--primary-hover);
+  }
+
+  .mel-admin-gate-back-link {
+    @apply inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-amber-400 transition-colors pt-2;
+  }
 }

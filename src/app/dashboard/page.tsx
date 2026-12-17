@@ -16,13 +16,11 @@ import {
   PlayCircle,
   XCircle,
   ChevronLeft,
-  Phone,
-  MessageSquare,
   PauseCircle,
   Power,
-  Calendar,
   RefreshCw,
   Database,
+  Lock,
 } from 'lucide-react';
 import { AppointmentLifecycleStatus } from '@/types/booking';
 import {
@@ -35,10 +33,16 @@ import {
   fetchLiveDashboardAppointments,
   updateAppointmentLifecycleStatus,
 } from '@/app/actions/dashboard';
+import { logoutAdmin } from '@/app/actions/auth';
 import ThemeSelector from '@/components/customer/ThemeSelector';
 import LanguageSelector from '@/components/customer/LanguageSelector';
 import { useLanguage } from '@/context/LanguageContext';
 import { useGarageStatus } from '@/context/GarageStatusContext';
+import GarageControlBar from '@/components/dashboard/GarageControlBar';
+import DayBucketNavigator from '@/components/dashboard/DayBucketNavigator';
+import DailyMetricsOverview from '@/components/dashboard/DailyMetricsOverview';
+import AppointmentQueueCard from '@/components/dashboard/AppointmentQueueCard';
+import AdminAuthGate from '@/components/dashboard/AdminAuthGate';
 
 
 
@@ -200,8 +204,14 @@ export default function MechanicDashboard() {
     }
   );
 
+  const handleLockConsole = async () => {
+    await logoutAdmin();
+    window.location.reload();
+  };
+
   return (
-    <div className="mel-dashboard-root">
+    <AdminAuthGate>
+      <div className="mel-dashboard-root">
       {/* Dashboard Header Banner */}
       <header role="banner" className="mel-dashboard-header">
         <div className="mel-dashboard-header-inner">
@@ -235,6 +245,17 @@ export default function MechanicDashboard() {
           <div className="mel-dashboard-header-actions">
             <LanguageSelector />
             <ThemeSelector />
+
+            <button
+              type="button"
+              onClick={handleLockConsole}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors focus:outline-none focus:ring-2 focus:ring-(--brand)"
+              title={language === 'TL' ? 'I-lock ang dashboard' : 'Lock workshop console'}
+              aria-label={language === 'TL' ? 'I-lock ang dashboard' : 'Lock workshop console'}
+            >
+              <Lock className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" />
+              <span>{language === 'TL' ? 'I-lock' : 'Lock'}</span>
+            </button>
 
             {isLiveDatabase ? (
               <span
@@ -298,160 +319,17 @@ export default function MechanicDashboard() {
           </div>
         )}
         {/* Garage Availability Controls (1-Tap Workshop Status) */}
-        <section aria-label="1-Tap Garage Status Controls" className="mel-dashboard-garage-control">
-          <div className="mel-dashboard-garage-control-label-group">
-            <span className="mel-dashboard-garage-control-title">
-              <Calendar className="mel-dashboard-garage-control-icon" aria-hidden="true" />
-              <span>{d.statusSectionTitle}:</span>
-            </span>
-          </div>
+        <GarageControlBar />
 
-          <div className="mel-dashboard-garage-control-btns">
-            <button
-              type="button"
-              onClick={() => setGarageStatus('open')}
-              className={`mel-dashboard-status-toggle-btn ${
-                garageStatus === 'open'
-                  ? 'mel-dashboard-status-toggle-btn-open'
-                  : 'mel-dashboard-status-toggle-btn-inactive'
-              }`}
-            >
-              {d.statusOpen}
-            </button>
-            <button
-              type="button"
-              onClick={() => setGarageStatus('lunch_pause')}
-              className={`mel-dashboard-status-toggle-btn ${
-                garageStatus === 'lunch_pause'
-                  ? 'mel-dashboard-status-toggle-btn-pause'
-                  : 'mel-dashboard-status-toggle-btn-inactive'
-              }`}
-            >
-              {d.statusLunch}
-            </button>
-            <button
-              type="button"
-              onClick={() => setGarageStatus('day_closed')}
-              className={`mel-dashboard-status-toggle-btn ${
-                garageStatus === 'day_closed'
-                  ? 'mel-dashboard-status-toggle-btn-closed'
-                  : 'mel-dashboard-status-toggle-btn-inactive'
-              }`}
-            >
-              {d.statusClosed}
-            </button>
-          </div>
-        </section>
+        {/* Day Navigation Strip (Yesterday / Today / Tomorrow / Upcoming) */}
+        <DayBucketNavigator
+          activeDayBucket={activeDayBucket}
+          onSelectDayBucket={setActiveDayBucket}
+          appointmentsByDayCount={appointmentsByDayCount}
+        />
 
-        {/* Day Navigation Strip (Yesterday / Today / Tomorrow) */}
-        <section aria-label="Bay schedule day navigator" className="mel-dashboard-day-nav">
-          <button
-            type="button"
-            onClick={() => setActiveDayBucket('yesterday')}
-            className={`mel-dashboard-day-nav-btn ${
-              activeDayBucket === 'yesterday'
-                ? 'mel-dashboard-day-nav-btn-active-yesterday'
-                : 'mel-dashboard-day-nav-btn-inactive'
-            }`}
-          >
-            <span>{d.dayYesterday}</span>
-            <span className="mel-dashboard-day-nav-count-badge">
-              {appointmentsByDayCount.yesterday}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveDayBucket('today')}
-            className={`mel-dashboard-day-nav-btn ${
-              activeDayBucket === 'today'
-                ? 'mel-dashboard-day-nav-btn-active-today'
-                : 'mel-dashboard-day-nav-btn-inactive'
-            }`}
-          >
-            <span>{d.dayToday}</span>
-            <span className="mel-dashboard-day-nav-count-badge">
-              {appointmentsByDayCount.today}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveDayBucket('tomorrow')}
-            className={`mel-dashboard-day-nav-btn ${
-              activeDayBucket === 'tomorrow'
-                ? 'mel-dashboard-day-nav-btn-active-tomorrow'
-                : 'mel-dashboard-day-nav-btn-inactive'
-            }`}
-          >
-            <span>{d.dayTomorrow}</span>
-            <span className="mel-dashboard-day-nav-count-badge">
-              {appointmentsByDayCount.tomorrow}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveDayBucket('upcoming')}
-            className={`mel-dashboard-day-nav-btn ${
-              activeDayBucket === 'upcoming'
-                ? 'mel-dashboard-day-nav-btn-active-today'
-                : 'mel-dashboard-day-nav-btn-inactive'
-            }`}
-          >
-            <span>{d.dayUpcoming}</span>
-            <span className="mel-dashboard-day-nav-count-badge">
-              {appointmentsByDayCount.upcoming}
-            </span>
-          </button>
-        </section>
-        <section aria-labelledby="daily-metrics-heading">
-          <h2 id="daily-metrics-heading" className="sr-only">
-            Daily Service Bay Metrics
-          </h2>
-
-          <div className="mel-dashboard-metrics-grid">
-            <div className="mel-dashboard-metric-card">
-              <span className="mel-dashboard-metric-label">Total Booked</span>
-              <p className="mel-dashboard-metric-value">
-                {scheduledAppointments.length}
-              </p>
-            </div>
-
-            <div className="mel-dashboard-metric-card">
-              <span className="mel-dashboard-metric-label mel-dashboard-metric-emerald">Completed</span>
-              <p className="mel-dashboard-metric-value mel-dashboard-metric-emerald">
-                {
-                  scheduledAppointments.filter(
-                    (item) => item.currentStatus === 'completed'
-                  ).length
-                }
-              </p>
-            </div>
-
-            <div className="mel-dashboard-metric-card">
-              <span className="mel-dashboard-metric-label mel-dashboard-metric-brand">Active in Bay</span>
-              <p className="mel-dashboard-metric-value mel-dashboard-metric-brand">
-                {
-                  scheduledAppointments.filter(
-                    (item) => item.currentStatus === 'in_progress'
-                  ).length
-                }
-              </p>
-            </div>
-
-            <div className="mel-dashboard-metric-card">
-              <span className="mel-dashboard-metric-label mel-dashboard-metric-amber">Upcoming Queue</span>
-              <p className="mel-dashboard-metric-value mel-dashboard-metric-amber">
-                {
-                  scheduledAppointments.filter(
-                    (item) => item.currentStatus === 'confirmed'
-                  ).length
-                }
-              </p>
-            </div>
-          </div>
-        </section>
+        {/* Daily Service Bay Metrics */}
+        <DailyMetricsOverview scheduledAppointments={scheduledAppointments} />
 
         {/* Toolbar & Filter Tabs */}
         <section aria-label="Appointment queue filters" className="mel-dashboard-toolbar">
@@ -519,161 +397,19 @@ export default function MechanicDashboard() {
               {d.noAppointmentsTitle} - {d.noAppointmentsDesc}
             </div>
           ) : (
-            filteredAppointmentsList.map((appointmentItem) => {
-              const appointmentHeadingId = `appointment-heading-${appointmentItem.appointmentId}`;
-
-              return (
-                <article
-                  key={appointmentItem.appointmentId}
-                  aria-labelledby={appointmentHeadingId}
-                  className="mel-dashboard-appointment-card"
-                >
-                  <div className="mel-dashboard-card-top">
-                    <div className="mel-dashboard-time-badge">
-                      <Clock className="mel-dashboard-time-icon" aria-hidden="true" />
-                      <h3
-                        id={appointmentHeadingId}
-                        className="mel-dashboard-time-text"
-                      >
-                        {appointmentItem.appointmentDateString && activeDayBucket === 'upcoming'
-                          ? `${appointmentItem.appointmentDateString} • `
-                          : ''}
-                        {appointmentItem.formattedTimeWindow}
-                      </h3>
-                    </div>
-                    <div className="mel-dashboard-badge-wrap">{renderStatusBadge(appointmentItem.currentStatus)}</div>
-                  </div>
-
-                  <div className="mel-dashboard-detail-grid">
-                    <div className="mel-dashboard-detail-col">
-                      <span className="mel-dashboard-detail-label">
-                        {d.customerLabel}
-                      </span>
-                      <p className="mel-dashboard-detail-value">
-                        {appointmentItem.customerFullName}
-                      </p>
-                      <a
-                        href={`tel:${appointmentItem.customerPhoneNumber}`}
-                        aria-label={`Call customer ${appointmentItem.customerFullName} at ${appointmentItem.customerPhoneNumber}`}
-                        className="mel-dashboard-phone-link"
-                      >
-                        <Image
-                          src="/smartphone.svg"
-                          alt=""
-                          width={14}
-                          height={14}
-                          className="mel-dashboard-phone-icon"
-                          aria-hidden="true"
-                        />
-                        <span>{appointmentItem.customerPhoneNumber}</span>
-                      </a>
-                    </div>
-
-                    <div className="mel-dashboard-detail-col">
-                      <span className="mel-dashboard-detail-label">
-                        {d.vehicleLabel}
-                      </span>
-                      <p className="mel-dashboard-detail-subtext">
-                        {appointmentItem.vehicleDescription}
-                      </p>
-                      <span className="mel-dashboard-plate-badge">
-                        {appointmentItem.vehicleLicensePlate}
-                      </span>
-                    </div>
-
-                    <div className="mel-dashboard-detail-col">
-                      <span className="mel-dashboard-detail-label">
-                        {d.serviceLabel}
-                      </span>
-                      <p className="mel-dashboard-detail-subtext">
-                        {appointmentItem.requestedServiceName}
-                      </p>
-                    </div>
-                  </div>
-
-                  {appointmentItem.customerSymptomNotes && (
-                    <div className="mel-dashboard-notes-box">
-                      <strong>{d.notesLabel}:</strong>{' '}
-                      {appointmentItem.customerSymptomNotes}
-                    </div>
-                  )}
-
-                  {/* Workflow Action Buttons with Grease-Friendly Touch Targets & Direct Phone Triggers */}
-                  <div className="mel-dashboard-actions-row">
-                    {appointmentItem.currentStatus !== 'in_progress' &&
-                      appointmentItem.currentStatus !== 'completed' && (
-                        <button
-                          type="button"
-                          onClick={() =>
-                            handleUpdateAppointmentStatus(
-                              appointmentItem.appointmentId,
-                              'in_progress'
-                            )
-                          }
-                          className="mel-dashboard-action-btn-start"
-                        >
-                          <PlayCircle className="mel-dashboard-action-btn-icon" aria-hidden="true" />
-                          <span>{d.acceptToBayAction}</span>
-                        </button>
-                      )}
-
-                    {appointmentItem.currentStatus !== 'completed' && (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          handleUpdateAppointmentStatus(
-                            appointmentItem.appointmentId,
-                            'completed'
-                          )
-                        }
-                        className="mel-dashboard-action-btn-complete"
-                      >
-                        <CheckCircle className="mel-dashboard-action-btn-icon" aria-hidden="true" />
-                        <span>{d.markCompletedAction}</span>
-                      </button>
-                    )}
-
-                    {/* Direct Quick Customer Communication */}
-                    <a
-                      href={`tel:${appointmentItem.customerPhoneNumber}`}
-                      className="mel-dashboard-quick-call-btn"
-                      aria-label={`${d.callAction} ${appointmentItem.customerFullName}`}
-                    >
-                      <Phone className="mel-dashboard-quick-call-icon" aria-hidden="true" />
-                      <span>{d.callAction}</span>
-                    </a>
-
-                    <a
-                      href={`sms:${appointmentItem.customerPhoneNumber}?body=Magandang%20araw%20po%20mula%20sa%20Mel%20Gives%20Car%20Solution.%20Tungkol%20po%20sa%20inyong%20appointment%3A`}
-                      className="mel-dashboard-quick-sms-btn"
-                      aria-label={`${d.smsAction} ${appointmentItem.customerFullName}`}
-                    >
-                      <MessageSquare className="mel-dashboard-quick-sms-icon" aria-hidden="true" />
-                      <span>{d.smsAction}</span>
-                    </a>
-
-                    {appointmentItem.currentStatus !== 'cancelled' && (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          handleUpdateAppointmentStatus(
-                            appointmentItem.appointmentId,
-                            'cancelled'
-                          )
-                        }
-                        className="mel-dashboard-action-btn-cancel"
-                      >
-                        <XCircle className="mel-dashboard-action-btn-cancel-icon" aria-hidden="true" />
-                        <span>{d.cancelAction}</span>
-                      </button>
-                    )}
-                  </div>
-                </article>
-              );
-            })
+            filteredAppointmentsList.map((appointmentItem) => (
+              <AppointmentQueueCard
+                key={appointmentItem.appointmentId}
+                appointmentItem={appointmentItem}
+                activeDayBucket={activeDayBucket}
+                onUpdateStatus={handleUpdateAppointmentStatus}
+                renderStatusBadge={renderStatusBadge}
+              />
+            ))
           )}
         </section>
       </main>
     </div>
+  </AdminAuthGate>
   );
 }
