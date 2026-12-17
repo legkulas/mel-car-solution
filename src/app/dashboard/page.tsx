@@ -7,7 +7,7 @@
  * Built strictly according to W3C semantic markup and WCAG AA accessibility standards.
  */
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -36,6 +36,8 @@ import {
   updateAppointmentLifecycleStatus,
 } from '@/app/actions/dashboard';
 import ThemeSelector from '@/components/customer/ThemeSelector';
+import LanguageSelector from '@/components/customer/LanguageSelector';
+import { useLanguage } from '@/context/LanguageContext';
 
 
 
@@ -44,6 +46,9 @@ import ThemeSelector from '@/components/customer/ThemeSelector';
 
 
 export default function MechanicDashboard() {
+  const { language, translations } = useLanguage();
+  const d = translations.dashboard;
+
   const [scheduledAppointments, setScheduledAppointments] = useState<
     DashboardAppointmentItem[]
   >([]);
@@ -58,32 +63,42 @@ export default function MechanicDashboard() {
   const [garageStatus, setGarageStatus] =
     useState<GarageOperationalStatus>('open');
 
-  const loadAppointments = useCallback(async () => {
-    setIsLoading(true);
-    setErrorMessage(null);
-
-    try {
-      const response = await fetchLiveDashboardAppointments();
-      setScheduledAppointments(response.appointments);
-      setIsLiveDatabase(response.isLiveDatabase);
-
-      if (response.errorMessage) {
-        setErrorMessage(response.errorMessage);
-      }
-    } catch (unexpectedError) {
-      const errorString =
-        unexpectedError instanceof Error
-          ? unexpectedError.message
-          : 'Error retrieving appointments.';
-      setErrorMessage(errorString);
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
-
   useEffect(() => {
-    loadAppointments();
-  }, [loadAppointments]);
+    let isCancelled = false;
+
+    async function initializeAppointments() {
+      try {
+        const response = await fetchLiveDashboardAppointments();
+
+        if (!isCancelled) {
+          setScheduledAppointments(response.appointments);
+          setIsLiveDatabase(response.isLiveDatabase);
+
+          if (response.errorMessage) {
+            setErrorMessage(response.errorMessage);
+          }
+        }
+      } catch (unexpectedError) {
+        if (!isCancelled) {
+          const errorString =
+            unexpectedError instanceof Error
+              ? unexpectedError.message
+              : 'Error retrieving appointments.';
+          setErrorMessage(errorString);
+        }
+      } finally {
+        if (!isCancelled) {
+          setIsLoading(false);
+        }
+      }
+    }
+
+    initializeAppointments();
+
+    return () => {
+      isCancelled = true;
+    };
+  }, []);
 
   const handleUpdateAppointmentStatus = async (
     targetAppointmentId: string,
@@ -148,39 +163,42 @@ export default function MechanicDashboard() {
         return (
           <span className="mel-dashboard-badge mel-dashboard-badge-completed">
             <CheckCircle className="mel-dashboard-badge-icon" aria-hidden="true" />
-            <span>Completed</span>
+            <span>{d.statusCompletedBadge}</span>
           </span>
         );
       case 'in_progress':
         return (
           <span className="mel-dashboard-badge mel-dashboard-badge-in-progress">
             <PlayCircle className="mel-dashboard-badge-icon" aria-hidden="true" />
-            <span>Active In Bay</span>
+            <span>{d.statusInProgressBadge}</span>
           </span>
         );
       case 'cancelled':
         return (
           <span className="mel-dashboard-badge mel-dashboard-badge-cancelled">
             <XCircle className="mel-dashboard-badge-icon" aria-hidden="true" />
-            <span>Cancelled</span>
+            <span>{d.statusCancelledBadge}</span>
           </span>
         );
       default:
         return (
           <span className="mel-dashboard-badge mel-dashboard-badge-confirmed">
             <Clock className="mel-dashboard-badge-icon" aria-hidden="true" />
-            <span>Confirmed Slot</span>
+            <span>{d.statusConfirmedBadge}</span>
           </span>
         );
     }
   }
 
-  const currentDateDisplayString = new Date().toLocaleDateString('en-US', {
-    weekday: 'long',
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  });
+  const currentDateDisplayString = new Date().toLocaleDateString(
+    language === 'TL' ? 'fil-PH' : 'en-US',
+    {
+      weekday: 'long',
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+    }
+  );
 
   return (
     <div className="mel-dashboard-root">
@@ -208,65 +226,50 @@ export default function MechanicDashboard() {
 
             <div className="mel-dashboard-brand-text">
               <h1 className="mel-dashboard-title">
-                Mel&apos;s Workshop Dashboard
+                {d.dashboardTitle}
               </h1>
-              <p className="mel-dashboard-subtitle">Bay Schedule & Queue Control</p>
+              <p className="mel-dashboard-subtitle">{d.dashboardSubtitle}</p>
             </div>
           </div>
 
           <div className="mel-dashboard-header-actions">
+            <LanguageSelector />
             <ThemeSelector />
 
             {isLiveDatabase ? (
               <span
                 className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full border bg-emerald-50 text-emerald-800 border-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800"
-                title="Connected directly to Supabase PostgreSQL"
+                title={d.liveDbTitle}
               >
                 <Database className="w-3 h-3 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-                <span>Live DB</span>
+                <span>{d.liveDbBadge}</span>
               </span>
             ) : (
               <span
                 className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full border bg-amber-50 text-amber-800 border-amber-300 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800"
-                title="Operating with demonstration records"
+                title={d.demoDataTitle}
               >
-                <span>Demo Data</span>
+                <span>{d.demoDataBadge}</span>
               </span>
             )}
-
-            <button
-              type="button"
-              onClick={loadAppointments}
-              disabled={isLoading}
-              suppressHydrationWarning
-              className="inline-flex items-center justify-center min-w-11 min-h-11 px-3 py-1.5 rounded-xl border border-(--border) bg-(--surface) text-(--foreground) text-xs font-medium hover:bg-(--surface-alt) transition-colors focus:outline-none disabled:opacity-60 cursor-pointer"
-              aria-label="Refresh bay appointments"
-              title="I-refresh ang mga booking"
-            >
-              <RefreshCw
-                className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin text-(--brand)' : ''}`}
-                aria-hidden="true"
-              />
-              <span className="hidden sm:inline ml-1.5">Refresh</span>
-            </button>
 
             <div className="mel-dashboard-status-indicator-group">
               {garageStatus === 'open' && (
                 <span className="mel-dashboard-indicator-pill mel-dashboard-indicator-pill-open">
                   <span className="mel-dashboard-indicator-dot" />
-                  Bukas ang Garahe
+                  {d.statusOpen}
                 </span>
               )}
               {garageStatus === 'lunch_pause' && (
                 <span className="mel-dashboard-indicator-pill mel-dashboard-indicator-pill-pause">
                   <PauseCircle className="mel-dashboard-indicator-icon-pause" />
-                  Lunch Break (1-Hr Pause)
+                  {d.statusLunch}
                 </span>
               )}
               {garageStatus === 'day_closed' && (
                 <span className="mel-dashboard-indicator-pill mel-dashboard-indicator-pill-closed">
                   <Power className="mel-dashboard-indicator-icon-closed" />
-                  Sarado Ngayong Araw
+                  {d.statusClosed}
                 </span>
               )}
             </div>
@@ -299,10 +302,7 @@ export default function MechanicDashboard() {
           <div className="mel-dashboard-garage-control-label-group">
             <span className="mel-dashboard-garage-control-title">
               <Calendar className="mel-dashboard-garage-control-icon" aria-hidden="true" />
-              <span>Status ng Garahe ni Kuya Mel:</span>
-            </span>
-            <span className="mel-dashboard-garage-control-desc">
-              (1-tap para i-pause ang online reservations)
+              <span>{d.statusSectionTitle}:</span>
             </span>
           </div>
 
@@ -316,7 +316,7 @@ export default function MechanicDashboard() {
                   : 'mel-dashboard-status-toggle-btn-inactive'
               }`}
             >
-              🟢 Bukas (Open)
+              {d.statusOpen}
             </button>
             <button
               type="button"
@@ -327,7 +327,7 @@ export default function MechanicDashboard() {
                   : 'mel-dashboard-status-toggle-btn-inactive'
               }`}
             >
-              🥪 Lunch Break
+              {d.statusLunch}
             </button>
             <button
               type="button"
@@ -338,7 +338,7 @@ export default function MechanicDashboard() {
                   : 'mel-dashboard-status-toggle-btn-inactive'
               }`}
             >
-              🛑 Sarado Muna
+              {d.statusClosed}
             </button>
           </div>
         </section>
@@ -354,7 +354,7 @@ export default function MechanicDashboard() {
                 : 'mel-dashboard-day-nav-btn-inactive'
             }`}
           >
-            <span>Kahapon</span>
+            <span>{d.dayYesterday}</span>
             <span className="mel-dashboard-day-nav-count-badge">
               {appointmentsByDayCount.yesterday}
             </span>
@@ -369,7 +369,7 @@ export default function MechanicDashboard() {
                 : 'mel-dashboard-day-nav-btn-inactive'
             }`}
           >
-            <span>🟢 NGAYON (Today)</span>
+            <span>{d.dayToday}</span>
             <span className="mel-dashboard-day-nav-count-badge">
               {appointmentsByDayCount.today}
             </span>
@@ -384,7 +384,7 @@ export default function MechanicDashboard() {
                 : 'mel-dashboard-day-nav-btn-inactive'
             }`}
           >
-            <span>Bukas (Tomorrow)</span>
+            <span>{d.dayTomorrow}</span>
             <span className="mel-dashboard-day-nav-count-badge">
               {appointmentsByDayCount.tomorrow}
             </span>
@@ -399,7 +399,7 @@ export default function MechanicDashboard() {
                 : 'mel-dashboard-day-nav-btn-inactive'
             }`}
           >
-            <span>Susunod (Upcoming)</span>
+            <span>{d.dayUpcoming}</span>
             <span className="mel-dashboard-day-nav-count-badge">
               {appointmentsByDayCount.upcoming}
             </span>
@@ -465,12 +465,12 @@ export default function MechanicDashboard() {
                 const isTabActive = activeFilterTab === filterTabIdentifier;
                 const tabDisplayLabel =
                   filterTabIdentifier === 'all'
-                    ? 'Lahat (All)'
+                    ? d.filterAll
                     : filterTabIdentifier === 'confirmed'
-                    ? 'Papasok (Queue)'
+                    ? d.filterQueue
                     : filterTabIdentifier === 'in_progress'
-                    ? 'Nasa Garahe'
-                    : 'Tapos Na';
+                    ? d.filterInBay
+                    : d.filterCompleted;
 
                 return (
                   <button
@@ -493,7 +493,7 @@ export default function MechanicDashboard() {
           </div>
 
           <div className="mel-dashboard-counter">
-            {filteredAppointmentsList.length} sasakyan sa listahan
+            {d.appointmentsCount(filteredAppointmentsList.length, activeDayBucket)}
           </div>
         </section>
 
@@ -509,14 +509,14 @@ export default function MechanicDashboard() {
               className="mel-dashboard-empty-state flex items-center justify-center gap-2"
             >
               <RefreshCw className="w-4 h-4 animate-spin text-(--brand)" aria-hidden="true" />
-              <span>Ikinakarga ang mga appointment mula sa database...</span>
+              <span>{d.loadingAppointments}</span>
             </div>
           ) : filteredAppointmentsList.length === 0 ? (
             <div
               role="status"
               className="mel-dashboard-empty-state"
             >
-              No appointments found matching this status filter.
+              {d.noAppointmentsTitle} - {d.noAppointmentsDesc}
             </div>
           ) : (
             filteredAppointmentsList.map((appointmentItem) => {
@@ -547,7 +547,7 @@ export default function MechanicDashboard() {
                   <div className="mel-dashboard-detail-grid">
                     <div className="mel-dashboard-detail-col">
                       <span className="mel-dashboard-detail-label">
-                        Customer
+                        {d.customerLabel}
                       </span>
                       <p className="mel-dashboard-detail-value">
                         {appointmentItem.customerFullName}
@@ -571,7 +571,7 @@ export default function MechanicDashboard() {
 
                     <div className="mel-dashboard-detail-col">
                       <span className="mel-dashboard-detail-label">
-                        Vehicle Specification
+                        {d.vehicleLabel}
                       </span>
                       <p className="mel-dashboard-detail-subtext">
                         {appointmentItem.vehicleDescription}
@@ -583,7 +583,7 @@ export default function MechanicDashboard() {
 
                     <div className="mel-dashboard-detail-col">
                       <span className="mel-dashboard-detail-label">
-                        Service Scope
+                        {d.serviceLabel}
                       </span>
                       <p className="mel-dashboard-detail-subtext">
                         {appointmentItem.requestedServiceName}
@@ -593,7 +593,7 @@ export default function MechanicDashboard() {
 
                   {appointmentItem.customerSymptomNotes && (
                     <div className="mel-dashboard-notes-box">
-                      <strong>Customer Notes & Symptoms:</strong>{' '}
+                      <strong>{d.notesLabel}:</strong>{' '}
                       {appointmentItem.customerSymptomNotes}
                     </div>
                   )}
@@ -613,7 +613,7 @@ export default function MechanicDashboard() {
                           className="mel-dashboard-action-btn-start"
                         >
                           <PlayCircle className="mel-dashboard-action-btn-icon" aria-hidden="true" />
-                          <span>I-pasok sa Garahe (Start)</span>
+                          <span>{d.acceptToBayAction}</span>
                         </button>
                       )}
 
@@ -629,7 +629,7 @@ export default function MechanicDashboard() {
                         className="mel-dashboard-action-btn-complete"
                       >
                         <CheckCircle className="mel-dashboard-action-btn-icon" aria-hidden="true" />
-                        <span>Tapos Na (Release Car)</span>
+                        <span>{d.markCompletedAction}</span>
                       </button>
                     )}
 
@@ -637,19 +637,19 @@ export default function MechanicDashboard() {
                     <a
                       href={`tel:${appointmentItem.customerPhoneNumber}`}
                       className="mel-dashboard-quick-call-btn"
-                      aria-label={`Tawagan si ${appointmentItem.customerFullName}`}
+                      aria-label={`${d.callAction} ${appointmentItem.customerFullName}`}
                     >
                       <Phone className="mel-dashboard-quick-call-icon" aria-hidden="true" />
-                      <span>Tawagan</span>
+                      <span>{d.callAction}</span>
                     </a>
 
                     <a
                       href={`sms:${appointmentItem.customerPhoneNumber}?body=Magandang%20araw%20po%20mula%20sa%20Mel%20Gives%20Car%20Solution.%20Tungkol%20po%20sa%20inyong%20appointment%3A`}
                       className="mel-dashboard-quick-sms-btn"
-                      aria-label={`Mag-SMS kay ${appointmentItem.customerFullName}`}
+                      aria-label={`${d.smsAction} ${appointmentItem.customerFullName}`}
                     >
                       <MessageSquare className="mel-dashboard-quick-sms-icon" aria-hidden="true" />
-                      <span>Mag-SMS</span>
+                      <span>{d.smsAction}</span>
                     </a>
 
                     {appointmentItem.currentStatus !== 'cancelled' && (
@@ -664,7 +664,7 @@ export default function MechanicDashboard() {
                         className="mel-dashboard-action-btn-cancel"
                       >
                         <XCircle className="mel-dashboard-action-btn-cancel-icon" aria-hidden="true" />
-                        <span>Kanselahin</span>
+                        <span>{d.cancelAction}</span>
                       </button>
                     )}
                   </div>

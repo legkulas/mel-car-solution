@@ -290,7 +290,7 @@
      Navigation Theme Selector (ThemeSelector)
      ========================================================================== */
   .mel-theme-selector {
-    @apply relative shrink-0;
+    @apply relative inline-block shrink-0;
   }
 
   .mel-theme-selector-trigger {
@@ -308,7 +308,22 @@
   }
 
   .mel-theme-selector-trigger-icon {
-    @apply flex items-center justify-center shrink-0;
+    @apply flex items-center justify-center shrink-0 w-4 h-4;
+    color: var(--primary);
+  }
+
+  .mel-theme-selector-dot {
+    @apply w-2.5 h-2.5 rounded-full shrink-0 border border-black/10 transition-colors;
+  }
+
+  .mel-theme-selector-chevron {
+    @apply w-3.5 h-3.5 transition-transform duration-800 ease-out shrink-0;
+    color: var(--muted-foreground);
+  }
+
+  .mel-theme-selector-chevron-open {
+    @apply rotate-180;
+    color: var(--primary);
   }
 
   .mel-theme-selector-swatches {
@@ -339,6 +354,11 @@
   .mel-theme-selector-menu-header {
     @apply px-3 py-2 border-b flex items-center justify-between;
     border-bottom-color: var(--border);
+  }
+
+  .mel-theme-selector-header-title {
+    @apply text-2xs font-extrabold uppercase tracking-wider;
+    color: var(--muted-foreground);
   }
 
   .mel-theme-selector-list {
@@ -410,8 +430,17 @@
     color: var(--primary-foreground);
   }
 
+  .mel-theme-selector-check-icon {
+    @apply w-3 h-3 stroke-3;
+  }
+
   .mel-theme-selector-menu-footer {
     @apply px-3 py-2 border-t text-center;
     border-top-color: var(--border);
+  }
+
+  .mel-theme-selector-footer-note {
+    @apply text-3xs font-medium;
+    color: var(--muted-foreground);
   }
 }

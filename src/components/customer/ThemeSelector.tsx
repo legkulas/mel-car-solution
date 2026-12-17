@@ -186,7 +186,7 @@ export default function ThemeSelector({
   return (
     <div
       ref={dropdownRef}
-      className={`mel-theme-selector relative inline-block ${className}`}
+      className={`mel-theme-selector ${className}`}
     >
       {/* Trigger Button */}
       <button
@@ -200,20 +200,20 @@ export default function ThemeSelector({
         suppressHydrationWarning
       >
         <span className="mel-theme-selector-trigger-icon" aria-hidden="true">
-          <Palette className="w-4 h-4 text-(--primary)" />
+          <Palette className="w-full h-full" />
         </span>
 
         {/* Active Theme Color Preview Dot */}
         <span
-          className="w-2.5 h-2.5 rounded-full shrink-0 border border-black/10 transition-colors"
+          className="mel-theme-selector-dot"
           style={{ backgroundColor: activeTheme.colors.primary }}
           aria-hidden="true"
         />
 
         {/* Dropdown Chevron */}
         <ChevronDown
-          className={`w-3.5 h-3.5 text-(--muted-foreground) transition-transform duration-800 ease-out shrink-0 ${
-            isOpen ? 'rotate-180 text-(--primary)' : ''
+          className={`mel-theme-selector-chevron ${
+            isOpen ? 'mel-theme-selector-chevron-open' : ''
           }`}
           aria-hidden="true"
         />
@@ -230,7 +230,7 @@ export default function ThemeSelector({
         }`}
       >
         <div className="mel-theme-selector-menu-header">
-          <span className="mel-theme-selector-header-title text-2xs font-extrabold uppercase tracking-wider text-(--muted-foreground)">
+          <span className="mel-theme-selector-header-title">
             {c.selectTheme}
           </span>
         </div>
@@ -317,7 +317,7 @@ export default function ThemeSelector({
                       className="mel-theme-selector-check"
                       aria-label={c.activeSelection}
                     >
-                      <Check className="mel-theme-selector-check-icon w-3 h-3 stroke-3" aria-hidden="true" />
+                      <Check className="mel-theme-selector-check-icon" aria-hidden="true" />
                     </span>
                   )}
                 </div>
@@ -326,7 +326,7 @@ export default function ThemeSelector({
           </div>
 
           <div className="mel-theme-selector-menu-footer">
-            <span className="mel-theme-selector-footer-note text-3xs text-(--muted-foreground) font-medium">
+            <span className="mel-theme-selector-footer-note">
               {c.contrastVerified}
             </span>
           </div>

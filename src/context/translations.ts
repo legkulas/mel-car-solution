@@ -229,6 +229,49 @@ export interface TranslationsMap {
     needHelp: string;
     callKuyaMel: string;
   };
+  dashboard: {
+    dashboardTitle: string;
+    dashboardSubtitle: string;
+    liveDbBadge: string;
+    liveDbTitle: string;
+    demoDataBadge: string;
+    demoDataTitle: string;
+    statusSectionTitle: string;
+    statusOpen: string;
+    statusLunch: string;
+    statusClosed: string;
+    statusNoticeOpen: string;
+    statusNoticeLunch: string;
+    statusNoticeClosed: string;
+    dayYesterday: string;
+    dayToday: string;
+    dayTomorrow: string;
+    dayUpcoming: string;
+    filterAll: string;
+    filterQueue: string;
+    filterInBay: string;
+    filterCompleted: string;
+    searchPlaceholder: string;
+    appointmentsCount: (count: number, day: string) => string;
+    bayLabel: string;
+    plateLabel: string;
+    customerLabel: string;
+    vehicleLabel: string;
+    serviceLabel: string;
+    notesLabel: string;
+    callAction: string;
+    smsAction: string;
+    acceptToBayAction: string;
+    markCompletedAction: string;
+    cancelAction: string;
+    statusConfirmedBadge: string;
+    statusInProgressBadge: string;
+    statusCompletedBadge: string;
+    statusCancelledBadge: string;
+    noAppointmentsTitle: string;
+    noAppointmentsDesc: string;
+    loadingAppointments: string;
+  };
 }
 
 export const DICTIONARY: Record<SupportedLanguage, TranslationsMap> = {
@@ -514,6 +557,49 @@ export const DICTIONARY: Record<SupportedLanguage, TranslationsMap> = {
       needHelp: 'Need immediate vehicle assistance or road guidance?',
       callKuyaMel: 'Call Kuya Mel directly at',
     },
+    dashboard: {
+      dashboardTitle: "Mel's Workshop Dashboard",
+      dashboardSubtitle: 'Bay Schedule & Queue Control',
+      liveDbBadge: 'Live DB',
+      liveDbTitle: 'Connected directly to Supabase PostgreSQL',
+      demoDataBadge: 'Demo Data',
+      demoDataTitle: 'Operating with demonstration records',
+      statusSectionTitle: '1-Tap Garage Status Control',
+      statusOpen: '🟢 Open',
+      statusLunch: '🥪 Lunch Break',
+      statusClosed: '🛑 Closed for Today',
+      statusNoticeOpen: 'Garage is currently accepting vehicles into bays.',
+      statusNoticeLunch: 'Walk-ins temporarily paused for team lunch break. Reopening shortly.',
+      statusNoticeClosed: 'Bays are closed for the day. Public booking is restricted to upcoming days.',
+      dayYesterday: 'Yesterday',
+      dayToday: '🟢 Today',
+      dayTomorrow: 'Tomorrow',
+      dayUpcoming: 'Upcoming',
+      filterAll: 'All',
+      filterQueue: 'Queue',
+      filterInBay: 'In Bay',
+      filterCompleted: 'Completed',
+      searchPlaceholder: 'Search by plate number, customer name, vehicle, or tracking code...',
+      appointmentsCount: (count, day) => `${count} appointment${count === 1 ? '' : 's'} for ${day}`,
+      bayLabel: 'Bay',
+      plateLabel: 'Plate',
+      customerLabel: 'Customer',
+      vehicleLabel: 'Vehicle',
+      serviceLabel: 'Service',
+      notesLabel: 'Notes',
+      callAction: 'Call',
+      smsAction: 'SMS',
+      acceptToBayAction: 'Accept to Bay',
+      markCompletedAction: 'Mark Completed',
+      cancelAction: 'Cancel',
+      statusConfirmedBadge: 'Confirmed',
+      statusInProgressBadge: 'In Bay',
+      statusCompletedBadge: 'Completed',
+      statusCancelledBadge: 'Cancelled',
+      noAppointmentsTitle: 'No scheduled appointments',
+      noAppointmentsDesc: 'No bookings match the selected day and status filter.',
+      loadingAppointments: 'Loading bay schedule...',
+    },
   },
   TL: {
     common: {
@@ -796,6 +882,49 @@ export const DICTIONARY: Record<SupportedLanguage, TranslationsMap> = {
       actionBack: 'Bumalik sa Nakaraang Pahina',
       needHelp: 'Kailangan ng agarang payo para sa iyong sasakyan?',
       callKuyaMel: 'Tawagan si Kuya Mel sa',
+    },
+    dashboard: {
+      dashboardTitle: "Mel's Workshop Dashboard",
+      dashboardSubtitle: 'Bay Schedule & Queue Control',
+      liveDbBadge: 'Live DB',
+      liveDbTitle: 'Direktang konektado sa Supabase PostgreSQL',
+      demoDataBadge: 'Demo Data',
+      demoDataTitle: 'Gumagana gamit ang demonstration records',
+      statusSectionTitle: '1-Tap Garage Status Control',
+      statusOpen: '🟢 Bukas (Open)',
+      statusLunch: '🥪 Lunch Break',
+      statusClosed: '🛑 Sarado Muna',
+      statusNoticeOpen: 'Kasalukuyang bukas ang talyer at handang tumanggap ng mga sasakyan sa bay.',
+      statusNoticeLunch: 'Pansamantalang nakabitin ang mga walk-in para sa lunch break ng mga mekaniko. Magbubukas ulit mamayang 1:00 PM.',
+      statusNoticeClosed: 'Sarado na ang mga bay ngayong araw. Naka-lock ang public booking para sa mga susunod na araw.',
+      dayYesterday: 'Kahapon',
+      dayToday: '🟢 Ngayon (Today)',
+      dayTomorrow: 'Bukas (Tomorrow)',
+      dayUpcoming: 'Susunod (Upcoming)',
+      filterAll: 'Lahat (All)',
+      filterQueue: 'Papasok (Queue)',
+      filterInBay: 'Nasa Garahe',
+      filterCompleted: 'Tapos Na',
+      searchPlaceholder: 'Maghanap ayon sa plaka, customer, sasakyan, o tracking code...',
+      appointmentsCount: (count, day) => `${count} appointment(s) para sa ${day}`,
+      bayLabel: 'Bay',
+      plateLabel: 'Plaka',
+      customerLabel: 'Customer',
+      vehicleLabel: 'Sasakyan',
+      serviceLabel: 'Serbisyo',
+      notesLabel: 'Paalala',
+      callAction: 'Tawagan',
+      smsAction: 'SMS',
+      acceptToBayAction: 'Tanggapin sa Bay',
+      markCompletedAction: 'Markahang Tapos',
+      cancelAction: 'I-kansela',
+      statusConfirmedBadge: 'Kumpirmado',
+      statusInProgressBadge: 'Nasa Bay',
+      statusCompletedBadge: 'Tapos Na',
+      statusCancelledBadge: 'Kanselado',
+      noAppointmentsTitle: 'Walang naka-iskedyul na booking',
+      noAppointmentsDesc: 'Walang tugmang booking para sa napiling araw at filter.',
+      loadingAppointments: 'Kinukuha ang iskedyul ng mga bay...',
     },
   },
 };
