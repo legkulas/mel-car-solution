@@ -6,6 +6,7 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { LanguageProvider } from '@/context/LanguageContext';
+import { GarageStatusProvider } from '@/context/GarageStatusContext';
 
 export const metadata: Metadata = {
   title: 'Mel Gives Car Solution | Iwas-Tirik Car Maintenance & Online Scheduling',
@@ -50,7 +51,9 @@ export default function RootLayout({
           Skip to main content
         </a>
         <LanguageProvider>
-          {children}
+          <GarageStatusProvider>
+            {children}
+          </GarageStatusProvider>
         </LanguageProvider>
       </body>
     </html>

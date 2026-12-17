@@ -11,6 +11,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { AppointmentTimeSlot } from '@/types/booking';
+import { GarageOperationalStatus } from '@/types/dashboard';
 import { useLanguage } from '@/context/LanguageContext';
 import { Clock, AlertCircle } from 'lucide-react';
 
@@ -32,6 +33,8 @@ export default function BookingSlotPicker({
   const [retrievedTimeSlots, setRetrievedTimeSlots] = useState<AppointmentTimeSlot[]>([]);
   const [isLoadingTimeSlots, setIsLoadingTimeSlots] = useState<boolean>(true);
   const [slotRetrievalErrorMessage, setSlotRetrievalErrorMessage] = useState<string | null>(null);
+  const [dateGarageStatus, setDateGarageStatus] = useState<GarageOperationalStatus | null>(null);
+  const [isTargetDateToday, setIsTargetDateToday] = useState<boolean>(false);
 
   useEffect(() => {
     let isRequestMounted = true;
@@ -53,6 +56,8 @@ export default function BookingSlotPicker({
 
         if (isRequestMounted) {
           setRetrievedTimeSlots(responsePayload.slots || []);
+          setDateGarageStatus(responsePayload.garageStatus || null);
+          setIsTargetDateToday(Boolean(responsePayload.isToday));
         }
       } catch (errorInstance: unknown) {
         if (isRequestMounted) {
@@ -105,6 +110,29 @@ export default function BookingSlotPicker({
               aria-hidden="true"
             />
           ))}
+        </div>
+      )}
+
+      {/* Kuya Mel Live Workshop Status Advisory */}
+      {!isLoadingTimeSlots && isTargetDateToday && dateGarageStatus === 'day_closed' && (
+        <div role="alert" className="mel-slot-picker-advisory mel-slot-picker-advisory-closed">
+          <div className="font-semibold text-rose-300">
+            {translations.bookingAdvisory.todayClosedTitle}
+          </div>
+          <div className="text-xs text-rose-200 mt-0.5">
+            {translations.bookingAdvisory.todayClosedBody}
+          </div>
+        </div>
+      )}
+
+      {!isLoadingTimeSlots && isTargetDateToday && dateGarageStatus === 'lunch_pause' && (
+        <div role="status" className="mel-slot-picker-advisory mel-slot-picker-advisory-lunch">
+          <div className="font-semibold text-amber-300">
+            {translations.bookingAdvisory.todayLunchTitle}
+          </div>
+          <div className="text-xs text-amber-200 mt-0.5">
+            {translations.bookingAdvisory.todayLunchBody}
+          </div>
         </div>
       )}
 

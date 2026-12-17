@@ -14,6 +14,9 @@ import {
   DashboardDataResponse,
   AppointmentStatusUpdateResponse,
   DayBucketOption,
+  GarageOperationalStatus,
+  GarageStatusDataResponse,
+  GarageStatusUpdateResponse,
 } from '@/types/dashboard';
 
 const VALID_LIFECYCLE_STATUSES: ReadonlySet<AppointmentLifecycleStatus> = new Set([
@@ -23,6 +26,15 @@ const VALID_LIFECYCLE_STATUSES: ReadonlySet<AppointmentLifecycleStatus> = new Se
   'cancelled',
   'no_show',
 ]);
+
+const VALID_GARAGE_STATUSES: ReadonlySet<GarageOperationalStatus> = new Set([
+  'open',
+  'lunch_pause',
+  'day_closed',
+]);
+
+let fallbackGarageStatus: GarageOperationalStatus = 'open';
+let fallbackGarageStatusUpdatedAt: string = new Date().toISOString();
 
 const FALLBACK_DEMO_APPOINTMENTS: DashboardAppointmentItem[] = [
   {
@@ -374,6 +386,174 @@ export async function updateAppointmentLifecycleStatus(
 
     return {
       isSuccess: false,
+      errorMessage: errorDetailsMessage,
+    };
+  }
+}
+
+/**
+ * Retrieves Kuya Mel's live workshop operational status.
+ * Queries Supabase `garage_status` table with seamless fallback to in-memory state.
+ */
+export async function fetchGarageOperationalStatus(): Promise<GarageStatusDataResponse> {
+  const configuredSupabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+
+  const isRunningInDemonstrationMode =
+    !configuredSupabaseUrl ||
+    configuredSupabaseUrl.includes('your-project') ||
+    configuredSupabaseUrl.includes('placeholder');
+
+  if (isRunningInDemonstrationMode) {
+    return {
+      status: fallbackGarageStatus,
+      updatedAt: fallbackGarageStatusUpdatedAt,
+      isLiveDatabase: false,
+    };
+  }
+
+  try {
+    const supabaseAdmin = getSupabaseServerAdministrativeClient();
+
+    const { data: statusRow, error: statusQueryError } = await supabaseAdmin
+      .from('garage_status')
+      .select('status, updated_at, reason')
+      .eq('id', 'current')
+      .maybeSingle();
+
+    if (statusQueryError) {
+      console.warn(
+        '[Dashboard Action] Failed to query garage_status table, serving cached status:',
+        statusQueryError.message
+      );
+
+      return {
+        status: fallbackGarageStatus,
+        updatedAt: fallbackGarageStatusUpdatedAt,
+        isLiveDatabase: false,
+        errorMessage: statusQueryError.message,
+      };
+    }
+
+    if (!statusRow) {
+      return {
+        status: fallbackGarageStatus,
+        updatedAt: fallbackGarageStatusUpdatedAt,
+        isLiveDatabase: true,
+      };
+    }
+
+    const currentStatus = statusRow.status as GarageOperationalStatus;
+    fallbackGarageStatus = currentStatus;
+    fallbackGarageStatusUpdatedAt = statusRow.updated_at || new Date().toISOString();
+
+    return {
+      status: currentStatus,
+      updatedAt: fallbackGarageStatusUpdatedAt,
+      reason: statusRow.reason,
+      isLiveDatabase: true,
+    };
+  } catch (unexpectedError) {
+    const errorDetailsMessage =
+      unexpectedError instanceof Error ? unexpectedError.message : 'Unknown status query exception.';
+
+    console.warn(
+      '[Dashboard Action] Unexpected exception querying garage status:',
+      errorDetailsMessage
+    );
+
+    return {
+      status: fallbackGarageStatus,
+      updatedAt: fallbackGarageStatusUpdatedAt,
+      isLiveDatabase: false,
+      errorMessage: errorDetailsMessage,
+    };
+  }
+}
+
+/**
+ * Updates Kuya Mel's garage status in Supabase and triggers cache revalidation.
+ */
+export async function updateGarageOperationalStatus(
+  newStatus: GarageOperationalStatus,
+  reason?: string
+): Promise<GarageStatusUpdateResponse> {
+  if (!VALID_GARAGE_STATUSES.has(newStatus)) {
+    return {
+      isSuccess: false,
+      status: fallbackGarageStatus,
+      errorMessage: `Unsupported garage status: "${newStatus}".`,
+    };
+  }
+
+  fallbackGarageStatus = newStatus;
+  fallbackGarageStatusUpdatedAt = new Date().toISOString();
+
+  const configuredSupabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+
+  const isRunningInDemonstrationMode =
+    !configuredSupabaseUrl ||
+    configuredSupabaseUrl.includes('your-project') ||
+    configuredSupabaseUrl.includes('placeholder');
+
+  if (isRunningInDemonstrationMode) {
+    revalidatePath('/');
+    revalidatePath('/dashboard');
+    revalidatePath('/admin');
+
+    return {
+      isSuccess: true,
+      status: newStatus,
+    };
+  }
+
+  try {
+    const supabaseAdmin = getSupabaseServerAdministrativeClient();
+
+    const { error: upsertError } = await supabaseAdmin
+      .from('garage_status')
+      .upsert(
+        {
+          id: 'current',
+          status: newStatus,
+          reason: reason || null,
+          updated_at: fallbackGarageStatusUpdatedAt,
+        },
+        { onConflict: 'id' }
+      );
+
+    if (upsertError) {
+      console.error(
+        `[Dashboard Action] Failed to persist garage status "${newStatus}":`,
+        upsertError.message
+      );
+
+      return {
+        isSuccess: false,
+        status: newStatus,
+        errorMessage: upsertError.message,
+      };
+    }
+
+    revalidatePath('/');
+    revalidatePath('/dashboard');
+    revalidatePath('/admin');
+
+    return {
+      isSuccess: true,
+      status: newStatus,
+    };
+  } catch (unexpectedError) {
+    const errorDetailsMessage =
+      unexpectedError instanceof Error ? unexpectedError.message : 'Unknown status update exception.';
+
+    console.error(
+      `[Dashboard Action] Unexpected exception persisting garage status "${newStatus}":`,
+      errorDetailsMessage
+    );
+
+    return {
+      isSuccess: false,
+      status: newStatus,
       errorMessage: errorDetailsMessage,
     };
   }

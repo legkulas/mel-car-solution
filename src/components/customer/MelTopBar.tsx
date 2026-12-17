@@ -5,9 +5,11 @@ import Image from 'next/image';
 import CopyPhoneNumberButton from './CopyPhoneNumberButton';
 import LanguageSelector from './LanguageSelector';
 import { useLanguage } from '@/context/LanguageContext';
+import { useGarageStatus } from '@/context/GarageStatusContext';
 
 export default function MelTopBar() {
   const { translations } = useLanguage();
+  const { garageStatus } = useGarageStatus();
 
   return (
     <aside
@@ -15,9 +17,36 @@ export default function MelTopBar() {
       className="mel-topbar-aside"
     >
       <div className="mel-topbar-container">
-        {/* Top Left: Language Selector */}
+        {/* Top Left: Language Selector & Live Workshop Status */}
         <div className="mel-topbar-left">
           <LanguageSelector />
+          <span
+            className={`mel-topbar-status-pill ${
+              garageStatus === 'open'
+                ? 'mel-topbar-status-pill-open'
+                : garageStatus === 'lunch_pause'
+                ? 'mel-topbar-status-pill-lunch'
+                : 'mel-topbar-status-pill-closed'
+            }`}
+            role="status"
+            aria-live="polite"
+          >
+            <span
+              className={
+                garageStatus === 'open'
+                  ? 'mel-topbar-status-dot-open'
+                  : garageStatus === 'lunch_pause'
+                  ? 'mel-topbar-status-dot-lunch'
+                  : 'mel-topbar-status-dot-closed'
+              }
+              aria-hidden="true"
+            />
+            <span>
+              {garageStatus === 'open' && translations.topbar.statusOpen}
+              {garageStatus === 'lunch_pause' && translations.topbar.statusLunch}
+              {garageStatus === 'day_closed' && translations.topbar.statusClosed}
+            </span>
+          </span>
         </div>
 
         {/* Top Right: Direct Contact & Hotline Details */}

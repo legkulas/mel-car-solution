@@ -852,6 +852,24 @@
     border-color: var(--danger-border);
   }
 
+  .mel-slot-picker-advisory {
+    @apply p-3 rounded-xl border text-xs sm:text-sm mb-3;
+  }
+
+  .mel-slot-picker-advisory-closed {
+    @apply bg-rose-950/40 border-rose-500/40 text-rose-200;
+  }
+  [data-theme="theme-light"] .mel-slot-picker-advisory-closed {
+    @apply bg-rose-50 border-rose-300 text-rose-900;
+  }
+
+  .mel-slot-picker-advisory-lunch {
+    @apply bg-amber-950/40 border-amber-500/40 text-amber-200;
+  }
+  [data-theme="theme-light"] .mel-slot-picker-advisory-lunch {
+    @apply bg-amber-50 border-amber-300 text-amber-900;
+  }
+
   .mel-slot-picker-empty {
     @apply text-sm font-medium py-4 text-center rounded-xl border;
     background-color: var(--surface-alt);

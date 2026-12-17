@@ -38,6 +38,7 @@ import {
 import ThemeSelector from '@/components/customer/ThemeSelector';
 import LanguageSelector from '@/components/customer/LanguageSelector';
 import { useLanguage } from '@/context/LanguageContext';
+import { useGarageStatus } from '@/context/GarageStatusContext';
 
 
 
@@ -60,8 +61,7 @@ export default function MechanicDashboard() {
     useState<StatusFilterOption>('all');
   const [activeDayBucket, setActiveDayBucket] =
     useState<DayBucketOption>('today');
-  const [garageStatus, setGarageStatus] =
-    useState<GarageOperationalStatus>('open');
+  const { garageStatus, setGarageStatus } = useGarageStatus();
 
   useEffect(() => {
     let isCancelled = false;

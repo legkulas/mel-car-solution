@@ -21,6 +21,9 @@ export interface TranslationsMap {
   topbar: {
     helpText: string;
     roadsideText: string;
+    statusOpen: string;
+    statusLunch: string;
+    statusClosed: string;
   };
   header: {
     brandSubtitle: string;
@@ -35,6 +38,15 @@ export interface TranslationsMap {
     subtitle: string;
     ctaBook: string;
     scrollPrompt: string;
+    statusBadgeOpen: string;
+    statusBadgeLunch: string;
+    statusBadgeClosed: string;
+  };
+  bookingAdvisory: {
+    todayClosedTitle: string;
+    todayClosedBody: string;
+    todayLunchTitle: string;
+    todayLunchBody: string;
   };
   servicesSection: {
     heading: string;
@@ -296,6 +308,9 @@ export const DICTIONARY: Record<SupportedLanguage, TranslationsMap> = {
     topbar: {
       helpText: 'Need quick automotive help or roadside advice?',
       roadsideText: 'Roadside Assistance & Direct Inquiries',
+      statusOpen: 'Open Today',
+      statusLunch: 'Lunch Break (Back at 1:00 PM)',
+      statusClosed: 'Closed Today',
     },
     header: {
       brandSubtitle: 'Talyer & Maintenance Hub · Metro Manila',
@@ -311,6 +326,17 @@ export const DICTIONARY: Record<SupportedLanguage, TranslationsMap> = {
         'Our certified mechanics quickly diagnose and fix engine, brake, and flood issues using proper tools. First come first serve basis — dedicated 1-car garage.',
       ctaBook: 'Book an Appointment NOW!',
       scrollPrompt: 'Scroll to Explore',
+      statusBadgeOpen: '🟢 Kuya Mel is IN the Workshop — Accepting Bookings',
+      statusBadgeLunch: '🥪 Kuya Mel is on Lunch Break — Resumes 1:00 PM',
+      statusBadgeClosed: '🛑 Workshop Closed Today — Advance Bookings Open',
+    },
+    bookingAdvisory: {
+      todayClosedTitle: 'Workshop Closed for Today',
+      todayClosedBody:
+        'Kuya Mel is unavailable for remaining same-day slots today. Advance bookings starting tomorrow onwards remain open.',
+      todayLunchTitle: 'Kuya Mel on Lunch Break',
+      todayLunchBody:
+        'Kuya Mel is taking a lunch break until 1:00 PM. Afternoon slots remain available.',
     },
     servicesSection: {
       heading: 'Automotive Services',
@@ -622,6 +648,9 @@ export const DICTIONARY: Record<SupportedLanguage, TranslationsMap> = {
     topbar: {
       helpText: 'Kailangan ng mabilisang tulong sa kotse o roadside advice?',
       roadsideText: 'Roadside Assistance at Direktang Tanong',
+      statusOpen: 'Bukas Ngayon',
+      statusLunch: 'Lunch Break (Balik 1:00 PM)',
+      statusClosed: 'Sarado Ngayon',
     },
     header: {
       brandSubtitle: 'Talyer & Maintenance Hub · Metro Manila',
@@ -637,6 +666,17 @@ export const DICTIONARY: Record<SupportedLanguage, TranslationsMap> = {
         'Mabilisang pagsusuri at de-kalidad na gawa sa makina, preno, at pang-ilalim. First come first serve basis — walang singitan, walang kasabay sa garahe.',
       ctaBook: 'Magpa-schedule na kay Kuya Mel!',
       scrollPrompt: 'Mag-scroll Pababa',
+      statusBadgeOpen: '🟢 Bukas ang Talyer ni Kuya Mel — Tumatanggap ng Booking',
+      statusBadgeLunch: '🥪 Lunch Break si Kuya Mel — Balik 1:00 PM',
+      statusBadgeClosed: '🛑 Sarado ang Talyer Ngayon — Advance Booking Pwede',
+    },
+    bookingAdvisory: {
+      todayClosedTitle: 'Sarado ang Talyer Ngayong Araw',
+      todayClosedBody:
+        'Sarado muna si Kuya Mel para sa natitirang slots ngayong araw. Maaari pa ring mag-book para bukas at sa mga susunod na araw.',
+      todayLunchTitle: 'Lunch Break si Kuya Mel',
+      todayLunchBody:
+        'Kasalukuyang nagla-lunch break si Kuya Mel hanggang 1:00 PM. Available pa rin ang mga pang-hapon na slot.',
     },
     servicesSection: {
       heading: 'Serbisyo sa Talyer',

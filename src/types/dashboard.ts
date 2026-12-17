@@ -36,3 +36,23 @@ export interface AppointmentStatusUpdateResponse {
   isSuccess: boolean;
   errorMessage?: string;
 }
+
+export interface GarageStatusRecord {
+  status: GarageOperationalStatus;
+  updatedAt: string;
+  reason?: string | null;
+}
+
+export interface GarageStatusDataResponse {
+  status: GarageOperationalStatus;
+  updatedAt: string;
+  isLiveDatabase: boolean;
+  reason?: string | null;
+  errorMessage?: string;
+}
+
+export interface GarageStatusUpdateResponse {
+  isSuccess: boolean;
+  status: GarageOperationalStatus;
+  errorMessage?: string;
+}

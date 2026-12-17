@@ -7,6 +7,7 @@ import { NextResponse } from 'next/server';
 import { getSupabaseServerAdministrativeClient } from '@/lib/supabase';
 import { AppointmentTimeSlot } from '@/types/booking';
 import { checkRateLimit, getClientIpAddress } from '@/lib/rate-limit';
+import { fetchGarageOperationalStatus } from '@/app/actions/dashboard';
 
 interface OccupiedTimeInterval {
   intervalStartDateTime: Date;
@@ -121,7 +122,15 @@ export async function GET(incomingRequest: Request) {
       }
     }
 
-    // 3. Generate candidate 1-hour time slots
+    // 3. Check Kuya Mel's live garage operational status
+    const garageStatusData = await fetchGarageOperationalStatus();
+    const currentGarageStatus = garageStatusData.status;
+
+    // Manila / local ISO format 'YYYY-MM-DD'
+    const todayDateString = new Date().toLocaleDateString('en-CA');
+    const isTargetDateToday = requestedTargetDate === todayDateString;
+
+    // 4. Generate candidate 1-hour time slots
     const generatedSlotsList: AppointmentTimeSlot[] = [];
     const currentEpochTimestamp = Date.now();
 
@@ -153,7 +162,22 @@ export async function GET(incomingRequest: Request) {
       );
 
       const isFutureSlot = slotStartDateTime.getTime() > currentEpochTimestamp;
-      const isSlotAvailableForBooking = !hasSchedulingConflict && isFutureSlot;
+
+      // Gate availability if Kuya Mel marked the garage as closed or on lunch break
+      let isGatedByGarageStatus = false;
+      if (isTargetDateToday) {
+        if (currentGarageStatus === 'day_closed') {
+          isGatedByGarageStatus = true;
+        } else if (currentGarageStatus === 'lunch_pause') {
+          // Standard lunch hour (12:00 PM - 1:00 PM) or current active midday hour
+          if (currentHour === 12) {
+            isGatedByGarageStatus = true;
+          }
+        }
+      }
+
+      const isSlotAvailableForBooking =
+        !hasSchedulingConflict && isFutureSlot && !isGatedByGarageStatus;
 
       const formattedDisplayLabel = `${timeLabelFormatter.format(
         slotStartDateTime
@@ -167,7 +191,11 @@ export async function GET(incomingRequest: Request) {
       });
     }
 
-    return NextResponse.json({ slots: generatedSlotsList });
+    return NextResponse.json({
+      slots: generatedSlotsList,
+      garageStatus: currentGarageStatus,
+      isToday: isTargetDateToday,
+    });
   } catch (handlerException: unknown) {
     console.error('Unhandled exception in /api/slots route:', handlerException);
     return NextResponse.json(

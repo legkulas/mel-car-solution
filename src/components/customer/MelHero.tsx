@@ -4,6 +4,7 @@ import React from 'react';
 import { ArrowRight, Calendar } from 'lucide-react';
 import { useParallax } from '@/hooks/useParallax';
 import { useLanguage } from '@/context/LanguageContext';
+import { useGarageStatus } from '@/context/GarageStatusContext';
 
 interface MelHeroProps {
   onOpenBookingModal?: (options?: { serviceId?: string; step: number }) => void;
@@ -11,6 +12,7 @@ interface MelHeroProps {
 
 export default function MelHero({ onOpenBookingModal }: MelHeroProps = {}) {
   const { translations } = useLanguage();
+  const { garageStatus } = useGarageStatus();
   const parallaxBgRef = useParallax<HTMLDivElement>({
     speed: 0.35,
     maxOffset: 160,
@@ -69,6 +71,25 @@ export default function MelHero({ onOpenBookingModal }: MelHeroProps = {}) {
           <p className="mel-hero-subtitle">
             {translations.hero.subtitle}
           </p>
+
+          {/* Kuya Mel Live Workshop Status Badge */}
+          <div className="mel-hero-status-badge-container">
+            <span
+              className={`mel-hero-status-badge mel-hero-status-badge-${garageStatus}`}
+              role="status"
+              aria-live="polite"
+            >
+              <span
+                className={`mel-hero-status-indicator-dot mel-hero-status-indicator-dot-${garageStatus}`}
+                aria-hidden="true"
+              />
+              <span>
+                {garageStatus === 'open' && translations.hero.statusBadgeOpen}
+                {garageStatus === 'lunch_pause' && translations.hero.statusBadgeLunch}
+                {garageStatus === 'day_closed' && translations.hero.statusBadgeClosed}
+              </span>
+            </span>
+          </div>
 
           {/* CTA with Unified Transitions */}
           <div className="mel-hero-cta-group">
