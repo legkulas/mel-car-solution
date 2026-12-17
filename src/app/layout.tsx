@@ -40,7 +40,7 @@ export default function RootLayout({
         {/* Anti-FOUC immediate theme & language hydration script with legacy migration */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('mel-theme');if(t==='theme-2'||t==='mel-coal-prussian'){t='theme-light';localStorage.setItem('mel-theme','theme-light');}else if(t==='theme-4'||t==='mel-vintage'){t='theme-dark';localStorage.setItem('mel-theme','theme-dark');}if(t){document.documentElement.setAttribute('data-theme',t);}var l=localStorage.getItem('mel-language');if(l==='TL'){document.documentElement.setAttribute('lang','fil-PH');}else if(l==='EN'){document.documentElement.setAttribute('lang','en-PH');}}catch(e){}})();`,
+            __html: `(function(){try{var t=localStorage.getItem('mel-theme');if(t==='theme-2'||t==='mel-coal-prussian'||t==='mel-warm'||t==='theme-3'||t==='mel-classic'){t='theme-light';localStorage.setItem('mel-theme','theme-light');}else if(t==='theme-4'||t==='mel-vintage'){t='theme-dark';localStorage.setItem('mel-theme','theme-dark');}if(!t||(t!=='theme-light'&&t!=='theme-dark')){t='theme-light';}document.documentElement.setAttribute('data-theme',t);var l=localStorage.getItem('mel-language');if(l==='TL'){document.documentElement.setAttribute('lang','fil-PH');}else if(l==='EN'){document.documentElement.setAttribute('lang','en-PH');}}catch(e){}})();`,
           }}
         />
       </head>

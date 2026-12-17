@@ -39,7 +39,7 @@ ON CONFLICT DO NOTHING;
 CREATE TABLE IF NOT EXISTS customers (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     full_name VARCHAR(100) NOT NULL,
-    email VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NULL,
     phone VARCHAR(30) NOT NULL,
     created_at TIMESTAMPTZ DEFAULT NOW()
 );

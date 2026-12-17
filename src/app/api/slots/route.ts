@@ -6,6 +6,7 @@
 import { NextResponse } from 'next/server';
 import { getSupabaseServerAdministrativeClient } from '@/lib/supabase';
 import { AppointmentTimeSlot } from '@/types/booking';
+import { checkRateLimit, getClientIpAddress } from '@/lib/rate-limit';
 
 interface OccupiedTimeInterval {
   intervalStartDateTime: Date;
@@ -31,6 +32,25 @@ function doesTimeSlotIntersectOccupiedInterval(
 
 export async function GET(incomingRequest: Request) {
   try {
+    // Abuse Prevention: Rate limit slot checks to 60 requests per minute per IP
+    const clientIp = getClientIpAddress(incomingRequest.headers);
+    const rateLimitCheck = checkRateLimit(`slots:${clientIp}`, 60, 60);
+
+    if (!rateLimitCheck.allowed) {
+      return NextResponse.json(
+        {
+          error: 'Too many requests. Please wait a moment before querying workshop availability again.',
+          retryAfterSeconds: rateLimitCheck.retryAfterSeconds,
+        },
+        {
+          status: 429,
+          headers: {
+            'Retry-After': String(rateLimitCheck.retryAfterSeconds),
+          },
+        }
+      );
+    }
+
     const requestUrl = new URL(incomingRequest.url);
     const requestedTargetDate = requestUrl.searchParams.get('date'); // Expected 'YYYY-MM-DD'
 

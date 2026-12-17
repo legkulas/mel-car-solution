@@ -163,6 +163,7 @@ export default function WorkshopLocationSection({
               <div className="mel-location-quick-actions">
                 <button
                   type="button"
+                  suppressHydrationWarning
                   onClick={(e) => {
                     if (onOpenBookingModal) {
                       e.preventDefault();

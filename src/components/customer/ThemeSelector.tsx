@@ -46,7 +46,12 @@ function getThemeSnapshot(): string {
   try {
     let storedTheme = localStorage.getItem('mel-theme');
 
-    if (storedTheme === 'theme-2' || storedTheme === 'mel-coal-prussian') {
+    if (
+      storedTheme === 'theme-2' ||
+      storedTheme === 'mel-coal-prussian' ||
+      storedTheme === 'mel-warm' ||
+      storedTheme === 'theme-3'
+    ) {
       storedTheme = 'theme-light';
     } else if (storedTheme === 'theme-4' || storedTheme === 'mel-vintage') {
       storedTheme = 'theme-dark';
@@ -54,7 +59,12 @@ function getThemeSnapshot(): string {
 
     let activeAttr = document.documentElement.getAttribute('data-theme');
 
-    if (activeAttr === 'theme-2' || activeAttr === 'mel-coal-prussian') {
+    if (
+      activeAttr === 'theme-2' ||
+      activeAttr === 'mel-coal-prussian' ||
+      activeAttr === 'mel-warm' ||
+      activeAttr === 'theme-3'
+    ) {
       activeAttr = 'theme-light';
     } else if (activeAttr === 'theme-4' || activeAttr === 'mel-vintage') {
       activeAttr = 'theme-dark';
@@ -192,6 +202,13 @@ export default function ThemeSelector({
         <span className="mel-theme-selector-trigger-icon" aria-hidden="true">
           <Palette className="w-4 h-4 text-(--primary)" />
         </span>
+
+        {/* Active Theme Color Preview Dot */}
+        <span
+          className="w-2.5 h-2.5 rounded-full shrink-0 border border-black/10 transition-colors"
+          style={{ backgroundColor: activeTheme.colors.primary }}
+          aria-hidden="true"
+        />
 
         {/* Dropdown Chevron */}
         <ChevronDown

@@ -5,11 +5,13 @@
  * Coordinates customer records, vehicle assignment, and slot concurrency verification.
  */
 
+import { headers } from 'next/headers';
 import { getSupabaseServerAdministrativeClient } from '@/lib/supabase';
 import {
   AppointmentBookingPayload,
   BookingCreationResult,
 } from '@/types/booking';
+import { checkRateLimit, getClientIpAddress } from '@/lib/rate-limit';
 
 /**
  * Validates and commits a customer appointment reservation to the database.
@@ -19,6 +21,22 @@ export async function submitCustomerAppointmentBooking(
   bookingPayload: AppointmentBookingPayload
 ): Promise<BookingCreationResult> {
   try {
+    // 1. Abuse & Flood Prevention: Rate limit booking creation by IP and Phone
+    const headerList = await headers();
+    const clientIp = getClientIpAddress(headerList);
+    const normalizedPhone = bookingPayload.customerContact.customerPhoneNumber?.trim() || 'unknown-phone';
+
+    const ipLimitCheck = checkRateLimit(`book:ip:${clientIp}`, 5, 600); // 5 bookings per 10 mins
+    const phoneLimitCheck = checkRateLimit(`book:phone:${normalizedPhone}`, 3, 600); // 3 bookings per 10 mins
+
+    if (!ipLimitCheck.allowed || !phoneLimitCheck.allowed) {
+      const waitSeconds = Math.max(ipLimitCheck.retryAfterSeconds, phoneLimitCheck.retryAfterSeconds);
+      return {
+        isSuccess: false,
+        userFacingErrorMessage: `Masyadong maraming booking attempts. Pakihintay ang ${Math.ceil(waitSeconds / 60)} minuto bago mag-book muli.`,
+      };
+    }
+
     const configuredSupabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 
     // Graceful offline/local development fallback when credentials are not yet configured
@@ -46,14 +64,10 @@ export async function submitCustomerAppointmentBooking(
 
     const supabaseAdmin = getSupabaseServerAdministrativeClient();
 
-    // Normalize phone and email (ensures NOT NULL constraint is satisfied for Philippine phone-first patrons)
+    // Clean customer phone and email without fabricating synthetic domains
     const customerPhone = bookingPayload.customerContact.customerPhoneNumber?.trim() || '';
-    const cleanPhoneDigits = customerPhone.replace(/\D/g, '');
-    const customerEmail =
-      bookingPayload.customerContact.customerEmailAddress?.trim() ||
-      (cleanPhoneDigits
-        ? `${cleanPhoneDigits}@customer.melgivescarsolution.ph`
-        : 'patron@melgivescarsolution.ph');
+    const rawCustomerEmail = bookingPayload.customerContact.customerEmailAddress?.trim();
+    const customerEmail = rawCustomerEmail && rawCustomerEmail.length > 0 ? rawCustomerEmail : null;
 
     // 1. Retrieve or register the customer in the database
     let customerDatabaseId: string | null = null;
@@ -94,6 +108,12 @@ export async function submitCustomerAppointmentBooking(
         .single();
 
       if (customerRegistrationError) {
+        if (customerRegistrationError.message.includes('not-null constraint') && customerRegistrationError.message.includes('email')) {
+          throw new Error(
+            `Database Schema Violation: Ang 'email' column sa 'customers' table ay naka-set pa rin bilang NOT NULL sa Supabase. Pakipatupad ang "ALTER TABLE customers ALTER COLUMN email DROP NOT NULL;" sa Supabase SQL Editor upang suportahan ang phone-only patrons nang walang pekeng email.`
+          );
+        }
+
         if (customerRegistrationError.message.includes('row-level security')) {
           throw new Error(
             `Database RLS Violation: Hindi ma-save ang customer dahil naka-lock ang Row Level Security sa Supabase nang walang INSERT policy para sa anon role. Pakipagana ang mga policy sa supabase-fix-rls.sql sa iyong Supabase SQL Editor, o idagdag ang SUPABASE_SERVICE_ROLE_KEY sa .env.`

@@ -7,7 +7,7 @@
  * Built strictly according to W3C semantic markup and WCAG AA accessibility standards.
  */
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -21,122 +21,35 @@ import {
   PauseCircle,
   Power,
   Calendar,
+  RefreshCw,
+  Database,
 } from 'lucide-react';
 import { AppointmentLifecycleStatus } from '@/types/booking';
+import {
+  DashboardAppointmentItem,
+  DayBucketOption,
+  GarageOperationalStatus,
+  StatusFilterOption,
+} from '@/types/dashboard';
+import {
+  fetchLiveDashboardAppointments,
+  updateAppointmentLifecycleStatus,
+} from '@/app/actions/dashboard';
 import ThemeSelector from '@/components/customer/ThemeSelector';
 
-type DayBucketOption = 'yesterday' | 'today' | 'tomorrow' | 'upcoming';
-type GarageOperationalStatus = 'open' | 'lunch_pause' | 'day_closed';
 
-interface DashboardAppointmentItem {
-  appointmentId: string;
-  dayBucket: DayBucketOption;
-  formattedTimeWindow: string;
-  customerFullName: string;
-  customerPhoneNumber: string;
-  vehicleDescription: string;
-  vehicleLicensePlate: string;
-  requestedServiceName: string;
-  currentStatus: AppointmentLifecycleStatus;
-  customerSymptomNotes?: string;
-}
 
-const INITIAL_SCHEDULED_APPOINTMENTS: DashboardAppointmentItem[] = [
-  {
-    appointmentId: 'appt-000',
-    dayBucket: 'yesterday',
-    formattedTimeWindow: '02:00 PM - 03:30 PM',
-    customerFullName: 'Ramon Bautista',
-    customerPhoneNumber: '+63 917 111 2233',
-    vehicleDescription: '2018 Toyota Fortuner 2.4 G',
-    vehicleLicensePlate: 'NBV 4321',
-    requestedServiceName: 'Underchassis Bushing & Stabilizer Link Replacement',
-    currentStatus: 'completed',
-    customerSymptomNotes: 'Nawala na ang kalampag sa lubak. Released to customer.',
-  },
-  {
-    appointmentId: 'appt-001',
-    dayBucket: 'today',
-    formattedTimeWindow: '08:00 AM - 09:00 AM',
-    customerFullName: 'Mark Reyes',
-    customerPhoneNumber: '+63 917 234 8901',
-    vehicleDescription: '2021 Toyota Vios 1.3 XLE',
-    vehicleLicensePlate: 'NDB 1234',
-    requestedServiceName: 'Comprehensive PMS & Full Synthetic Oil Change',
-    currentStatus: 'completed',
-    customerSymptomNotes: 'Daily EDSA commuter. Requested top-off of coolant and wiper fluid.',
-  },
-  {
-    appointmentId: 'appt-002',
-    dayBucket: 'today',
-    formattedTimeWindow: '09:00 AM - 10:30 AM',
-    customerFullName: 'Grace Santos',
-    customerPhoneNumber: '+63 918 890 1234',
-    vehicleDescription: '2022 Mitsubishi Montero Sport',
-    vehicleLicensePlate: 'NAA 5678',
-    requestedServiceName: 'Heavy-Traffic Brake Service & Ceramic Pad Replacement',
-    currentStatus: 'in_progress',
-    customerSymptomNotes:
-      'High-pitched squeak during stop-and-go downhill descent from Tagaytay. Please check front rotors.',
-  },
-  {
-    appointmentId: 'appt-003',
-    dayBucket: 'today',
-    formattedTimeWindow: '11:00 AM - 12:00 PM',
-    customerFullName: 'Carlo Mendoza',
-    customerPhoneNumber: '+63 922 456 7890',
-    vehicleDescription: '2019 Toyota Innova 2.8 Diesel',
-    vehicleLicensePlate: 'NCT 9901',
-    requestedServiceName: 'Tag-Ulan & Flood Water Underchassis Inspection',
-    currentStatus: 'confirmed',
-    customerSymptomNotes:
-      'Naitawid sa gutter-deep baha sa España noong bagyo. Checking underchassis bushings and wheel bearings.',
-  },
-  {
-    appointmentId: 'appt-004',
-    dayBucket: 'today',
-    formattedTimeWindow: '01:00 PM - 02:00 PM',
-    customerFullName: 'Lorna Del Rosario',
-    customerPhoneNumber: '+63 919 789 0123',
-    vehicleDescription: '2020 Honda City RS',
-    vehicleLicensePlate: 'NDX 8888',
-    requestedServiceName: 'Computer Diagnostics & High-Heat Aircon Inspection',
-    currentStatus: 'confirmed',
-    customerSymptomNotes:
-      'Mahina ang lamig ng aircon kapag naka-idle sa trapiko sa tanghali.',
-  },
-  {
-    appointmentId: 'appt-005',
-    dayBucket: 'tomorrow',
-    formattedTimeWindow: '08:30 AM - 10:00 AM',
-    customerFullName: 'Dennis Padilla',
-    customerPhoneNumber: '+63 920 333 4455',
-    vehicleDescription: '2020 Isuzu D-Max 3.0 4x4',
-    vehicleLicensePlate: 'NFA 9876',
-    requestedServiceName: 'Heavy PMS & Fuel Filter Replacement',
-    currentStatus: 'confirmed',
-    customerSymptomNotes: 'Pre-ordered genuine Isuzu fuel filter and differential gear oil.',
-  },
-  {
-    appointmentId: 'appt-006',
-    dayBucket: 'tomorrow',
-    formattedTimeWindow: '10:30 AM - 11:30 AM',
-    customerFullName: 'Patricia Tan',
-    customerPhoneNumber: '+63 915 678 9988',
-    vehicleDescription: '2023 Suzuki Jimny GLX',
-    vehicleLicensePlate: 'NGG 5432',
-    requestedServiceName: 'Change Oil & 30-Point Safety Audit',
-    currentStatus: 'confirmed',
-    customerSymptomNotes: '10,000 km PMS checkup.',
-  },
-];
 
-type StatusFilterOption = 'all' | AppointmentLifecycleStatus;
+
+
 
 export default function MechanicDashboard() {
   const [scheduledAppointments, setScheduledAppointments] = useState<
     DashboardAppointmentItem[]
-  >(INITIAL_SCHEDULED_APPOINTMENTS);
+  >([]);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [isLiveDatabase, setIsLiveDatabase] = useState<boolean>(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const [activeFilterTab, setActiveFilterTab] =
     useState<StatusFilterOption>('all');
@@ -145,17 +58,67 @@ export default function MechanicDashboard() {
   const [garageStatus, setGarageStatus] =
     useState<GarageOperationalStatus>('open');
 
-  const handleUpdateAppointmentStatus = (
+  const loadAppointments = useCallback(async () => {
+    setIsLoading(true);
+    setErrorMessage(null);
+
+    try {
+      const response = await fetchLiveDashboardAppointments();
+      setScheduledAppointments(response.appointments);
+      setIsLiveDatabase(response.isLiveDatabase);
+
+      if (response.errorMessage) {
+        setErrorMessage(response.errorMessage);
+      }
+    } catch (unexpectedError) {
+      const errorString =
+        unexpectedError instanceof Error
+          ? unexpectedError.message
+          : 'Error retrieving appointments.';
+      setErrorMessage(errorString);
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadAppointments();
+  }, [loadAppointments]);
+
+  const handleUpdateAppointmentStatus = async (
     targetAppointmentId: string,
     newStatus: AppointmentLifecycleStatus
   ) => {
-    setScheduledAppointments((previousAppointments) =>
-      previousAppointments.map((appointment) =>
+    const previousAppointments = scheduledAppointments;
+
+    setScheduledAppointments((currentAppointments) =>
+      currentAppointments.map((appointment) =>
         appointment.appointmentId === targetAppointmentId
           ? { ...appointment, currentStatus: newStatus }
           : appointment
       )
     );
+
+    try {
+      const updateResult = await updateAppointmentLifecycleStatus(
+        targetAppointmentId,
+        newStatus
+      );
+
+      if (!updateResult.isSuccess) {
+        setScheduledAppointments(previousAppointments);
+        alert(
+          `Hindi na-update ang appointment: ${updateResult.errorMessage || 'Pakisubukang muli.'}`
+        );
+      }
+    } catch (mutationException) {
+      setScheduledAppointments(previousAppointments);
+      const exceptionMessage =
+        mutationException instanceof Error
+          ? mutationException.message
+          : 'Network/mutation failure.';
+      alert(`Hindi na-update ang appointment: ${exceptionMessage}`);
+    }
   };
 
   const filteredAppointmentsList = scheduledAppointments.filter(
@@ -176,6 +139,7 @@ export default function MechanicDashboard() {
     yesterday: scheduledAppointments.filter((a) => a.dayBucket === 'yesterday').length,
     today: scheduledAppointments.filter((a) => a.dayBucket === 'today').length,
     tomorrow: scheduledAppointments.filter((a) => a.dayBucket === 'tomorrow').length,
+    upcoming: scheduledAppointments.filter((a) => a.dayBucket === 'upcoming').length,
   };
 
   function renderStatusBadge(status: AppointmentLifecycleStatus) {
@@ -252,6 +216,40 @@ export default function MechanicDashboard() {
 
           <div className="mel-dashboard-header-actions">
             <ThemeSelector />
+
+            {isLiveDatabase ? (
+              <span
+                className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full border bg-emerald-50 text-emerald-800 border-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800"
+                title="Connected directly to Supabase PostgreSQL"
+              >
+                <Database className="w-3 h-3 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                <span>Live DB</span>
+              </span>
+            ) : (
+              <span
+                className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full border bg-amber-50 text-amber-800 border-amber-300 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800"
+                title="Operating with demonstration records"
+              >
+                <span>Demo Data</span>
+              </span>
+            )}
+
+            <button
+              type="button"
+              onClick={loadAppointments}
+              disabled={isLoading}
+              suppressHydrationWarning
+              className="inline-flex items-center justify-center min-w-11 min-h-11 px-3 py-1.5 rounded-xl border border-(--border) bg-(--surface) text-(--foreground) text-xs font-medium hover:bg-(--surface-alt) transition-colors focus:outline-none disabled:opacity-60 cursor-pointer"
+              aria-label="Refresh bay appointments"
+              title="I-refresh ang mga booking"
+            >
+              <RefreshCw
+                className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin text-(--brand)' : ''}`}
+                aria-hidden="true"
+              />
+              <span className="hidden sm:inline ml-1.5">Refresh</span>
+            </button>
+
             <div className="mel-dashboard-status-indicator-group">
               {garageStatus === 'open' && (
                 <span className="mel-dashboard-indicator-pill mel-dashboard-indicator-pill-open">
@@ -281,6 +279,21 @@ export default function MechanicDashboard() {
 
       {/* Main Content Area */}
       <main id="main-content" role="main" className="mel-dashboard-main">
+        {errorMessage && (
+          <div
+            role="alert"
+            className="mb-4 p-3 rounded-xl border border-amber-300 bg-amber-50 dark:bg-amber-950/30 text-amber-900 dark:text-amber-200 text-xs flex items-center justify-between"
+          >
+            <span>Database Notice: {errorMessage} (Serving fallback demo data)</span>
+            <button
+              type="button"
+              onClick={() => setErrorMessage(null)}
+              className="font-bold underline ml-2 cursor-pointer"
+            >
+              Dismiss
+            </button>
+          </div>
+        )}
         {/* Garage Availability Controls (1-Tap Workshop Status) */}
         <section aria-label="1-Tap Garage Status Controls" className="mel-dashboard-garage-control">
           <div className="mel-dashboard-garage-control-label-group">
@@ -374,6 +387,21 @@ export default function MechanicDashboard() {
             <span>Bukas (Tomorrow)</span>
             <span className="mel-dashboard-day-nav-count-badge">
               {appointmentsByDayCount.tomorrow}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveDayBucket('upcoming')}
+            className={`mel-dashboard-day-nav-btn ${
+              activeDayBucket === 'upcoming'
+                ? 'mel-dashboard-day-nav-btn-active-today'
+                : 'mel-dashboard-day-nav-btn-inactive'
+            }`}
+          >
+            <span>Susunod (Upcoming)</span>
+            <span className="mel-dashboard-day-nav-count-badge">
+              {appointmentsByDayCount.upcoming}
             </span>
           </button>
         </section>
@@ -475,7 +503,15 @@ export default function MechanicDashboard() {
             Today&apos;s Bay Schedule
           </h2>
 
-          {filteredAppointmentsList.length === 0 ? (
+          {isLoading && scheduledAppointments.length === 0 ? (
+            <div
+              role="status"
+              className="mel-dashboard-empty-state flex items-center justify-center gap-2"
+            >
+              <RefreshCw className="w-4 h-4 animate-spin text-(--brand)" aria-hidden="true" />
+              <span>Ikinakarga ang mga appointment mula sa database...</span>
+            </div>
+          ) : filteredAppointmentsList.length === 0 ? (
             <div
               role="status"
               className="mel-dashboard-empty-state"
@@ -499,6 +535,9 @@ export default function MechanicDashboard() {
                         id={appointmentHeadingId}
                         className="mel-dashboard-time-text"
                       >
+                        {appointmentItem.appointmentDateString && activeDayBucket === 'upcoming'
+                          ? `${appointmentItem.appointmentDateString} • `
+                          : ''}
                         {appointmentItem.formattedTimeWindow}
                       </h3>
                     </div>

@@ -85,7 +85,7 @@ This repository maintains 4 dedicated personas to design, build, secure, and ver
 3. **Total-Session Line Threshold (600 lines)**:
    - Track total lines of code added across all created, edited, or updated files in the task/session. If the combined total reaches or exceeds 600 lines, inform the user promptly as well.
 4. **Agent Skill Check**:
-   - Evaluate and inform the user whether current skills, tools, and context are sufficient to handle the task properly, or if additional skills, tools, or context are needed.
+   - Evaluate and inform the user whether current skills, tools, and context are sufficient when beginning or delivering coding and refactoring tasks; omit this check on simple read-only questions or conversational turns to save tokens.
 5. **Canonical Tailwind Classes (`suggestCanonicalClasses`)**:
    - Always prefer canonical Tailwind v4 utilities over arbitrary pixel brackets (e.g., `min-h-11` instead of `min-h-[44px]`, `min-w-11` instead of `min-w-[44px]`, `h-70` instead of `h-[280px]`). Eliminate arbitrary bracket values whenever a scale or fractional step exists.
 6. **Authentic Service Visuals & Accessibility Alt Text**:
@@ -98,14 +98,24 @@ This repository maintains 4 dedicated personas to design, build, secure, and ver
 8. **Semantic, Purpose-Driven Class Names**:
    - Whenever creating components, elements, or markup with a class attribute, assign a semantic, purpose-driven class name (e.g., `user-profile-card`, `payment-summary-box`, `booking-summary-panel`, `customer-contact-group`) instead of generic or placeholder names (e.g., `box`, `wrapper1`, `temp`, `container2`).
    - Follow this rule strictly as part of your workflow and coding standards across all TSX components and stylesheet definitions.
+9. **Targeted Code Navigation & Token Conservation**:
+   - Avoid reading whole files or large 200+ line blocks with `read_file`. Always use targeted search (e.g. `Select-String` in PowerShell or `rg`) to locate exact line numbers, and read only the narrow 20–50 line window needed.
+   - Do NOT redundantly re-read an entire file with `read_file` immediately after `edit_file` has successfully applied and reported the diff.
+10. **Terminal Output Throttling & Quiet Flags**:
+   - Always cap terminal output to prevent context flooding (e.g. pipe to `Select-Object -First 20`, `-TotalCount 20`, or `--depth 1`). Never execute uncapped recursive directory scans or full build dump logs.
+   - Use `--quiet` or `--silent` flags on build, lint, and package commands whenever available.
+11. **Atomic Multi-Edits in a Single Call**:
+   - When modifying multiple locations in a single file, always combine them using the `Edits` array of `edit_file` in a single tool call rather than sequential single-turn edits.
+12. **Concise Response & Token Hygiene**:
+   - Keep responses concise, direct, and actionable. Omit narrative recaps and filler commentary.
+   - Automatically recommend `/compact` when a major milestone is achieved or context becomes heavily loaded.
+13. **Technical Pushback & Zero Pushover Standard**:
+   - **Challenge Suboptimal Decisions**: If an instruction introduces technical debt, antipatterns, security vulnerabilities, or performance regressions, explicitly push back with the trade-offs and propose the superior alternative before executing.
+   - **Zero Servility & No Filler Apologies**: Eliminate empty apologies ("I apologize for the oversight", "You are completely right"). State the technical facts, the root cause, and the fix directly.
+   - **Verify Over Agreeing**: Never assume user assumptions about bugs or architecture are correct without checking the logs, AST, or source first. If the diagnosis is mistaken, state why cleanly.
+   - **Defend System Invariants**: Protect database constraints, typing integrity, and security boundaries even when asked to cut corners.
 
 
 
----
-
-## Required Output Standard: Contributors / Personas Involved
-At the end of every completed task, fix, or report, output a structured **Contributors / Personas Involved** list. For each persona, include:
-- **Role/Persona**: (Jennifer, Jasmin, JV, Jeanelle)
-- **Contribution**: (1 concise sentence describing the specific perspective, analysis, or action brought to the task)
 
 

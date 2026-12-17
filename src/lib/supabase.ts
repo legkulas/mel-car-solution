@@ -34,8 +34,21 @@ export const supabasePublicClient: SupabaseClient = createClient(
  * Used exclusively within Server Actions and Route Handlers for elevated execution.
  */
 export function getSupabaseServerAdministrativeClient(): SupabaseClient {
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+  if (!serviceRoleKey || serviceRoleKey.includes('placeholder')) {
+    if (process.env.NODE_ENV === 'production') {
+      throw new Error(
+        'CRITICAL SECURITY ERROR: SUPABASE_SERVICE_ROLE_KEY is required for server administrative operations but is missing from environment variables.'
+      );
+    }
+    console.warn(
+      '[SECURITY WARNING] SUPABASE_SERVICE_ROLE_KEY is not set in .env. Falling back to anon key in development mode. Database operations requiring RLS bypass may fail.'
+    );
+  }
+
   const administrativeServiceRoleKey: string =
-    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    serviceRoleKey ||
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
     'placeholder-service-key';
